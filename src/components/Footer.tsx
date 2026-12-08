@@ -77,7 +77,15 @@ export default function Footer({ setView }: FooterProps) {
           
           {/* Col 1: Brand & Bio */}
           <div className="space-y-6">
-            <div className="flex items-center space-x-3 cursor-pointer animate-fade-in" onClick={() => handleLinkClick('home')} id="footer-logo">
+            <a
+              href="/"
+              className="flex items-center space-x-3 cursor-pointer animate-fade-in"
+              onClick={(event) => {
+                event.preventDefault();
+                handleLinkClick('home');
+              }}
+              id="footer-logo"
+            >
               <Logo className="h-11 w-11 drop-shadow-md hover:scale-105 transition-all duration-300" />
               <div>
                 <span className="font-serif text-xl font-extrabold tracking-tight text-[#FAF6F0] block leading-tight">
@@ -87,7 +95,7 @@ export default function Footer({ setView }: FooterProps) {
                   Agricultural Training College
                 </span>
               </div>
-            </div>
+            </a>
             
             <p className="text-sm text-[#FAF6F0]/70 leading-relaxed">
               VIBIT is a premier TVET-accredited institution bridging the gap between specialty coffee craft and commercial agricultural management. From Seed to Cup, we nurture future industry leaders.
@@ -116,13 +124,17 @@ export default function Footer({ setView }: FooterProps) {
                 { id: 'contact', label: 'Contact Registrar' }
               ].map((link) => (
                 <li key={link.id}>
-                  <button
+                  <a
+                    href={link.id === 'home' ? '/' : `/${link.id}`}
                     id={`footer-nav-${link.id}`}
-                    onClick={() => handleLinkClick(link.id)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      handleLinkClick(link.id);
+                    }}
                     className="text-sm text-[#FAF6F0]/70 hover:text-[#C28A4E] transition-colors font-medium text-left cursor-pointer"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

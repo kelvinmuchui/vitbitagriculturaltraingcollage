@@ -93,14 +93,20 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const getViewHref = (viewId: string) => viewId === 'home' ? '/' : `/${viewId}`;
+
   return (
     <nav className="sticky top-0 z-50 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#2E221C]/10 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo & Brand */}
-          <div 
+          <a
+            href="/"
             className="flex items-center space-x-3 cursor-pointer group"
-            onClick={() => handleNavClick('home')}
+            onClick={(event) => {
+              event.preventDefault();
+              handleNavClick('home');
+            }}
             id="nav-logo"
           >
             <Logo className="h-12 w-12 hover:scale-105 transition-all duration-300 drop-shadow-xs shrink-0" />
@@ -112,7 +118,7 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
                 Agricultural Training College
               </span>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
@@ -128,9 +134,13 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
                     onMouseEnter={() => setCoursesDropdownOpen(true)}
                     onMouseLeave={() => setCoursesDropdownOpen(false)}
                   >
-                    <button
+                    <a
+                      href={getViewHref(item.id)}
                       id={`nav-link-${item.id}`}
-                      onClick={() => handleNavClick(item.id)}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        handleNavClick(item.id);
+                      }}
                       className={`flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all duration-150 cursor-pointer ${
                         isActive 
                           ? 'bg-[#2E221C] text-[#FAF6F0] shadow-xs' 
@@ -140,7 +150,7 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
                       <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#C28A4E]' : 'text-[#8E7C74]'}`} />
                       <span>{item.label}</span>
                       <ChevronDown className="h-3 w-3 text-[#8E7C74] group-hover:rotate-180 transition-transform duration-200" />
-                    </button>
+                    </a>
 
                     {/* Dropdown Menu */}
                     <div className="absolute top-full left-0 w-80 bg-white border border-[#2E221C]/10 rounded-2xl shadow-xl p-3 space-y-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
@@ -148,10 +158,14 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
                         Academic Departments
                       </div>
                       {courseDepartments.map((dept, dIdx) => (
-                        <div
+                        <a
                           key={dIdx}
-                          onClick={() => handleNavClick(dept.directLink)}
-                          className={`p-2.5 rounded-xl transition-colors cursor-pointer space-y-1 ${
+                          href={getViewHref(dept.directLink)}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            handleNavClick(dept.directLink);
+                          }}
+                          className={`block p-2.5 rounded-xl transition-colors cursor-pointer space-y-1 ${
                             dept.directLink === 'coffee-school-nairobi' 
                               ? 'bg-[#C28A4E]/10 hover:bg-[#C28A4E]/15 border border-[#C28A4E]/20' 
                               : 'hover:bg-[#FAF6F0]'
@@ -173,16 +187,20 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
                           <p className="text-[11px] text-[#8E7C74] line-clamp-2 leading-relaxed">
                             {dept.desc}
                           </p>
-                        </div>
+                        </a>
                       ))}
                       <div className="pt-2 border-t border-[#2E221C]/5">
-                        <button
-                          onClick={() => handleNavClick('courses')}
+                        <a
+                          href="/courses"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            handleNavClick('courses');
+                          }}
                           className="w-full text-center text-xs font-bold text-[#C28A4E] hover:text-[#A9743B] py-1 flex items-center justify-center space-x-1 cursor-pointer"
                         >
                           <span>Explore All Programs</span>
                           <ArrowRight className="h-3 w-3" />
-                        </button>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -190,10 +208,14 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
               }
 
               return (
-                <button
+                <a
                   key={item.id}
+                  href={getViewHref(item.id)}
                   id={`nav-link-${item.id}`}
-                  onClick={() => handleNavClick(item.id)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleNavClick(item.id);
+                  }}
                   className={`flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all duration-150 cursor-pointer ${
                     isActive 
                       ? 'bg-[#2E221C] text-[#FAF6F0] shadow-xs' 
@@ -202,21 +224,25 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
                 >
                   <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#C28A4E]' : 'text-[#8E7C74]'}`} />
                   <span>{item.label}</span>
-                </button>
+                </a>
               );
             })}
           </div>
 
           {/* Action CTA Button */}
           <div className="hidden lg:flex items-center space-x-2">
-            <button
+            <a
+              href="/admissions"
               id="nav-btn-apply"
-              onClick={() => handleNavClick('admissions')}
+              onClick={(event) => {
+                event.preventDefault();
+                handleNavClick('admissions');
+              }}
               className="relative flex items-center space-x-1.5 bg-[#C28A4E] hover:bg-[#A9743B] text-white px-4 py-2.5 rounded-xl font-bold text-xs tracking-wide shadow-xs hover:shadow-md transition-all transform hover:-translate-y-0.5 cursor-pointer"
             >
               <span>Apply Online</span>
               <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -240,10 +266,14 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
             const Icon = item.icon;
             const isActive = currentView === item.id;
             return (
-              <button
+              <a
                 key={item.id}
+                href={getViewHref(item.id)}
                 id={`mobile-nav-link-${item.id}`}
-                onClick={() => handleNavClick(item.id)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleNavClick(item.id);
+                }}
                 className={`flex items-center space-x-3 w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                   isActive 
                     ? 'bg-[#2E221C] text-[#FAF6F0]' 
@@ -252,19 +282,23 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
               >
                 <Icon className={`h-4 w-4 ${isActive ? 'text-[#C28A4E]' : 'text-[#8E7C74]'}`} />
                 <span>{item.label}</span>
-              </button>
+              </a>
             );
           })}
           
           <div className="pt-3 border-t border-[#2E221C]/10">
-            <button
+            <a
+              href="/admissions"
               id="mobile-nav-btn-apply"
-              onClick={() => handleNavClick('admissions')}
+              onClick={(event) => {
+                event.preventDefault();
+                handleNavClick('admissions');
+              }}
               className="flex items-center justify-center space-x-2 w-full bg-[#C28A4E] text-white py-3 rounded-xl font-bold text-sm shadow-xs hover:bg-[#A9743B] transition-colors cursor-pointer"
             >
               <span>Apply Online Now</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
           </div>
         </div>
       )}

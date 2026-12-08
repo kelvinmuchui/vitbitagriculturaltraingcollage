@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://vibitagriculturaltrainingcollege.co.ke/sitemap.xml
+Sitemap: https://www.vibitagriculturaltrainingcollege.co.ke/sitemap.xml
