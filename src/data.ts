@@ -60,7 +60,7 @@ export const COURSES: Course[] = [
     ],
     image: courseBaristaSkills,
     fees: {
-      tuition: 50000,
+      tuition: 40000,
       labFee: 0,
       deposit: 0
     },
@@ -102,7 +102,7 @@ export const COURSES: Course[] = [
     ],
     image: courseAgronomy,
     fees: {
-      tuition: 80000,
+      tuition: 60000,
       labFee: 0,
       deposit: 0
     },
@@ -130,7 +130,7 @@ export const COURSES: Course[] = [
     category: "diploma",
     department: "coffee",
     subCategory: "Sensory & Quality Technology",
-    duration: "8 weeks",
+    duration: "12 weeks",
     level: "Advanced Certificate / Diploma",
     certification: "TVET Certificate in Coffee Cupping, Technology & Sensory Quality Control",
     description: "Comprehensive training combining coffee cupping, SCA sensory protocols, flavor wheel analysis, green bean defect grading, moisture testing metrics, and laboratory quality control.",
@@ -225,8 +225,8 @@ export const COURSES: Course[] = [
     ],
     image: imageAiCoffeeIndustry,
     fees: {
-      tuition: 50000,
-      labFee: 10000,
+      tuition: 60000,
+      labFee: 0,
       deposit: 0
     },
     schedule: "Weekend Hybrid (Online Lectures + On-Campus Coffee Tech Lab)",
@@ -253,13 +253,13 @@ export const COURSES: Course[] = [
      ========================================================================= */
   {
     id: "agripreneurship",
-    title: "Agripreneurship & Commodity Export Logistics",
+    title: "Agripreneurship Level 5",
     category: "professional",
     department: "agriculture",
     subCategory: "Agribusiness & Trade",
-    duration: "8 Weeks",
-    level: "Certificate & Practical Modules",
-    certification: "TVET Approved Certificate in Agripreneurship",
+    duration: "1 Year (3 Semesters)",
+    level: "Level 5",
+    certification: "Certificate in Agripreneurship Level 5",
     description: "Build scalable agribusiness ventures. Master global commodity supply chains, direct export trade protocols, farm financial bookkeeping, hedging on commodity exchanges, and agricultural investment pitch decks.",
     syllabus: [
       "Business Model Generation for Commercial & Contract Farms",
@@ -270,11 +270,11 @@ export const COURSES: Course[] = [
     ],
     image: courseAgripreneurship,
     fees: {
-      tuition: 40000,
-      labFee: 20000,
+      tuition: 90000,
+      labFee: 0,
       deposit: 0
     },
-    schedule: "Weekend and Evening Hybrid",
+    schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
     requirements: [
       "Interest in commercial agriculture, commodity export, and farm investments",
       "Basic business arithmetic and secondary education background",
@@ -292,6 +292,114 @@ export const COURSES: Course[] = [
     seoTitle: "Agribusiness Course in Kenya | Agripreneurship & Export Training | VIBIT",
     metaDescription: "Learn commercial agribusiness, commodity export logistics, and farm financial management at VIBIT Agricultural Training College Nairobi.",
     primaryKeyword: "agribusiness course in Kenya"
+  },
+  {
+    id: "agripreneurship-level-3",
+    title: "Agripreneurship Level 3",
+    category: "professional",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "Level 3",
+    level: "Level 3",
+    certification: "Certificate in Agripreneurship Level 3",
+    description: "Foundational practical training in agricultural enterprise, farm bookkeeping, marketing, and sustainable production.",
+    syllabus: ["Agricultural enterprise foundations", "Farm bookkeeping", "Agricultural marketing", "Sustainable production"],
+    image: courseAgripreneurship,
+    fees: { tuition: 25000, labFee: 5000, deposit: 5000 },
+    schedule: "Level 3",
+    requirements: ["Open entry subject to admissions review"],
+    careers: ["Farm assistant", "Agricultural enterprise starter", "Agricultural marketing assistant"],
+    intakes: ["January", "May", "September"]
+  },
+  {
+    id: "agripreneurship-level-4",
+    title: "Agripreneurship Level 4",
+    category: "professional",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "2 Semesters",
+    level: "Level 4",
+    certification: "Certificate in Agripreneurship Level 4",
+    description: "Intermediate agribusiness training covering farm enterprise planning, financial management, value chains, and market development.",
+    syllabus: ["Farm enterprise planning", "Agribusiness financial management", "Value chains", "Market development"],
+    image: courseAgripreneurship,
+    fees: { tuition: 65000, labFee: 5000, deposit: 5000 },
+    schedule: "Semester 1: KSh 45,000; Semester 2: KSh 30,000",
+    requirements: ["Relevant Level 3 qualification or equivalent experience"],
+    careers: ["Farm supervisor", "Agribusiness coordinator", "Agricultural sales and marketing officer"],
+    intakes: ["January", "May", "September"]
+  },
+  {
+    id: "agripreneurship-level-5",
+    title: "Agripreneurship Level 5",
+    category: "certificate",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "1 Year (3 Semesters)",
+    level: "Level 5",
+    certification: "Certificate in Agripreneurship Level 5",
+    description: "Comprehensive agribusiness qualification for managing agricultural enterprises, value chains, finance, and market opportunities.",
+    syllabus: ["Agribusiness management", "Agricultural finance", "Value addition", "Market and export planning"],
+    image: courseAgripreneurship,
+    fees: { tuition: 90000, labFee: 0, deposit: 0 },
+    schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
+    requirements: ["Relevant Level 4 qualification or equivalent"],
+    careers: ["Agribusiness manager", "Agricultural enterprise officer", "Value-chain coordinator"],
+    intakes: ["January", "May", "September"]
+  },
+  {
+    id: "agripreneurship-level-6",
+    title: "Agripreneurship Level 6",
+    category: "diploma",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "2 Years (6 Semesters)",
+    level: "Level 6",
+    certification: "Diploma in Agripreneurship Level 6",
+    description: "Advanced two-year diploma in agricultural entrepreneurship, enterprise leadership, export trade, and strategic agribusiness management.",
+    syllabus: ["Strategic agribusiness leadership", "Agricultural export trade", "Enterprise finance", "Agricultural project management"],
+    image: courseAgripreneurship,
+    fees: { tuition: 180000, labFee: 0, deposit: 0 },
+    schedule: "KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
+    requirements: ["Relevant Level 5 qualification or equivalent"],
+    careers: ["Agribusiness director", "Agricultural project manager", "Export enterprise manager"],
+    intakes: ["January", "May", "September"]
+  },
+  {
+    id: "certificate-agripreneurship",
+    title: "Certificate in Agripreneurship",
+    category: "certificate",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "1 Year (3 Semesters)",
+    level: "Certificate",
+    certification: "Certificate in Agripreneurship",
+    description: "A one-year practical agripreneurship certificate covering agricultural enterprise operations, finance, marketing, and value addition.",
+    syllabus: ["Agricultural enterprise operations", "Business finance", "Marketing", "Value addition"],
+    image: courseAgripreneurship,
+    fees: { tuition: 90000, labFee: 0, deposit: 0 },
+    schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
+    requirements: ["Open entry subject to admissions requirements"],
+    careers: ["Agripreneur", "Agricultural enterprise officer", "Farm marketing assistant"],
+    intakes: ["January", "May", "September"]
+  },
+  {
+    id: "diploma-agripreneurship",
+    title: "Diploma in Agripreneurship",
+    category: "diploma",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "2 Years (6 Semesters)",
+    level: "Diploma",
+    certification: "Diploma in Agripreneurship",
+    description: "A two-year diploma preparing graduates for agricultural enterprise leadership, project management, cooperative work, and export trade.",
+    syllabus: ["Agribusiness leadership", "Agricultural project management", "Cooperative systems", "Export and trade"],
+    image: courseAgripreneurship,
+    fees: { tuition: 180000, labFee: 0, deposit: 0 },
+    schedule: "KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
+    requirements: ["Relevant certificate qualification or equivalent"],
+    careers: ["Agribusiness manager", "Agricultural project officer", "Cooperative manager"],
+    intakes: ["January", "May", "September"]
   },
   // {
   //   id: "sustainable-agriculture",
@@ -353,9 +461,9 @@ export const COURSES: Course[] = [
     ],
     image: courseGeneralAgric,
     fees: {
-      tuition: 120000,
-      labFee: 15000,
-      deposit: 0
+      tuition: 90000,
+      labFee: 5000,
+      deposit: 5000
     },
     schedule: "Full-Time (Mon - Fri) or Modular Block Release",
     requirements: [
@@ -396,9 +504,9 @@ export const COURSES: Course[] = [
     ],
     image: courseGeneralAgricLevel6,
     fees: {
-      tuition: 130000,
-      labFee: 25000,
-      deposit: 0
+      tuition: 180000,
+      labFee: 5000,
+      deposit: 5000
     },
     schedule: "Full-Time or Executive Modular",
     requirements: [
@@ -612,11 +720,11 @@ export const COURSES: Course[] = [
     ],
     image: courseCoopDiploma,
     fees: {
-      tuition: 270000,
+      tuition: 180000,
       labFee: 0,
       deposit: 0
     },
-    schedule: "Full-Time / Executive Modular Seminars (KSh 45,000 / semester)",
+    schedule: "2 Years (6 Semesters): KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
     requirements: [
       "KCSE C- (Minus) or Certificate in Co-operative Management / Business Administration",
       "Passionate about agricultural cooperative leadership and governance"
@@ -653,11 +761,11 @@ export const COURSES: Course[] = [
     ],
     image: courseCoopCert,
     fees: {
-      tuition: 135000,
+      tuition: 90000,
       labFee: 0,
       deposit: 0
     },
-    schedule: "Full-Time or Block Release (KSh 45,000 / semester)",
+    schedule: "1 Year (3 Semesters): KSh 35,000 / KSh 30,000 / KSh 25,000",
     requirements: [
       "KCSE D (Plain) or equivalent TVET Level 4 Certificate",
       "Cooperative society staff, committee members, and youth leaders"
@@ -784,7 +892,7 @@ export const COURSES: Course[] = [
     ],
     image: courseMixology,
     fees: {
-      tuition: 60000,
+      tuition: 45000,
       labFee: 0,
       deposit: 0
     },
@@ -808,13 +916,13 @@ export const COURSES: Course[] = [
   },
   {
     id: "food-beverage-management-level-2",
-    title: "Food and Beverage management level 3 waiter module 1",
+    title: "Food and Beverage Management Level 3",
     category: "certificate",
     department: "hospitality",
     subCategory: "Food & Beverage Management",
     duration: "3 months",
-    level: "Level 2 Certificate (TVET CDACC)",
-    certification: "TVET CDACC National Certificate in Food and Beverage Management (Level 2 Waiter Module 1)",
+    level: "Level 3",
+    certification: "Certificate in Food and Beverage Management Level 3",
     description: "Professional fast-track entry course for restaurant and dining service. Master exquisite table setting covers, order taking, tray balance, plate clearing, beverage service sequences, food hygiene, and dining room etiquette.",
     syllabus: [
       "Introduction to Food & Beverage Service Industry & Hierarchy",
@@ -826,7 +934,7 @@ export const COURSES: Course[] = [
     ],
     image: imageTableSettingLuxury,
     fees: {
-      tuition: 50000,
+      tuition: 35000,
       labFee: 0,
       deposit: 0
     },
@@ -851,7 +959,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "food-beverage-management-level-4",
-    title: "Food and beverage management level 4 - waiter module 1 and 2",
+    title: "Food and Beverage Management Level 4",
     category: "certificate",
     department: "hospitality",
     subCategory: "Food & Beverage Management",
@@ -869,7 +977,7 @@ export const COURSES: Course[] = [
     ],
     image: imageTableSettingLuxury,
     fees: {
-      tuition: 85000,
+      tuition: 65000,
       labFee: 0,
       deposit: 0
     },

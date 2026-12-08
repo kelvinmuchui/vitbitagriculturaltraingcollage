@@ -689,7 +689,7 @@ export default function CoffeeSchoolNairobiView({
                     <div className="flex items-center justify-between text-[#8E7C74]">
                       <span>Tuition Fee:</span>
                       <span className="font-bold text-[#2E221C]">
-                        KSh {course.fees?.tuition ? course.fees.tuition.toLocaleString() : (typeof course.fees === 'number' ? (course.fees as number).toLocaleString() : 'Contact Admissions')}
+                        KSh {course.fees ? (course.fees.tuition + course.fees.labFee + course.fees.deposit).toLocaleString() : 'Contact Admissions'}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[#8E7C74]">

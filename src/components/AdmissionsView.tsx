@@ -281,7 +281,7 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
                     <div className="flex justify-between items-center font-bold text-sm text-[#2E221C] border-t border-[#2E221C]/10 pt-3">
                       <span>Total Course Fees:</span>
                       <span className="font-serif text-[#C28A4E] text-lg font-extrabold">
-                        KSh {(selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee).toLocaleString()}
+                        KSh {(selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee + selectedCalcCourse.fees.deposit).toLocaleString()}
                       </span>
                     </div>
                   </div>
@@ -293,13 +293,13 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
                       <div className="p-2 bg-white rounded-lg border border-[#2E221C]/5">
                         <span className="text-gray-500 block">Initial Deposit:</span>
                         <strong className="text-gray-900 font-bold">
-                          KSh {Math.round((selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee) * 0.5).toLocaleString()}
+                          KSh {Math.round((selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee + selectedCalcCourse.fees.deposit) * 0.5).toLocaleString()}
                         </strong>
                       </div>
                       <div className="p-2 bg-white rounded-lg border border-[#2E221C]/5">
                         <span className="text-gray-500 block">2nd Installment:</span>
                         <strong className="text-gray-900 font-bold">
-                          KSh {Math.round((selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee) * 0.5).toLocaleString()}
+                          KSh {Math.round((selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee + selectedCalcCourse.fees.deposit) * 0.5).toLocaleString()}
                         </strong>
                       </div>
                     </div>

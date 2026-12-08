@@ -768,7 +768,7 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                                 <div className="flex justify-between items-center font-bold text-[#2E221C] border-t border-[#2E221C]/10 pt-1.5 mt-1">
                                   <span>Total Program Fees:</span>
                                   <span className="font-serif font-extrabold text-[#C28A4E]">
-                                    KSh {(course.fees.tuition + course.fees.labFee).toLocaleString()}
+                                    KSh {(course.fees.tuition + course.fees.labFee + course.fees.deposit).toLocaleString()}
                                   </span>
                                 </div>
                                 {course.schedule && (course.schedule.includes('term') || course.schedule.includes('Term') || course.schedule.includes('semester')) && (
