@@ -1688,8 +1688,8 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                         </div>
                       </div>
                       <div>
-                        <strong className="text-xs text-[#2E221C] block">Dr. Kenneth Njeru, Ph.D.</strong>
-                        <span className="text-[10px] text-gray-400 block">Director of Academic Affairs, VIBIT</span>
+                        <strong className="text-xs text-[#2E221C] block">Violet Chekoech</strong>
+                        <span className="text-[10px] text-gray-400 block">Principal, VIBIT</span>
                       </div>
                     </div>
 
