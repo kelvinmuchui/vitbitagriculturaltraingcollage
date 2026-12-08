@@ -7,6 +7,7 @@ import {
   HelpCircle, Check, Compass, Eye, Heart, Printer, Utensils 
 } from 'lucide-react';
 import { Course } from '../types';
+import Logo from './Logo';
 
 // Import our real student and campus photos
 import coursesHeroBanner from '../assets/images/courses_hero_banner_1784976350863.jpg';
@@ -1544,17 +1545,13 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                     <div className="text-center sm:text-left space-y-1.5">
                       <span className="text-[10px] font-mono font-bold tracking-widest text-[#C28A4E] uppercase">ACADEMIC REGISTRY & COMMISSION</span>
                       <h2 className="font-serif text-xl sm:text-2xl font-black tracking-tight text-[#2E221C]">
-                        VBIT School of Coffee and Agribusiness
+                        VIBIT Agricultural Training College
                       </h2>
                       <p className="text-xs text-gray-500 max-w-lg leading-relaxed">
                         TVET Registered Center for Advanced Sensory Analysis, Farm Management Cooperatives, & Espresso Engineering. Kenya National Framework Standards.
                       </p>
                     </div>
-                    {/* Simulated Logo Emblem */}
-                    <div className="h-20 w-20 rounded-2xl border-2 border-dashed border-[#C28A4E]/30 p-2.5 flex flex-col items-center justify-center text-center bg-[#FAF6F0] shrink-0 print-header-seal">
-                      <Coffee className="h-6 w-6 text-[#C28A4E]" />
-                      <span className="text-[8px] font-mono font-bold text-[#2E221C]/60 mt-1">VBIT SEAL</span>
-                    </div>
+                    <Logo className="h-20 w-20 shrink-0 print-header-seal" />
                   </div>
 
                   {/* Program Meta Box */}
@@ -1682,10 +1679,7 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                     <div className="space-y-4">
                       <span className="text-[9px] font-mono text-gray-400 block uppercase">Registrar Official Attestation</span>
                       <div className="border-b border-[#2E221C]/30 h-10 w-48 relative">
-                        {/* Stamp Placeholder in print */}
-                        <div className="absolute right-0 -top-4 h-12 w-12 border border-[#C28A4E]/30 rounded-full flex items-center justify-center bg-[#FAF6F0]/50 text-[6px] font-bold text-[#C28A4E] rotate-12 uppercase print-header-seal print-text-dark">
-                          VIBIT REGISTRY
-                        </div>
+                        <Logo className="absolute right-0 -top-4 h-12 w-12 border border-[#C28A4E]/30 rounded-full bg-[#FAF6F0]/50 print-header-seal" />
                       </div>
                       <div>
                         <strong className="text-xs text-[#2E221C] block">Violet Chekoech</strong>
