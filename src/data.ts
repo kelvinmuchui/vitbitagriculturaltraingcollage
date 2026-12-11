@@ -1,6 +1,6 @@
 import { Course, Facility, Testimonial, EnrollmentStep, FAQItem } from './types';
 
-// Import distinct, non-repeating image assets for every single item
+// Course and facility image assets
 import courseBaristaSkills from './assets/images/course_barista_skills_1784976448236.jpg';
 import courseAgripreneurship from './assets/images/course_agripreneurship_1784976463709.jpg';
 import courseAgronomy from './assets/images/course_agronomy_1784976477732.jpg';
@@ -16,6 +16,7 @@ import facilitySoilAnalytics from './assets/images/facility_soil_analytics_17849
 import courseGeneralAgric from './assets/images/course_general_agric_1791444493905.jpg';
 import courseGeneralAgricLevel6 from './assets/images/general_agriculture_level_6_students.jpeg';
 import agricultureExtensionLevel6Image from './assets/images/agriculture_extension_level_6_fieldwork.jpeg';
+import agricultureExtensionFieldPractice from './assets/images/agriculture_extension_level_6_field_practice.jpeg';
 import horticultureProductionLevel5Image from './assets/images/horticulture_production_level_5_nursery.jpeg';
 import horticultureProductionLevel6Image from './assets/images/horticulture_production_level_6_nursery_practice.jpeg';
 import courseHorticultureFarm from './assets/images/course_horticulture_farm_1791444505047.jpg';
@@ -304,7 +305,7 @@ export const COURSES: Course[] = [
     certification: "Certificate in Agripreneurship Level 3",
     description: "Foundational practical training in agricultural enterprise, farm bookkeeping, marketing, and sustainable production.",
     syllabus: ["Agricultural enterprise foundations", "Farm bookkeeping", "Agricultural marketing", "Sustainable production"],
-    image: courseAgripreneurship,
+    image: coffeeCherriesDrying,
     fees: { tuition: 25000, labFee: 5000, deposit: 5000, total: 40000 },
     schedule: "Level 3 total course fee: KSh 40,000",
     requirements: ["Open entry subject to admissions review"],
@@ -322,7 +323,7 @@ export const COURSES: Course[] = [
     certification: "Certificate in Agripreneurship Level 4",
     description: "Intermediate agribusiness training covering farm enterprise planning, financial management, value chains, and market development.",
     syllabus: ["Farm enterprise planning", "Agribusiness financial management", "Value chains", "Market development"],
-    image: courseAgripreneurship,
+    image: sortingBeans,
     fees: { tuition: 65000, labFee: 5000, deposit: 5000, total: 80000 },
     schedule: "Semester 1 total: KSh 40,000; Semester 2 total: KSh 40,000",
     requirements: ["Relevant Level 3 qualification or equivalent experience"],
@@ -340,7 +341,7 @@ export const COURSES: Course[] = [
     certification: "Certificate in Agripreneurship Level 5",
     description: "Comprehensive agribusiness qualification for managing agricultural enterprises, value chains, finance, and market opportunities.",
     syllabus: ["Agribusiness management", "Agricultural finance", "Value addition", "Market and export planning"],
-    image: courseAgripreneurship,
+    image: facilityRoasteryQc,
     fees: { tuition: 90000, labFee: 0, deposit: 0 },
     schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
     requirements: ["Relevant Level 4 qualification or equivalent"],
@@ -358,7 +359,7 @@ export const COURSES: Course[] = [
     certification: "Diploma in Agripreneurship Level 6",
     description: "Advanced two-year diploma in agricultural entrepreneurship, enterprise leadership, export trade, and strategic agribusiness management.",
     syllabus: ["Strategic agribusiness leadership", "Agricultural export trade", "Enterprise finance", "Agricultural project management"],
-    image: courseAgripreneurship,
+    image: facilityCoffeeNursery,
     fees: { tuition: 180000, labFee: 0, deposit: 0 },
     schedule: "KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
     requirements: ["Relevant Level 5 qualification or equivalent"],
@@ -376,7 +377,7 @@ export const COURSES: Course[] = [
     certification: "Certificate in Agripreneurship",
     description: "A one-year practical agripreneurship certificate covering agricultural enterprise operations, finance, marketing, and value addition.",
     syllabus: ["Agricultural enterprise operations", "Business finance", "Marketing", "Value addition"],
-    image: courseAgripreneurship,
+    image: courseHorticultureFarm,
     fees: { tuition: 90000, labFee: 0, deposit: 0 },
     schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
     requirements: ["Open entry subject to admissions requirements"],
@@ -394,7 +395,7 @@ export const COURSES: Course[] = [
     certification: "Diploma in Agripreneurship",
     description: "A two-year diploma preparing graduates for agricultural enterprise leadership, project management, cooperative work, and export trade.",
     syllabus: ["Agribusiness leadership", "Agricultural project management", "Cooperative systems", "Export and trade"],
-    image: courseAgripreneurship,
+    image: homeAgronomyPreview,
     fees: { tuition: 180000, labFee: 0, deposit: 0 },
     schedule: "KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
     requirements: ["Relevant certificate qualification or equivalent"],
@@ -546,7 +547,7 @@ export const COURSES: Course[] = [
       "Climate-Smart Agriculture & Soil Fertility Extension",
       "Agricultural Communication Skills & Information Dissemination"
     ],
-    image: homeAgronomyPreview,
+    image: agricultureExtensionLevel6Image,
     fees: {
       tuition: 65000,
       labFee: 15000,
@@ -589,7 +590,7 @@ export const COURSES: Course[] = [
       "Sustainable Natural Resource Management & Watershed Extension",
       "Research Methods in Extension & Field Practicum Dissertation"
     ],
-    image: agricultureExtensionLevel6Image,
+    image: agricultureExtensionFieldPractice,
     fees: {
       tuition: 130000,
       labFee: 25000,
@@ -934,7 +935,7 @@ export const COURSES: Course[] = [
       "Guest Greeting, Order Taking, Food Service Sequence & Etiquette",
       "Hospitality Personal Hygiene, Grooming Standards & Safety"
     ],
-    image: imageTableSettingLuxury,
+    image: courseWaiterService,
     fees: {
       tuition: 35000,
       labFee: 0,

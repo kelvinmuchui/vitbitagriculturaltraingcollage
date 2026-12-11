@@ -49,6 +49,22 @@ const OFFICIAL_FEE_SCHEDULE_COURSE_IDS = new Set([
   'food-beverage-management-level-6'
 ]);
 
+const OFFICIAL_IMAGE_COURSE_IDS = new Set([
+  'agripreneurship-level-3',
+  'agripreneurship-level-4',
+  'agripreneurship-level-5',
+  'agripreneurship-level-6',
+  'certificate-agripreneurship',
+  'diploma-agripreneurship',
+  'agriculture-extension-level-5',
+  'agriculture-extension-level-6',
+  'food-beverage-management-level-2',
+  'food-beverage-management-level-4'
+]);
+
+const COURSE_CATALOG_REFRESH_KEY = 'vibit_course_catalog_refresh';
+const COURSE_CATALOG_REFRESH_VERSION = 'official-fees-and-unique-images-v1';
+
 interface ErrorBoundaryState {
   hasError: boolean;
   message: string;
@@ -200,25 +216,35 @@ export default function App() {
 
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
+      let parsed: Course[] | undefined;
       try {
-        const parsed: Course[] = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const currentOfficialCourses = new Map(COURSES.map((course) => [course.id, course]));
-          return parsed.map((course) => {
-            if (!OFFICIAL_FEE_COURSE_IDS.has(course.id)) return course;
-            const officialCourse = currentOfficialCourses.get(course.id);
-            if (!officialCourse) return course;
-            return {
-              ...course,
-              fees: officialCourse.fees,
-              ...(OFFICIAL_FEE_SCHEDULE_COURSE_IDS.has(course.id)
-                ? { schedule: officialCourse.schedule }
-                : {})
-            };
-          });
-        }
+        parsed = JSON.parse(saved);
       } catch (e) { console.error(e); }
+
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        if (localStorage.getItem(COURSE_CATALOG_REFRESH_KEY) === COURSE_CATALOG_REFRESH_VERSION) {
+          return parsed;
+        }
+
+        const currentOfficialCourses = new Map(COURSES.map((course) => [course.id, course]));
+        const refreshedCourses = parsed.map((course) => {
+          const officialCourse = currentOfficialCourses.get(course.id);
+          if (!officialCourse) return course;
+          return {
+            ...course,
+            ...(OFFICIAL_FEE_COURSE_IDS.has(course.id) ? { fees: officialCourse.fees } : {}),
+            ...(OFFICIAL_FEE_SCHEDULE_COURSE_IDS.has(course.id)
+              ? { schedule: officialCourse.schedule }
+              : {}),
+            ...(OFFICIAL_IMAGE_COURSE_IDS.has(course.id) ? { image: officialCourse.image } : {})
+          };
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(refreshedCourses));
+        localStorage.setItem(COURSE_CATALOG_REFRESH_KEY, COURSE_CATALOG_REFRESH_VERSION);
+        return refreshedCourses;
+      }
     }
+    localStorage.setItem(COURSE_CATALOG_REFRESH_KEY, COURSE_CATALOG_REFRESH_VERSION);
     return COURSES;
   });
 
