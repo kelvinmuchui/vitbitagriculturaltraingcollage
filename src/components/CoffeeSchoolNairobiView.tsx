@@ -733,7 +733,7 @@ export default function CoffeeSchoolNairobiView({
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs leading-relaxed text-[#2E221C]/85">
               <div className="space-y-1.5 bg-white p-4 rounded-xl border border-[#2E221C]/10">
-                <span className="font-bold text-[#C28A4E] uppercase text-[10px] block">Short Courses & Masterclasses (1–8 Wks)</span>
+                <span className="font-bold text-[#C28A4E] uppercase text-[10px] block">Short Courses & Masterclasses (8–12 Wks)</span>
                 <p className="font-bold text-[#2E221C]">Open Entry (No Minimum Grade)</p>
                 <p className="text-[#8E7C74]">Open to coffee enthusiasts, aspiring baristas, working professionals, cafe managers, and farmers.</p>
               </div>

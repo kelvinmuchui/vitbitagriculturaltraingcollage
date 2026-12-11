@@ -52,17 +52,17 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
       id: "coffee-courses",
       title: "Coffee Courses Catalog",
       icon: Coffee,
-      badge: "6 Specialized Tracks",
-      desc: "Full Syllabus & Fee Structure for all Barista, Roasting & Agronomy Certifications",
+      badge: "5 Specialized Tracks",
+      desc: "Coffee Barista Skills, Agronomy, Cupping & Technology, Roasting & AI in Coffee Industry",
       color: "text-[#C28A4E]",
       directLink: "courses"
     },
     {
       id: "agri-courses",
-      title: "Agriculture & Extension",
+      title: "Agriculture & Agribusiness",
       icon: Leaf,
-      badge: "Level 5 & 6",
-      desc: "General Agriculture, Horticulture, Extension, Agripreneurship & Crop Science",
+      badge: "Levels 3–6",
+      desc: "General Agriculture (Levels 5 & 6) and Agripreneurship (Levels 3, 4, 5 & 6)",
       color: "text-emerald-600",
       directLink: "courses"
     },
@@ -70,8 +70,8 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
       id: "hospitality-courses",
       title: "Hospitality & Beverage Arts",
       icon: Utensils,
-      badge: "Level 2, 3 & 4",
-      desc: "Professional Mixology & F&B Waiter Modules (Table Setting & Silver Service)",
+      badge: "Levels 3 & 4",
+      desc: "Mixology & Food and Beverage Service (Waiter) Level 3 & Level 4",
       color: "text-rose-600",
       directLink: "courses"
     },
@@ -80,7 +80,7 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
       title: "TVET Programmes",
       icon: Award,
       badge: "CDACC Level 5 & 6",
-      desc: "Food & Beverage Production (Level 5), F&B Management (Level 6) & Co-operative Management",
+      desc: "Food & Beverage Management (Level 5), F&B Operations (Level 6) & Co-operative Management",
       color: "text-amber-700",
       directLink: "courses"
     }

@@ -55,7 +55,7 @@ const FLAVOR_GROUPS: FlavorGroup[] = [
     roastFit: "Light Roast, Wet/Washed processing",
     origins: "Kenya (Nyeri, Kirinyaga), Ethiopia (Yirgacheffe)",
     matchingCourseId: "coffee-cupping-technology",
-    matchingCourseTitle: "Coffee cupping and technology",
+    matchingCourseTitle: "Coffee Cupping & Technology",
     category: "Enzymatic / Organic Acids",
     sliders: { acidity: 92, body: 48, sweetness: 78 }
   },
@@ -87,7 +87,7 @@ const FLAVOR_GROUPS: FlavorGroup[] = [
     roastFit: "Medium Roast, Pulped Natural / Honey processing",
     origins: "Costa Rica (Tarrazu), El Salvador (Bourbon cultivar)",
     matchingCourseId: "coffee-roasting",
-    matchingCourseTitle: "Coffee Roasting Technology",
+    matchingCourseTitle: "Coffee Roasting",
     category: "Sugar Browning",
     sliders: { acidity: 52, body: 72, sweetness: 94 }
   },
@@ -103,7 +103,7 @@ const FLAVOR_GROUPS: FlavorGroup[] = [
     roastFit: "Medium-Dark Roast, Traditional Natural processing",
     origins: "Brazil (Sul de Minas), Colombia (Huila Excelso)",
     matchingCourseId: "coffee-roasting",
-    matchingCourseTitle: "Coffee Roasting Technology",
+    matchingCourseTitle: "Coffee Roasting",
     category: "Maillard Reaction & Pyrolytic",
     sliders: { acidity: 28, body: 88, sweetness: 82 }
   },
@@ -161,7 +161,7 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
   const departments = [
     { id: 'all', label: 'All Departments', icon: BookOpen, count: courses.length },
     { id: 'coffee', label: '☕ Coffee Academy', icon: Coffee, count: courses.filter(c => c.department === 'coffee').length },
-    { id: 'agriculture', label: '🌱 Agriculture & Extension', icon: Leaf, count: courses.filter(c => c.department === 'agriculture').length },
+    { id: 'agriculture', label: '🌱 Agriculture & Agribusiness', icon: Leaf, count: courses.filter(c => c.department === 'agriculture').length },
     { id: 'hospitality', label: '🍽️ Hospitality & F&B', icon: Utensils, count: courses.filter(c => c.department === 'hospitality').length },
     { id: 'tvet', label: '📜 TVET Programmes', icon: Award, count: courses.filter(c => c.department === 'tvet').length },
   ];
@@ -238,12 +238,12 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
       }
     } else if (q1 === 'business') {
       if (q2 === 'short' || q2 === 'medium') {
-        courseId = 'agripreneurship';
+        courseId = 'agripreneurship-level-5';
       } else {
         if (q3 === 'agri_leader') {
           courseId = 'cooperative-management-diploma';
         } else {
-          courseId = 'agripreneurship';
+          courseId = 'agripreneurship-level-5';
         }
       }
     } else {
@@ -350,7 +350,7 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E221C]/90 via-transparent to-transparent"></div>
                 <div className="absolute bottom-3 left-3 right-3 text-center bg-[#2E221C]/80 backdrop-blur-sm py-2 px-3 rounded-xl border border-white/10">
-                  <span className="text-[11px] text-gray-300 font-medium">Over 12 Accredited Industry Tracks</span>
+                  <span className="text-[11px] text-gray-300 font-medium">{courses.length} Accredited Industry Tracks</span>
                 </div>
               </div>
             </motion.div>
@@ -697,7 +697,9 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                                 {course.requirements && (
                                   <div className="text-[11px] bg-white border border-[#2E221C]/10 rounded-xl p-2.5 space-y-0.5">
                                     <span className="text-[9px] uppercase font-bold text-[#8E7C74] tracking-wider block">Entry Requirements:</span>
-                                    <p className="text-[#2E221C]/90 font-medium">{course.requirements}</p>
+                                    <p className="text-[#2E221C]/90 font-medium">
+                                      {Array.isArray(course.requirements) ? course.requirements.join(' • ') : course.requirements}
+                                    </p>
                                   </div>
                                 )}
                                 
@@ -761,6 +763,12 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                                   <span>Tuition Fees:</span>
                                   <span className="font-semibold">KSh {course.fees.tuition.toLocaleString()}</span>
                                 </div>
+                                {course.fees.deposit > 0 && (
+                                  <div className="flex justify-between items-center text-[#2E221C]/80 text-[11px]">
+                                    <span>Registration Fees:</span>
+                                    <span className="font-semibold">KSh {course.fees.deposit.toLocaleString()}</span>
+                                  </div>
+                                )}
                                 {course.fees.labFee > 0 && (
                                   <div className="flex justify-between items-center text-[#2E221C]/80 text-[11px]">
                                     <span>Practical / Materials Fees:</span>
@@ -778,9 +786,9 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                                     The published total is shown as stated in the fee schedule; its itemized amounts do not add up to this total.
                                   </p>
                                 )}
-                                {course.schedule && (course.schedule.includes('term') || course.schedule.includes('Term') || course.schedule.includes('semester')) && (
+                                {course.schedule && /term|semester|total/i.test(course.schedule) && (
                                   <div className="text-[10px] text-[#8E7C74] font-medium pt-1.5 border-t border-[#2E221C]/5">
-                                    <span className="text-[#C28A4E] font-semibold">Installment Plan: </span>
+                                    <span className="text-[#C28A4E] font-semibold">Fee &amp; Term Breakdown: </span>
                                     <span>{course.schedule}</span>
                                   </div>
                                 )}
@@ -1596,7 +1604,9 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                         {printCourse.requirements && (
                           <div>
                             <span className="text-[9px] text-[#8E7C74] font-bold uppercase block tracking-wider">Prerequisite Requirements:</span>
-                            <p className="text-[#2E221C] font-medium">{printCourse.requirements}</p>
+                            <p className="text-[#2E221C] font-medium">
+                              {Array.isArray(printCourse.requirements) ? printCourse.requirements.join(' • ') : printCourse.requirements}
+                            </p>
                           </div>
                         )}
                         {printCourse.careers && printCourse.careers.length > 0 && (
@@ -1665,7 +1675,7 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                         <span className="font-mono font-semibold text-[#2E221C]">KSh {printCourse.fees.labFee.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between py-1.5 border-b border-[#2E221C]/5">
-                        <span className="text-gray-600">Admission Registration & Intake Deposit (Non-refundable)</span>
+                        <span className="text-gray-600">Registration Fee</span>
                         <span className="font-mono font-semibold text-[#2E221C]">KSh {printCourse.fees.deposit.toLocaleString()}</span>
                       </div>
                       
@@ -1702,9 +1712,9 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                     <div className="bg-white border border-[#2E221C]/10 rounded-2xl p-4.5 space-y-2 text-xs">
                       <strong className="font-serif text-xs font-bold text-[#2E221C] block">Enrollment Instructions</strong>
                       <ol className="list-decimal pl-4 text-[11px] text-gray-500 space-y-1.5">
-                        <li>Visit the online admission portal or scan the QR code to fill the secure application form.</li>
-                        <li>Submit your ID/Passport copy alongside a certified copy of your KCSE Certificate.</li>
-                        <li>Remit the Intake Deposit of KSh {printCourse.fees.deposit.toLocaleString()} to lock in your lab bench slot.</li>
+                        <li>Visit the online admission portal to fill the application form.</li>
+                        <li>Submit your ID/Passport copy alongside your academic certificates.</li>
+                        <li>Pay via M-Pesa Paybill <strong>542542</strong> (Acc: <strong>303406</strong>) or I&amp;M Bank Sarit Centre (Acc No: <strong>00308561846250</strong>, VBT COFFEE AND SKILL HUB LIMITED).</li>
                       </ol>
                     </div>
                   </div>

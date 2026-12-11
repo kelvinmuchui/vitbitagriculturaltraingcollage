@@ -272,6 +272,12 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
                       <span>Tuition Fees:</span>
                       <span className="font-semibold">KSh {selectedCalcCourse.fees.tuition.toLocaleString()}</span>
                     </div>
+                    {selectedCalcCourse.fees.deposit > 0 && (
+                      <div className="flex justify-between items-center text-[#2E221C]/80">
+                        <span>Registration Fees:</span>
+                        <span className="font-semibold">KSh {selectedCalcCourse.fees.deposit.toLocaleString()}</span>
+                      </div>
+                    )}
                     {selectedCalcCourse.fees.labFee > 0 && (
                       <div className="flex justify-between items-center text-[#2E221C]/80">
                         <span>Practical / Materials Fees:</span>
@@ -343,17 +349,39 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
               </li>
               <li className="flex items-start gap-2 bg-white/60 p-2.5 rounded-lg border border-[#2E221C]/5">
                 <span className="text-[#C28A4E] font-bold">4.</span>
-                <span><strong>Farm Visits & Tours:</strong> Charges of KSh 5,000 for practical field trips.</span>
+                <span><strong>Farm Visits &amp; Tours:</strong> KES 5,000 (for agricultural students and Baristas).</span>
               </li>
               <li className="flex items-start gap-2 bg-white/60 p-2.5 rounded-lg border border-[#2E221C]/5">
                 <span className="text-[#C28A4E] font-bold">5.</span>
-                <span><strong>Stationery:</strong> One ream of printing papers & one ream of full scaps.</span>
+                <span><strong>Stationery:</strong> 1 ream printing papers, 1 ream foolscaps &amp; 2 Spring files.</span>
               </li>
               <li className="flex items-start gap-2 bg-white/60 p-2.5 rounded-lg border border-[#2E221C]/5">
                 <span className="text-[#C28A4E] font-bold">6.</span>
                 <span><strong>Industrial Attachment:</strong> 3 Months Attachment program depending on course level.</span>
               </li>
             </ul>
+          </div>
+
+          {/* Official Payment Details */}
+          <div className="mt-6 max-w-3xl mx-auto bg-white border border-[#2E221C]/15 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+            <div className="flex items-center gap-3">
+              <span className="p-2 bg-[#2E221C] text-white rounded-lg font-bold text-xs uppercase tracking-wider">Payment Details</span>
+              <h4 className="font-serif font-bold text-[#2E221C] text-sm sm:text-base">Official Fee Payment Channels</h4>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#2E221C]/85">
+              <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#2E221C]/10 space-y-1.5">
+                <span className="font-extrabold text-emerald-700 uppercase tracking-wider block">M-PESA</span>
+                <p><strong>Paybill:</strong> 542542</p>
+                <p><strong>Account:</strong> 303406</p>
+                <p><strong>Account Name:</strong> VBT COFFEE AND SKILL HUB LIMITED</p>
+              </div>
+              <div className="bg-[#FAF6F0] p-4 rounded-xl border border-[#2E221C]/10 space-y-1.5">
+                <span className="font-extrabold text-[#C28A4E] uppercase tracking-wider block">BANK</span>
+                <p><strong>Bank:</strong> I&amp;M Bank — Sarit Centre Branch</p>
+                <p><strong>Acc Name:</strong> VBT COFFEE AND SKILL HUB LIMITED</p>
+                <p><strong>Acc No:</strong> 00308561846250</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

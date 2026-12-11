@@ -194,7 +194,7 @@ export function downloadEnrollmentConfirmationForm(studentData?: {
       <p class="header-sub">
         <strong>VIBIT Agricultural Training College</strong><br>
         P. O. Box 14700-00800 Nairobi | Mobile: +254 708 137992 / +254 759 065 090 | Email: vbitschoolofcoffeeagribusiness@gmail.com<br>
-        Website: www.vbitschoolofagribusiness.co.ke
+        Website: www.vibitagriculturaltrainingcollege.co.ke
       </p>
     </div>
 
@@ -245,7 +245,7 @@ export function downloadEnrollmentConfirmationForm(studentData?: {
       </div>
       <div class="field-row">
         <span class="field-label">Admission Term / Intake:</span>
-        <span class="field-value">Academic Intake 2024 / 2025</span>
+        <span class="field-value">Ongoing 2026 Academic Intake</span>
       </div>
     </div>
 
@@ -258,7 +258,7 @@ export function downloadEnrollmentConfirmationForm(studentData?: {
       </div>
       <div class="field-row">
         <span class="field-label">Accepted Payment Methods:</span>
-        <span class="field-value">M-Pesa Paybill / Direct Bank Deposit / Banker's Cheque</span>
+        <span class="field-value">M-Pesa Paybill 542542 (Acc: 303406) / I&amp;M Bank Sarit Centre (Acc: 00308561846250) — VBT COFFEE AND SKILL HUB LIMITED</span>
       </div>
     </div>
 

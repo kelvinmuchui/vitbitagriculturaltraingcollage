@@ -33,7 +33,7 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
   const leadingPrograms = [
     {
       id: "barista-skills",
-      title: "Coffee Barista skills",
+      title: "Coffee Barista Skills",
       duration: "12 Weeks",
       department: "Coffee Courses",
       highlight: "Espresso calibration, milk latte art & café workflow speed",
@@ -42,18 +42,18 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
     },
     {
       id: "coffee-cupping-technology",
-      title: "Coffee cupping and technology",
-      duration: "8 Weeks",
+      title: "Coffee Cupping & Technology",
+      duration: "12 Weeks",
       department: "Coffee Courses",
       highlight: "SCA cupping protocols, sensory grading & laboratory QC",
       badge: "Quality Standard",
       color: "border-rose-600/30 text-rose-800 bg-rose-50"
     },
     {
-      id: "agripreneurship",
-      title: "Agripreneurship & Commodity Export Logistics",
-      duration: "8 Weeks",
-      department: "Agriculture Courses",
+      id: "agripreneurship-level-5",
+      title: "Agripreneurship Level 5",
+      duration: "1 Year (3 Semesters)",
+      department: "Agriculture & Agribusiness",
       highlight: "Commercial farm models, direct export trade & hedging",
       badge: "High ROI",
       color: "border-emerald-600/30 text-emerald-800 bg-emerald-50"

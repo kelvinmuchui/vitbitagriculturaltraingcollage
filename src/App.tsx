@@ -22,13 +22,10 @@ const OFFICIAL_FEE_COURSE_IDS = new Set([
   'coffee-cupping-technology',
   'coffee-roasting',
   'ai-coffee-industry',
-  'agripreneurship',
   'agripreneurship-level-3',
   'agripreneurship-level-4',
   'agripreneurship-level-5',
   'agripreneurship-level-6',
-  'certificate-agripreneurship',
-  'diploma-agripreneurship',
   'general-agriculture-level-5',
   'general-agriculture-level-6',
   'cooperative-management-diploma',
@@ -43,10 +40,15 @@ const OFFICIAL_FEE_COURSE_IDS = new Set([
 const OFFICIAL_FEE_SCHEDULE_COURSE_IDS = new Set([
   'agripreneurship-level-3',
   'agripreneurship-level-4',
+  'agripreneurship-level-5',
+  'agripreneurship-level-6',
   'general-agriculture-level-5',
   'general-agriculture-level-6',
+  'cooperative-management-cert',
+  'cooperative-management-diploma',
   'food-beverage-production-level-5',
-  'food-beverage-management-level-6'
+  'food-beverage-management-level-6',
+  'food-beverage-management-level-4'
 ]);
 
 const OFFICIAL_IMAGE_COURSE_IDS = new Set([
@@ -54,16 +56,12 @@ const OFFICIAL_IMAGE_COURSE_IDS = new Set([
   'agripreneurship-level-4',
   'agripreneurship-level-5',
   'agripreneurship-level-6',
-  'certificate-agripreneurship',
-  'diploma-agripreneurship',
-  'agriculture-extension-level-5',
-  'agriculture-extension-level-6',
   'food-beverage-management-level-2',
   'food-beverage-management-level-4'
 ]);
 
 const COURSE_CATALOG_REFRESH_KEY = 'vibit_course_catalog_refresh';
-const COURSE_CATALOG_REFRESH_VERSION = 'official-fees-and-unique-images-v1';
+const COURSE_CATALOG_REFRESH_VERSION = 'official-pdf-courses-v2';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -202,7 +200,7 @@ export default function App() {
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
 
   // Stateful, persistent courses catalog loaded from LocalStorage
-  const STORAGE_KEY = 'vibit_courses_v7';
+  const STORAGE_KEY = 'vibit_courses_v8';
   const [courses, setCourses] = useState<Course[]>(() => {
     // Clear out any older stale schema versions
     try {
@@ -212,6 +210,7 @@ export default function App() {
       localStorage.removeItem('vibit_courses_v4');
       localStorage.removeItem('vibit_courses_v5');
       localStorage.removeItem('vibit_courses_v6');
+      localStorage.removeItem('vibit_courses_v7');
     } catch (_) {}
 
     const saved = localStorage.getItem(STORAGE_KEY);

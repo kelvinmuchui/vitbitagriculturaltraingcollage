@@ -54,11 +54,11 @@ export const AGRICULTURAL_RESOURCES: ResourceArticle[] = [
           "At VIBIT Agricultural Training College in Nairobi, courses are structured to emphasize 80% practical laboratory and field mastery combined with 20% essential theory. Students graduate with job-ready certifications recognized across the industry."
         ],
         bulletPoints: [
-          "Certificate in Coffee Agronomy & Crop Health (8 Weeks)",
-          "Professional Certificate in Agripreneurship & Export Logistics (8 Weeks)",
-          "Diploma & Certificate in Co-operative Governance & Management (1 to 2 Years)",
-          "Certificate in AI Applications for Agriculture & Coffee Supply Chain (12 Weeks)",
-          "Professional Barista Skills & Commercial Coffee Roasting Certifications"
+          "Coffee Agronomy (8 Weeks) & General Agriculture (Levels 5 & 6)",
+          "Agripreneurship (Levels 3, 4, 5 & 6)",
+          "Certificate & Diploma in Co-operative Management (1 to 2 Years)",
+          "Certificate in AI in Coffee Industry (12 Weeks)",
+          "Coffee Barista Skills (12 Weeks), Coffee Cupping & Technology (12 Weeks) & Coffee Roasting (8 Weeks)"
         ]
       },
       {
@@ -93,7 +93,7 @@ export const AGRICULTURAL_RESOURCES: ResourceArticle[] = [
     publishedDate: "August 2026",
     author: "VIBIT Agribusiness Faculty",
     primaryKeyword: "agribusiness course in Kenya",
-    relatedCourseId: "agripreneurship-export",
+    relatedCourseId: "agripreneurship-level-5",
     metaDescription: "Learn how an Agribusiness course in Kenya prepares you for profitable agricultural enterprises, supply chain management, direct commodity export, and farm profitability.",
     summary: "Agribusiness combines the science of agriculture with modern business principles. Discover how VIBIT's Agripreneurship curriculum equips students to build profitable agricultural ventures and navigate global commodity markets.",
     content: [
@@ -127,7 +127,7 @@ export const AGRICULTURAL_RESOURCES: ResourceArticle[] = [
     faqs: [
       {
         question: "How long does an Agribusiness Certificate take at VIBIT?",
-        answer: "VIBIT offers an intensive 8-week Agripreneurship certification with hybrid evening and weekend schedules designed for working professionals and entrepreneurs."
+        answer: "VIBIT offers progressive Agripreneurship tracks from Level 3 and Level 4 (2 Semesters) to Level 5 (1 Year / 3 Semesters) and Level 6 Diploma (2 Years / 6 Semesters)."
       },
       {
         question: "Can I start an export business after this course?",
@@ -230,7 +230,7 @@ export const AGRICULTURAL_RESOURCES: ResourceArticle[] = [
       {
         sectionHeading: "Step 1: Choose Your Program of Study",
         paragraphs: [
-          "Review our 9 accredited programs in Coffee Barista Skills, Agripreneurship, Coffee Agronomy, Cupping Technology, Roasting, Mixology, AI in AgTech, or Co-operative Management."
+          "Review our 18 accredited programs across Coffee & Hospitality Short Courses, Food & Beverage (Levels 3–6), General Agriculture (Levels 5–6), Agripreneurship (Levels 3–6), and Co-operative Management."
         ]
       },
       {

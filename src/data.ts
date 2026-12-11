@@ -15,14 +15,7 @@ import sortingBeans from './assets/images/sorting_beans_1783338143134.jpg';
 import facilitySoilAnalytics from './assets/images/facility_soil_analytics_1784976581491.jpg';
 import courseGeneralAgric from './assets/images/course_general_agric_1791444493905.jpg';
 import courseGeneralAgricLevel6 from './assets/images/general_agriculture_level_6_students.jpeg';
-import agricultureExtensionLevel6Image from './assets/images/agriculture_extension_level_6_fieldwork.jpeg';
-import agricultureExtensionFieldPractice from './assets/images/agriculture_extension_level_6_field_practice.jpeg';
-import horticultureProductionLevel5Image from './assets/images/horticulture_production_level_5_nursery.jpeg';
-import horticultureProductionLevel6Image from './assets/images/horticulture_production_level_6_nursery_practice.jpeg';
-import courseHorticultureFarm from './assets/images/course_horticulture_farm_1791444505047.jpg';
 import courseWaiterService from './assets/images/course_waiter_service_1791444518473.jpg';
-import courseFoodOperations from './assets/images/course_food_operations_1791444530728.jpg';
-import homeAgronomyPreview from './assets/images/home_agronomy_preview_1784976428501.jpg';
 import imageTableSettingLuxury from './assets/images/african_table_setting_service_1792576339961.jpg';
 import imageFoodProductionKitchen from './assets/images/african_fb_level5_student_1792576309190.jpg';
 import imageFoodManagementHotel from './assets/images/african_fb_level6_student_1792576323998.jpg';
@@ -44,11 +37,11 @@ export const COURSES: Course[] = [
      ========================================================================= */
   {
     id: "barista-skills",
-    title: "Coffee Barista skills",
+    title: "Coffee Barista Skills",
     category: "certificate",
     department: "coffee",
     subCategory: "Barista Training & Coffee Arts",
-    duration: "12 weeks",
+    duration: "12 Weeks",
     level: "Level 3 Certificate",
     certification: "TVET Approved Certificate in Coffee Barista Skills",
     description: "Master commercial multi-boiler espresso machines, grind calibration, milk micro-foam texturing, free-pour latte art, manual brewing methods, and café workflow speed.",
@@ -90,7 +83,7 @@ export const COURSES: Course[] = [
     category: "certificate",
     department: "coffee",
     subCategory: "Coffee Agronomy & Crop Science",
-    duration: "8 weeks",
+    duration: "8 Weeks",
     level: "Level 3 Certificate",
     certification: "TVET Approved Certificate in Coffee Agronomy",
     description: "A comprehensive practical grounding in Coffea Arabica botany, seedling nursery propagation, soil chemistry, climate-smart agroforestry, and organic farm nutrition.",
@@ -127,11 +120,11 @@ export const COURSES: Course[] = [
   },
   {
     id: "coffee-cupping-technology",
-    title: "Coffee cupping and technology",
+    title: "Coffee Cupping & Technology",
     category: "diploma",
     department: "coffee",
     subCategory: "Sensory & Quality Technology",
-    duration: "12 weeks",
+    duration: "12 Weeks",
     level: "Advanced Certificate / Diploma",
     certification: "TVET Certificate in Coffee Cupping, Technology & Sensory Quality Control",
     description: "Comprehensive training combining coffee cupping, SCA sensory protocols, flavor wheel analysis, green bean defect grading, moisture testing metrics, and laboratory quality control.",
@@ -163,7 +156,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September", "Monthly Modular"],
     practicalHoursRatio: "85% Sensory Lab Diagnostics & Cupping • 15% Theory",
     seoTitle: "Coffee Cupping and Technology Course in Kenya | VIBIT",
-    metaDescription: "Master coffee cupping and technology at VIBIT Agricultural Training College in Nairobi. SCA sensory protocols, green bean grading, moisture analytics. Duration 8 weeks, fees KSh 130,000.",
+    metaDescription: "Master coffee cupping and technology at VIBIT Agricultural Training College in Nairobi. SCA sensory protocols, green bean grading, moisture analytics. Duration 12 weeks, fees KSh 130,000.",
     primaryKeyword: "coffee cupping and technology Kenya"
   },
   {
@@ -172,7 +165,7 @@ export const COURSES: Course[] = [
     category: "short",
     department: "coffee",
     subCategory: "Roasting Technology",
-    duration: "8 weeks",
+    duration: "8 Weeks",
     level: "Intermediate to Advanced Certificate",
     certification: "VIBIT Certificate in Coffee Roasting Technology",
     description: "Operate commercial drum roasters, manage heat and air thermodynamics, trace roast curves, log Rate of Rise (RoR), and prevent roast defects for specialty coffee.",
@@ -250,202 +243,11 @@ export const COURSES: Course[] = [
   },
 
   /* =========================================================================
-     2. AGRICULTURE COURSES (Commercial, AgTech & Crop Science)
+     2. DEPARTMENT OF AGRICULTURE & AGRIBUSINESS
      ========================================================================= */
   {
-    id: "agripreneurship",
-    title: "Agripreneurship Level 5",
-    category: "professional",
-    department: "agriculture",
-    subCategory: "Agribusiness & Trade",
-    duration: "1 Year (3 Semesters)",
-    level: "Level 5",
-    certification: "Certificate in Agripreneurship Level 5",
-    description: "Build scalable agribusiness ventures. Master global commodity supply chains, direct export trade protocols, farm financial bookkeeping, hedging on commodity exchanges, and agricultural investment pitch decks.",
-    syllabus: [
-      "Business Model Generation for Commercial & Contract Farms",
-      "Global Coffee & Agricultural Supply Chains, Shipping & Trade Compliance",
-      "Commodity Exchange Markets: Price Hedging & Risk Management",
-      "Agribusiness Bookkeeping, Farm Audits & Taxation Standards",
-      "Strategic Branding, Traceable E-Commerce & Pitching to Venture Capitalists"
-    ],
-    image: courseAgripreneurship,
-    fees: {
-      tuition: 90000,
-      labFee: 0,
-      deposit: 0
-    },
-    schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
-    requirements: [
-      "Interest in commercial agriculture, commodity export, and farm investments",
-      "Basic business arithmetic and secondary education background",
-      "Commercial farmers, exporters, and agro-investors highly welcomed"
-    ],
-    careers: [
-      "Agribusiness Founder & Commercial Farm General Manager",
-      "Agricultural Export Procurement & Logistics Officer",
-      "Commodity Trading & International Sourcing Specialist",
-      "Agri-Fintech & Agricultural Loan Portfolio Officer"
-    ],
-    targetAudience: "Commercial farmers, agricultural entrepreneurs, cooperative board members, and professionals launching agricultural enterprises.",
-    intakes: ["January", "May", "September", "Modular Weekend Cohorts"],
-    practicalHoursRatio: "70% Case Studies & Field Analysis • 30% Strategy Labs",
-    seoTitle: "Agribusiness Course in Kenya | Agripreneurship & Export Training | VIBIT",
-    metaDescription: "Learn commercial agribusiness, commodity export logistics, and farm financial management at VIBIT Agricultural Training College Nairobi.",
-    primaryKeyword: "agribusiness course in Kenya"
-  },
-  {
-    id: "agripreneurship-level-3",
-    title: "Agripreneurship Level 3",
-    category: "professional",
-    department: "agriculture",
-    subCategory: "Agribusiness",
-    duration: "Level 3",
-    level: "Level 3",
-    certification: "Certificate in Agripreneurship Level 3",
-    description: "Foundational practical training in agricultural enterprise, farm bookkeeping, marketing, and sustainable production.",
-    syllabus: ["Agricultural enterprise foundations", "Farm bookkeeping", "Agricultural marketing", "Sustainable production"],
-    image: coffeeCherriesDrying,
-    fees: { tuition: 25000, labFee: 5000, deposit: 5000, total: 40000 },
-    schedule: "Level 3 total course fee: KSh 40,000",
-    requirements: ["Open entry subject to admissions review"],
-    careers: ["Farm assistant", "Agricultural enterprise starter", "Agricultural marketing assistant"],
-    intakes: ["January", "May", "September"]
-  },
-  {
-    id: "agripreneurship-level-4",
-    title: "Agripreneurship Level 4",
-    category: "professional",
-    department: "agriculture",
-    subCategory: "Agribusiness",
-    duration: "2 Semesters",
-    level: "Level 4",
-    certification: "Certificate in Agripreneurship Level 4",
-    description: "Intermediate agribusiness training covering farm enterprise planning, financial management, value chains, and market development.",
-    syllabus: ["Farm enterprise planning", "Agribusiness financial management", "Value chains", "Market development"],
-    image: sortingBeans,
-    fees: { tuition: 65000, labFee: 5000, deposit: 5000, total: 80000 },
-    schedule: "Semester 1 total: KSh 40,000; Semester 2 total: KSh 40,000",
-    requirements: ["Relevant Level 3 qualification or equivalent experience"],
-    careers: ["Farm supervisor", "Agribusiness coordinator", "Agricultural sales and marketing officer"],
-    intakes: ["January", "May", "September"]
-  },
-  {
-    id: "agripreneurship-level-5",
-    title: "Agripreneurship Level 5",
-    category: "certificate",
-    department: "agriculture",
-    subCategory: "Agribusiness",
-    duration: "1 Year (3 Semesters)",
-    level: "Level 5",
-    certification: "Certificate in Agripreneurship Level 5",
-    description: "Comprehensive agribusiness qualification for managing agricultural enterprises, value chains, finance, and market opportunities.",
-    syllabus: ["Agribusiness management", "Agricultural finance", "Value addition", "Market and export planning"],
-    image: facilityRoasteryQc,
-    fees: { tuition: 90000, labFee: 0, deposit: 0 },
-    schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
-    requirements: ["Relevant Level 4 qualification or equivalent"],
-    careers: ["Agribusiness manager", "Agricultural enterprise officer", "Value-chain coordinator"],
-    intakes: ["January", "May", "September"]
-  },
-  {
-    id: "agripreneurship-level-6",
-    title: "Agripreneurship Level 6",
-    category: "diploma",
-    department: "agriculture",
-    subCategory: "Agribusiness",
-    duration: "2 Years (6 Semesters)",
-    level: "Level 6",
-    certification: "Diploma in Agripreneurship Level 6",
-    description: "Advanced two-year diploma in agricultural entrepreneurship, enterprise leadership, export trade, and strategic agribusiness management.",
-    syllabus: ["Strategic agribusiness leadership", "Agricultural export trade", "Enterprise finance", "Agricultural project management"],
-    image: facilityCoffeeNursery,
-    fees: { tuition: 180000, labFee: 0, deposit: 0 },
-    schedule: "KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
-    requirements: ["Relevant Level 5 qualification or equivalent"],
-    careers: ["Agribusiness director", "Agricultural project manager", "Export enterprise manager"],
-    intakes: ["January", "May", "September"]
-  },
-  {
-    id: "certificate-agripreneurship",
-    title: "Certificate in Agripreneurship",
-    category: "certificate",
-    department: "agriculture",
-    subCategory: "Agribusiness",
-    duration: "1 Year (3 Semesters)",
-    level: "Certificate",
-    certification: "Certificate in Agripreneurship",
-    description: "A one-year practical agripreneurship certificate covering agricultural enterprise operations, finance, marketing, and value addition.",
-    syllabus: ["Agricultural enterprise operations", "Business finance", "Marketing", "Value addition"],
-    image: courseHorticultureFarm,
-    fees: { tuition: 90000, labFee: 0, deposit: 0 },
-    schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000",
-    requirements: ["Open entry subject to admissions requirements"],
-    careers: ["Agripreneur", "Agricultural enterprise officer", "Farm marketing assistant"],
-    intakes: ["January", "May", "September"]
-  },
-  {
-    id: "diploma-agripreneurship",
-    title: "Diploma in Agripreneurship",
-    category: "diploma",
-    department: "agriculture",
-    subCategory: "Agribusiness",
-    duration: "2 Years (6 Semesters)",
-    level: "Diploma",
-    certification: "Diploma in Agripreneurship",
-    description: "A two-year diploma preparing graduates for agricultural enterprise leadership, project management, cooperative work, and export trade.",
-    syllabus: ["Agribusiness leadership", "Agricultural project management", "Cooperative systems", "Export and trade"],
-    image: homeAgronomyPreview,
-    fees: { tuition: 180000, labFee: 0, deposit: 0 },
-    schedule: "KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
-    requirements: ["Relevant certificate qualification or equivalent"],
-    careers: ["Agribusiness manager", "Agricultural project officer", "Cooperative manager"],
-    intakes: ["January", "May", "September"]
-  },
-  // {
-  //   id: "sustainable-agriculture",
-  //   title: "Sustainable Agriculture & Crop Production",
-  //   category: "certificate",
-  //   department: "agriculture",
-  //   subCategory: "Crop Science & Farm Management",
-  //   duration: "12 Weeks",
-  //   level: "Certificate Level",
-  //   certification: "TVET Certificate in Sustainable Crop Production & Farm Management",
-  //   description: "Comprehensive hands-on training in commercial horticulture, drip irrigation systems, soil fertility restoration, integrated pest management, and greenhouse management.",
-  //   syllabus: [
-  //     "Principles of Agroecology & Sustainable Soil Biology",
-  //     "Commercial Greenhouse Design, Humidity & Temperature Automation",
-  //     "Drip Irrigation Setup, Fertigation & Water Harvesting Systems",
-  //     "Integrated Biological Pest & Disease Management",
-  //     "Post-Harvest Handling, Cold Chain Logistics & Market Linkages"
-  //   ],
-  //   image: facilitySoilAnalytics,
-  //   fees: {
-  //     tuition: 55000,
-  //     labFee: 15000,
-  //     deposit: 0
-  //   },
-  //   schedule: "Full-Time (Mon - Fri) or Practical Saturday Intensive",
-  //   requirements: [
-  //     "KCSE D+ or prior practical experience in farm management",
-  //     "Passion for sustainable food security and high-value horticulture"
-  //   ],
-  //   careers: [
-  //     "Commercial Greenhouse & Horticultural Farm Manager",
-  //     "Sustainable Agriculture Field Consultant",
-  //     "Irrigation & Farm Infrastructure Specialist",
-  //     "Agri-Extension Trainer & Organic Inspector"
-  //   ],
-  //   targetAudience: "Horticultural farmers, greenhouse managers, agricultural extension workers, and youth entering high-value crop production.",
-  //   intakes: ["January", "May", "September", "Monthly Cohorts"],
-  //   practicalHoursRatio: "75% Practical Farm Work • 25% Agricultural Science",
-  //   seoTitle: "Sustainable Agriculture Course in Kenya | Crop Science & Farming | VIBIT",
-  //   metaDescription: "Enroll in Sustainable Agriculture and Crop Production training in Nairobi at VIBIT. Master greenhouse management, drip irrigation, and soil science.",
-  //   primaryKeyword: "sustainable agriculture course Kenya"
-  // },
-  {
     id: "general-agriculture-level-5",
-    title: "General Agriculture (Level 5 Certificate)",
+    title: "General Agriculture Level 5",
     category: "certificate",
     department: "agriculture",
     subCategory: "General Agriculture",
@@ -463,11 +265,10 @@ export const COURSES: Course[] = [
     image: courseGeneralAgric,
     fees: {
       tuition: 90000,
-      labFee: 5000,
-      deposit: 5000,
-      total: 110000
+      labFee: 3000,
+      deposit: 2000
     },
-    schedule: "Tuition by term: KSh 35,000; KSh 30,000; KSh 25,000. Total course fee: KSh 110,000",
+    schedule: "Term 1: KSh 40,000 (Reg KSh 2,000 + Tuition KSh 35,000 + Practical KSh 3,000); Term 2: KSh 30,000; Term 3: KSh 25,000. Total Course Fee: KSh 95,000",
     requirements: [
       "KCSE mean grade D (Plain) or equivalent qualification",
       "Or recognized TVET Level 4 Certificate in Agriculture",
@@ -483,16 +284,16 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "75% Practical Farm Fields • 25% Theory",
     seoTitle: "General Agriculture Certificate Level 5 Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Study General Agriculture Level 5 Certificate in Nairobi at VIBIT. TVET CDACC accredited curriculum in crop production, livestock, and farm management.",
+    metaDescription: "Study General Agriculture Level 5 Certificate in Nairobi at VIBIT. 1 year (3 terms), total course fee KSh 95,000.",
     primaryKeyword: "general agriculture certificate Kenya level 5"
   },
   {
     id: "general-agriculture-level-6",
-    title: "General Agriculture (Level 6 Diploma)",
+    title: "General Agriculture Level 6",
     category: "diploma",
     department: "agriculture",
     subCategory: "General Agriculture",
-    duration: "2 Years (6 Terms / Modular)",
+    duration: "2 Years (6 Semesters)",
     level: "Level 6 Diploma (TVET CDACC)",
     certification: "TVET CDACC National Diploma in General Agriculture (Level 6)",
     description: "Advanced agricultural management diploma covering commercial agronomy, animal breeding technologies, farm project appraisal, irrigation engineering, and agribusiness value chains.",
@@ -507,11 +308,10 @@ export const COURSES: Course[] = [
     image: courseGeneralAgricLevel6,
     fees: {
       tuition: 180000,
-      labFee: 5000,
-      deposit: 5000,
-      total: 215000
+      labFee: 3000,
+      deposit: 2000
     },
-    schedule: "Year 1 semester totals: KSh 45,000; KSh 35,000; KSh 30,000. Year 2 semester totals: KSh 40,000; KSh 35,000; KSh 30,000",
+    schedule: "Year 1 (Sem 1: KSh 40,000 [Reg KSh 2,000 + Tuition KSh 35,000 + Practical KSh 3,000]; Sem 2: KSh 30,000; Sem 3: KSh 25,000); Year 2 (Sem 1: KSh 35,000; Sem 2: KSh 30,000; Sem 3: KSh 25,000). Total Course Fee: KSh 185,000",
     requirements: [
       "KCSE mean grade C- (Minus) or equivalent",
       "Or Level 5 Certificate in General Agriculture / Related Field",
@@ -527,178 +327,98 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "70% Experimental Plots & Labs • 30% Management Theory",
     seoTitle: "General Agriculture Diploma Level 6 Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Enroll in the TVET CDACC Diploma in General Agriculture Level 6 at VIBIT Nairobi. Master commercial crop farming, livestock production, and farm management.",
+    metaDescription: "Enroll in the TVET CDACC Diploma in General Agriculture Level 6 at VIBIT Nairobi. 2 years (6 semesters), total course fee KSh 185,000.",
     primaryKeyword: "general agriculture diploma Kenya level 6"
   },
   {
-    id: "agriculture-extension-level-5",
-    title: "Agriculture and Extension (Level 5 Certificate)",
+    id: "agripreneurship-level-3",
+    title: "Agripreneurship Level 3",
+    category: "professional",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "Level 3",
+    level: "Level 3",
+    certification: "Certificate in Agripreneurship Level 3",
+    description: "Foundational practical training in agricultural enterprise, farm bookkeeping, marketing, and sustainable production.",
+    syllabus: ["Agricultural enterprise foundations", "Farm bookkeeping", "Agricultural marketing", "Sustainable production"],
+    image: coffeeCherriesDrying,
+    fees: { tuition: 25000, labFee: 5000, deposit: 5000 },
+    schedule: "Registration: KSh 5,000; Tuition: KSh 25,000; Practical: KSh 5,000. Total Course Fee: KSh 35,000",
+    requirements: ["Open entry subject to admissions review"],
+    careers: ["Farm assistant", "Agricultural enterprise starter", "Agricultural marketing assistant"],
+    intakes: ["January", "May", "September"]
+  },
+  {
+    id: "agripreneurship-level-4",
+    title: "Agripreneurship Level 4",
+    category: "professional",
+    department: "agriculture",
+    subCategory: "Agribusiness",
+    duration: "2 Semesters",
+    level: "Level 4",
+    certification: "Certificate in Agripreneurship Level 4",
+    description: "Intermediate agribusiness training covering farm enterprise planning, financial management, value chains, and market development.",
+    syllabus: ["Farm enterprise planning", "Agribusiness financial management", "Value chains", "Market development"],
+    image: sortingBeans,
+    fees: { tuition: 65000, labFee: 3000, deposit: 2000, total: 65000 },
+    schedule: "Semester 1: KSh 35,000 (Reg KSh 2,000 + Tuition KSh 30,000 + Practical KSh 3,000); Semester 2: KSh 30,000. Total Course Fee: KSh 65,000",
+    requirements: ["Relevant Level 3 qualification or equivalent experience"],
+    careers: ["Farm supervisor", "Agribusiness coordinator", "Agricultural sales and marketing officer"],
+    intakes: ["January", "May", "September"]
+  },
+  {
+    id: "agripreneurship-level-5",
+    title: "Agripreneurship Level 5",
     category: "certificate",
     department: "agriculture",
-    subCategory: "Agriculture Extension",
-    duration: "1 Year (3 Terms)",
-    level: "Level 5 Certificate (TVET CDACC)",
-    certification: "TVET CDACC National Certificate in Agriculture and Extension (Level 5)",
-    description: "Prepare for essential field extension advisory services. Learn participatory farmer training methodologies, group mobilization, modern crop demonstration trials, climate change adaptation advisory, and rural pest control support.",
+    subCategory: "Agribusiness & Trade",
+    duration: "1 Year (3 Semesters)",
+    level: "Level 5",
+    certification: "Certificate in Agripreneurship Level 5",
+    description: "Build scalable agribusiness ventures. Master global commodity supply chains, direct export trade protocols, farm financial bookkeeping, hedging on commodity exchanges, and agricultural investment pitch decks.",
     syllabus: [
-      "Principles & Methodologies of Agricultural Extension",
-      "Farmer Group Formation, Leadership & Community Mobilization",
-      "Field Demonstration Plot Design & Farmer Field Schools (FFS)",
-      "Climate-Smart Agriculture & Soil Fertility Extension",
-      "Agricultural Communication Skills & Information Dissemination"
+      "Business Model Generation for Commercial & Contract Farms",
+      "Global Coffee & Agricultural Supply Chains, Shipping & Trade Compliance",
+      "Commodity Exchange Markets: Price Hedging & Risk Management",
+      "Agribusiness Bookkeeping, Farm Audits & Taxation Standards",
+      "Strategic Branding, Traceable E-Commerce & Pitching to Venture Capitalists"
     ],
-    image: agricultureExtensionLevel6Image,
-    fees: {
-      tuition: 65000,
-      labFee: 15000,
-      deposit: 0
-    },
-    schedule: "Full-Time or Block Release",
+    image: courseAgripreneurship,
+    fees: { tuition: 90000, labFee: 0, deposit: 0 },
+    schedule: "Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000. Total Tuition: KSh 90,000",
     requirements: [
-      "KCSE mean grade D (Plain) or equivalent",
-      "Or TVET Level 4 Certificate in Agriculture",
-      "Strong passion for community development and farmer empowerment"
+      "Relevant Level 4 qualification or equivalent",
+      "Interest in commercial agriculture, commodity export, and farm investments"
     ],
     careers: [
-      "Community Agricultural Extension Field Assistant",
-      "Farmer Field School (FFS) Facilitator",
-      "Cooperative Society Agricultural Extension Officer",
-      "Agro-Dealer Technical Field Advisor"
+      "Agribusiness Manager & Commercial Farm Supervisor",
+      "Agricultural Export Procurement & Logistics Officer",
+      "Value-Chain Coordinator & Commodity Specialist"
     ],
-    targetAudience: "Community workers, cooperative field staff, youth champions in agriculture, and outreach officers.",
+    targetAudience: "Commercial farmers, agricultural entrepreneurs, cooperative board members, and professionals launching agricultural enterprises.",
     intakes: ["January", "May", "September"],
-    practicalHoursRatio: "75% Community Fieldwork & Demonstrations • 25% Theory",
-    seoTitle: "Agriculture and Extension Certificate Level 5 Kenya | VIBIT",
-    metaDescription: "Study Agriculture and Extension Level 5 Certificate in Nairobi at VIBIT. Become a qualified agricultural extension field agent and community trainer.",
-    primaryKeyword: "agriculture and extension certificate Kenya level 5"
+    practicalHoursRatio: "70% Case Studies & Field Analysis • 30% Strategy Labs",
+    seoTitle: "Agripreneurship Level 5 Course in Kenya | VIBIT",
+    metaDescription: "Learn commercial agribusiness, commodity export logistics, and farm financial management in Agripreneurship Level 5 at VIBIT Nairobi. 1 year (3 semesters), total tuition KSh 90,000.",
+    primaryKeyword: "agribusiness course in Kenya"
   },
   {
-    id: "agriculture-extension-level-6",
-    title: "Agriculture and Extension (Level 6 Diploma)",
+    id: "agripreneurship-level-6",
+    title: "Agripreneurship Level 6",
     category: "diploma",
     department: "agriculture",
-    subCategory: "Agriculture Extension",
-    duration: "2 Years (6 Terms / Modular)",
-    level: "Level 6 Diploma (TVET CDACC)",
-    certification: "TVET CDACC National Diploma in Agriculture and Extension (Level 6)",
-    description: "Advanced diploma in agricultural extension leadership, rural socio-economic analysis, digital extension technologies, program design, monitoring and evaluation (M&E), and participatory technology transfer.",
-    syllabus: [
-      "Advanced Extension Programme Planning, M&E and Policy",
-      "Rural Sociology, Behavioral Change & Farmer Mobilization",
-      "Digital Extension Systems, Mobile Advisory & Agri-ICT Tools",
-      "Agricultural Value Chain Analysis & Market Linkages",
-      "Sustainable Natural Resource Management & Watershed Extension",
-      "Research Methods in Extension & Field Practicum Dissertation"
-    ],
-    image: agricultureExtensionFieldPractice,
-    fees: {
-      tuition: 130000,
-      labFee: 25000,
-      deposit: 0
-    },
-    schedule: "Full-Time or Executive Modular",
-    requirements: [
-      "KCSE mean grade C- (Minus) or equivalent",
-      "Or Level 5 Certificate in Agriculture and Extension / General Agriculture",
-      "Commitment to agricultural advisory leadership"
-    ],
-    careers: [
-      "County Agricultural Extension Officer",
-      "Agricultural Project Coordinator (NGOs, USAID, FAO, AGRA)",
-      "Cooperative Agricultural Extension Director",
-      "Agricultural Extension Program Monitoring & Evaluation Specialist"
-    ],
-    targetAudience: "Agricultural extension professionals, development project officers, cooperative managers, and agriculture diploma seekers.",
-    intakes: ["January", "May", "September"],
-    practicalHoursRatio: "65% Field Practicum & Rural Outreach • 35% Academic Seminars",
-    seoTitle: "Agriculture and Extension Diploma Level 6 Kenya | VIBIT",
-    metaDescription: "TVET CDACC Diploma in Agriculture and Extension Level 6 in Nairobi at VIBIT. Master rural advisory programs, digital extension tools, and value chains.",
-    primaryKeyword: "agriculture and extension diploma Kenya level 6"
-  },
-  {
-    id: "horticulture-level-5",
-    title: "Horticulture Production (Level 5 Certificate)",
-    category: "certificate",
-    department: "agriculture",
-    subCategory: "Horticulture",
-    duration: "1 Year (3 Terms)",
-    level: "Level 5 Certificate (TVET CDACC)",
-    certification: "TVET CDACC National Certificate in Horticulture Production (Level 5)",
-    description: "Intensive commercial training in high-value vegetable farming (olericulture), fruit orchards (pomology), cut flowers (floriculture), greenhouse production, drip irrigation systems, and GlobalGAP export guidelines.",
-    syllabus: [
-      "Commercial Vegetable & Herb Production (Olericulture)",
-      "Fruit Tree Propagation, Orchard Layout & Management (Pomology)",
-      "Commercial Floriculture & Cut-Flower Production",
-      "Greenhouse Climate Control, Hydroponics & Drip Fertigation",
-      "Post-Harvest Grading, Packhouse Sorting & GlobalGAP Standards"
-    ],
-    image: horticultureProductionLevel5Image,
-    fees: {
-      tuition: 70000,
-      labFee: 20000,
-      deposit: 0
-    },
-    schedule: "Full-Time (Mon - Fri) or Practical Saturday Track",
-    requirements: [
-      "KCSE mean grade D (Plain) or equivalent",
-      "Or TVET Level 4 Certificate in Crop Production",
-      "Passion for high-value horticultural crops and greenhouse farming"
-    ],
-    careers: [
-      "Commercial Greenhouse Supervisor",
-      "Horticultural Farm Production Assistant",
-      "Fresh Produce Packhouse Quality Inspector",
-      "Nursery & Floriculture Technician"
-    ],
-    targetAudience: "Greenhouse farmers, export horticulture workers, youth entering commercial vegetable/flower production, and estate technicians.",
-    intakes: ["January", "May", "September"],
-    practicalHoursRatio: "80% Greenhouse & Field Trials • 20% Theory",
-    seoTitle: "Horticulture Certificate Level 5 Kenya | Commercial Greenhouse | VIBIT",
-    metaDescription: "Study Horticulture Level 5 Certificate in Nairobi at VIBIT. Hands-on greenhouse management, drip fertigation, vegetable and flower production.",
-    primaryKeyword: "horticulture certificate Kenya level 5"
-  },
-  {
-    id: "horticulture-level-6",
-    title: "Horticulture Production & Management (Level 6 Diploma)",
-    category: "diploma",
-    department: "agriculture",
-    subCategory: "Horticulture",
-    duration: "2 Years (6 Terms / Modular)",
-    level: "Level 6 Diploma (TVET CDACC)",
-    certification: "TVET CDACC National Diploma in Horticulture Production & Management (Level 6)",
-    description: "Advanced horticultural enterprise diploma covering commercial export horticulture, cold chain logistics, post-harvest physiology, automated climate greenhouses, integrated pest management (IPM), and international phytosanitary compliance.",
-    syllabus: [
-      "Advanced Commercial Floriculture & Ornamental Horticulture",
-      "High-Value Vegetable & Protected Crop Production Systems",
-      "Tropical & Subtropical Pomology and Orchard Economics",
-      "Post-Harvest Physiology, Modified Atmosphere Storage & Cold Chains",
-      "Integrated Pest & Disease Management (Biological Controls & IPM)",
-      "International Fresh Produce Trade, Phytosanitary Laws & GlobalGAP/BRC Auditing"
-    ],
-    image: horticultureProductionLevel6Image,
-    fees: {
-      tuition: 135000,
-      labFee: 30000,
-      deposit: 0
-    },
-    schedule: "Full-Time or Executive Modular",
-    requirements: [
-      "KCSE mean grade C- (Minus) or equivalent",
-      "Or Level 5 Certificate in Horticulture Production / Agriculture",
-      "Pass in Biology / Agriculture and Chemistry / Science"
-    ],
-    careers: [
-      "Horticultural Farm General Manager / Production Director",
-      "Horticultural Export Packhouse Operations Manager",
-      "Fresh Produce Quality Assurance (QA) Director",
-      "Horticultural Agronomy Consultant & GlobalGAP Auditor"
-    ],
-    targetAudience: "Horticultural estate managers, exporters, agronomists, greenhouse supervisors, and commercial farm owners.",
-    intakes: ["January", "May", "September"],
-    practicalHoursRatio: "75% Greenhouse, Field & Packhouse Practicals • 25% Management",
-    seoTitle: "Horticulture Diploma Level 6 Kenya | Commercial Production | VIBIT",
-    metaDescription: "Enroll in the TVET CDACC Diploma in Horticulture Level 6 at VIBIT Agricultural Training College Nairobi. Master export flower, vegetable, and orchard management.",
-    primaryKeyword: "horticulture diploma Kenya level 6"
+    subCategory: "Agribusiness",
+    duration: "2 Years (6 Semesters)",
+    level: "Level 6",
+    certification: "Diploma in Agripreneurship Level 6",
+    description: "Advanced two-year diploma in agricultural entrepreneurship, enterprise leadership, export trade, and strategic agribusiness management.",
+    syllabus: ["Strategic agribusiness leadership", "Agricultural export trade", "Enterprise finance", "Agricultural project management"],
+    image: facilityCoffeeNursery,
+    fees: { tuition: 180000, labFee: 0, deposit: 0 },
+    schedule: "Year 1 (Sem 1: KSh 35,000; Sem 2: KSh 30,000; Sem 3: KSh 25,000); Year 2 (Sem 1: KSh 35,000; Sem 2: KSh 30,000; Sem 3: KSh 25,000). Total Tuition: KSh 180,000",
+    requirements: ["Relevant Level 5 qualification or equivalent"],
+    careers: ["Agribusiness director", "Agricultural project manager", "Export enterprise manager"],
+    intakes: ["January", "May", "September"]
   },
 
   /* =========================================================================
@@ -710,7 +430,7 @@ export const COURSES: Course[] = [
     category: "diploma",
     department: "tvet",
     subCategory: "TVET CDACC Level 6",
-    duration: "Two Years",
+    duration: "2 Years",
     level: "Diploma Level (TVET CDACC Level 6)",
     certification: "TVET National Diploma in Co-operative Governance & Management",
     description: "Advanced 2-year leadership program for cooperative executives, covering administrative law, fiduciary audit standards, SACCO regulation, and international commodity trading.",
@@ -727,7 +447,7 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "2 Years (6 Semesters): KSh 35,000 / KSh 30,000 / KSh 25,000 per year",
+    schedule: "2 Years (6 Semesters): Year 1 (Sem 1: KSh 35,000; Sem 2: KSh 30,000; Sem 3: KSh 25,000); Year 2 (Sem 1: KSh 35,000; Sem 2: KSh 30,000; Sem 3: KSh 25,000). Total Tuition: KSh 180,000",
     requirements: [
       "KCSE C- (Minus) or Certificate in Co-operative Management / Business Administration",
       "Passionate about agricultural cooperative leadership and governance"
@@ -751,7 +471,7 @@ export const COURSES: Course[] = [
     category: "certificate",
     department: "tvet",
     subCategory: "TVET CDACC Level 5",
-    duration: "One Year",
+    duration: "1 Year",
     level: "Certificate Level (TVET CDACC Level 5)",
     certification: "TVET Certificate in Co-operative Governance & Operations",
     description: "Comprehensive grounding in cooperative bookkeeping, financial accounting, Direct Settlement System (DSS) payments, and member agricultural extension services.",
@@ -768,7 +488,7 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "1 Year (3 Semesters): KSh 35,000 / KSh 30,000 / KSh 25,000",
+    schedule: "1 Year (3 Semesters): Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000. Total Tuition: KSh 90,000",
     requirements: [
       "KCSE D (Plain) or equivalent TVET Level 4 Certificate",
       "Cooperative society staff, committee members, and youth leaders"
@@ -788,14 +508,14 @@ export const COURSES: Course[] = [
   },
   {
     id: "food-beverage-production-level-5",
-    title: "Food and Beverage Production (Level 5)",
+    title: "Food and Beverage Management Level 5",
     category: "certificate",
     department: "tvet",
-    subCategory: "Food & Beverage Production (TVET CDACC)",
-    duration: "1 year",
+    subCategory: "Food & Beverage Management (TVET CDACC)",
+    duration: "1 Year",
     level: "Level 5 Certificate (TVET CDACC)",
-    certification: "TVET CDACC National Certificate in Food and Beverage Production (Level 5)",
-    description: "1-year comprehensive commercial culinary and food production qualification. Master commercial kitchen management, hot and cold culinary production, food costing, yield analysis, HACCP food hygiene safety standards, menu engineering, and culinary presentation.",
+    certification: "TVET CDACC National Certificate in Food and Beverage Management (Level 5)",
+    description: "1-year comprehensive commercial culinary, hospitality, and food & beverage management qualification. Master commercial kitchen management, hot and cold culinary production, food costing, yield analysis, HACCP food hygiene safety standards, menu engineering, and service leadership.",
     syllabus: [
       "Commercial Kitchen Organization, Hygiene & HACCP Regulatory Safety",
       "Culinary Foundations: Stocks, Soups, Mother Sauces & Entrées",
@@ -810,34 +530,34 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "1 Year (3 Terms): KSh 35,000; KSh 30,000; KSh 25,000",
+    schedule: "1 Year (3 Terms): Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000. Total Course Fee: KSh 90,000",
     requirements: [
       "KCSE mean grade D+ (Plus) or C- (Minus) or equivalent",
       "Or TVET Level 4 Certificate in Food and Beverage / Hospitality",
-      "Passion for commercial food production, culinary arts, and professional kitchen operations"
+      "Passion for commercial food and beverage management and professional hospitality operations"
     ],
     careers: [
       "Commercial Chef de Partie / Kitchen Supervisor",
-      "Food Production Lead / Commissary Kitchen Supervisor",
+      "Food & Beverage Management Supervisor",
       "Institutional Catering Operations Supervisor (Schools, Hospitals, Corporate)",
       "Catering Entrepreneur & Commercial Food Producer"
     ],
-    targetAudience: "Aspiring professional chefs, culinary supervisors, commercial kitchen operators, and students advancing in food production leadership.",
+    targetAudience: "Aspiring food and beverage supervisors, commercial kitchen operators, and students advancing in hospitality management.",
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "80% Commercial Kitchen Culinary Labs • 20% Theory & Costing",
-    seoTitle: "Food and Beverage Production Level 5 Course Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Enroll in TVET CDACC Level 5 Certificate in Food and Beverage Production at VIBIT Nairobi. 1 year comprehensive commercial culinary and kitchen management. Fees KSh 90,000.",
-    primaryKeyword: "food and beverage production level 5"
+    seoTitle: "Food and Beverage Management Level 5 Course Kenya | TVET CDACC | VIBIT",
+    metaDescription: "Enroll in TVET CDACC Level 5 Food and Beverage Management at VIBIT Nairobi. 1 year (Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000). Total Course Fee KSh 90,000.",
+    primaryKeyword: "food and beverage management level 5"
   },
   {
     id: "food-beverage-management-level-6",
-    title: "Food and Beverage Management (Level 6)",
+    title: "Food and Beverage Operations Level 6",
     category: "diploma",
     department: "tvet",
-    subCategory: "Food & Beverage Management (TVET CDACC)",
-    duration: "2 years",
+    subCategory: "Food & Beverage Operations (TVET CDACC)",
+    duration: "2 Years",
     level: "Level 6 Diploma (TVET CDACC)",
-    certification: "TVET CDACC National Diploma in Food and Beverage Management (Level 6)",
+    certification: "TVET CDACC National Diploma in Food and Beverage Operations (Level 6)",
     description: "Advanced 2-year diploma for executive hospitality managers and food & beverage directors. Master strategic hospitality finance, international culinary trends, sommelier & cellar management, facility design, labor regulations, and luxury guest experience.",
     syllabus: [
       "Strategic Food & Beverage Operations & Facility Layout Planning",
@@ -853,7 +573,7 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "2 Years (6 Terms): KSh 35,000; KSh 30,000; KSh 25,000 per year",
+    schedule: "2 Years (6 Terms): Year 1 (Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000); Year 2 (Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000). Total Course Fee: KSh 180,000",
     requirements: [
       "KCSE mean grade C- (Minus) or equivalent",
       "Or Level 5 Certificate in Food and Beverage Management / Operations",
@@ -868,9 +588,9 @@ export const COURSES: Course[] = [
     targetAudience: "Career hospitality professionals, senior supervisors, hotel managers, and entrepreneurs establishing restaurant and catering ventures.",
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "65% Management Simulation & Practical Labs • 35% Strategic Leadership",
-    seoTitle: "Food and Beverage Management Level 6 Diploma Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Enroll in the TVET CDACC Diploma in Food and Beverage Management Level 6 at VIBIT Nairobi. 2 years (each year: KSh 35,000, KSh 30,000, and KSh 25,000 per term). Total KSh 180,000.",
-    primaryKeyword: "food and beverage management level 6"
+    seoTitle: "Food and Beverage Operations Level 6 Diploma Kenya | TVET CDACC | VIBIT",
+    metaDescription: "Enroll in the TVET CDACC Diploma in Food and Beverage Operations Level 6 at VIBIT Nairobi. 2 years (each year: Term 1 KSh 35,000, Term 2 KSh 30,000, Term 3 KSh 25,000). Total KSh 180,000.",
+    primaryKeyword: "food and beverage operations level 6"
   },
 
   /* =========================================================================
@@ -882,7 +602,7 @@ export const COURSES: Course[] = [
     category: "certificate",
     department: "hospitality",
     subCategory: "Hospitality & Beverage Arts",
-    duration: "12 weeks",
+    duration: "12 Weeks",
     level: "Level 3 Certificate",
     certification: "TVET Approved Certificate in Mixology",
     description: "Designed for modern beverage lounges and luxury hospitality venues. Master flavor chemistry, craft syrups, botanical infusions, classic & contemporary mocktails and cocktails, bar ergonomics, and responsible service.",
@@ -919,13 +639,13 @@ export const COURSES: Course[] = [
   },
   {
     id: "food-beverage-management-level-2",
-    title: "Food and Beverage Management Level 3",
+    title: "Food and Beverage Service (Waiter) Level 3",
     category: "certificate",
     department: "hospitality",
-    subCategory: "Food & Beverage Management",
-    duration: "3 months",
+    subCategory: "Food & Beverage Service",
+    duration: "3 Months",
     level: "Level 3",
-    certification: "Certificate in Food and Beverage Management Level 3",
+    certification: "Certificate in Food and Beverage Service (Waiter) Level 3",
     description: "Professional fast-track entry course for restaurant and dining service. Master exquisite table setting covers, order taking, tray balance, plate clearing, beverage service sequences, food hygiene, and dining room etiquette.",
     syllabus: [
       "Introduction to Food & Beverage Service Industry & Hierarchy",
@@ -956,20 +676,20 @@ export const COURSES: Course[] = [
     targetAudience: "School leavers, youth seeking fast-track employment in hotels, restaurants, lounges, and catering establishments.",
     intakes: ["Monthly Intakes", "January", "May", "September"],
     practicalHoursRatio: "85% Restaurant Simulation Lab • 15% Service Theory",
-    seoTitle: "Food and Beverage Management Level 2 Waiter Module 1 Nairobi | VIBIT",
-    metaDescription: "Train as a certified professional waiter in Nairobi with VIBIT. 3 months TVET CDACC Level 2 Waiter Module 1 course. Fees KSh 35,000.",
-    primaryKeyword: "food and beverage management level 2 waiter module 1"
+    seoTitle: "Food and Beverage Service (Waiter) Level 3 Nairobi | VIBIT",
+    metaDescription: "Train as a certified professional waiter in Nairobi with VIBIT. 3 months Food and Beverage Service (Waiter) Level 3 course. Total Fees KSh 35,000.",
+    primaryKeyword: "food and beverage service waiter level 3"
   },
   {
     id: "food-beverage-management-level-4",
-    title: "Food and Beverage Management Level 4",
+    title: "Food and Beverage Service (Waiter) Level 4",
     category: "certificate",
     department: "hospitality",
-    subCategory: "Food & Beverage Management",
-    duration: "6 months",
+    subCategory: "Food & Beverage Service",
+    duration: "6 Months",
     level: "Level 4 Certificate (TVET CDACC)",
-    certification: "TVET CDACC National Certificate in Food and Beverage Management - Waiter Modules 1 & 2 (Level 4)",
-    description: "Comprehensive 6-month dining room and supervisory service program covering Modules 1 & 2. Master luxury table settings, silver service, guéridon trolley service, wine & beverage service etiquette, station supervision, handling guest billing and POS, upselling, and VIP protocol.",
+    certification: "TVET CDACC National Certificate in Food and Beverage Service (Waiter) Level 4",
+    description: "Comprehensive 6-month dining room and supervisory service program. Master luxury table settings, silver service, guéridon trolley service, wine & beverage service etiquette, station supervision, handling guest billing and POS, upselling, and VIP protocol.",
     syllabus: [
       "Module 1: Professional Table Service, Covers & Restaurant Mechanics",
       "Module 2: Advanced Silver Service, Guéridon & Flambé Service",
@@ -984,10 +704,10 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "Full-Time (6 Months / 2 Terms) or Modular Shift Release",
+    schedule: "6 Months (2 Terms): Term 1: KSh 35,000; Term 2: KSh 30,000. Total Course Fee: KSh 65,000",
     requirements: [
       "KCSE mean grade D (Plain) or equivalent",
-      "Or Level 2 Certificate in Food & Beverage / Prior Waiter experience",
+      "Or Level 3 Certificate in Food & Beverage Service / Prior Waiter experience",
       "Professional demeanor and service passion"
     ],
     careers: [
@@ -999,9 +719,9 @@ export const COURSES: Course[] = [
     targetAudience: "Experienced waiters upgrading to supervisory level, hospitality practitioners, and career service professionals.",
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "80% Advanced Service Lab & Banqueting • 20% Supervisory Theory",
-    seoTitle: "Food and Beverage Management Level 4 Waiter Modules 1 & 2 Nairobi | VIBIT",
-    metaDescription: "Advance your hospitality career with TVET CDACC Level 4 Food and Beverage Management (Waiter Modules 1 & 2) at VIBIT Nairobi. 6 months, KSh 65,000.",
-    primaryKeyword: "food and beverage management level 4 waiter module 1 and 2"
+    seoTitle: "Food and Beverage Service (Waiter) Level 4 Nairobi | VIBIT",
+    metaDescription: "Advance your hospitality career with TVET CDACC Food and Beverage Service (Waiter) Level 4 at VIBIT Nairobi. 6 months (Term 1: KSh 35,000; Term 2: KSh 30,000). Total KSh 65,000.",
+    primaryKeyword: "food and beverage service waiter level 4"
   }
 ];
 
@@ -1139,9 +859,9 @@ export const OFFICIAL_FAQS: FAQItem[] = [
   {
     id: "faq-agri-courses",
     question: "Does VIBIT offer agricultural courses?",
-    answer: "Yes. VIBIT offers high-impact, market-driven agricultural courses including Agripreneurship & Commodity Export Logistics, AI in Agriculture & Smart AgTech, Sustainable Agriculture & Crop Production, and Sustainable Coffee Agronomy. Our curriculum integrates commercial greenhouse management, drip irrigation systems, regenerative soil health, and digital agricultural tools.",
+    answer: "Yes. VIBIT offers market-driven agricultural and agribusiness programs including General Agriculture (Level 5 & Level 6), Agripreneurship (Levels 3, 4, 5 & 6), Certificate and Diploma in Co-operative Management, and Coffee Agronomy.",
     category: "courses",
-    badge: "Agribusiness & AgTech"
+    badge: "Agribusiness & Agriculture"
   },
   {
     id: "faq-how-to-apply",
@@ -1153,28 +873,28 @@ export const OFFICIAL_FAQS: FAQItem[] = [
   {
     id: "faq-short-courses",
     question: "Does VIBIT offer short courses?",
-    answer: "Yes. VIBIT offers flexible modular short courses ranging from 1 to 8 weeks in Barista Skills, Commercial Coffee Roasting, Wet Mill Operations, Sensory Cupping Triangulation, and Smart AgTech workshops. These intensive programs are designed for working professionals, entrepreneurs, and busy students, offering flexible full-time, evening, and Saturday intensive schedules.",
+    answer: "Yes. VIBIT offers flexible Coffee & Hospitality short courses ranging from 8 to 12 weeks in Coffee Barista Skills (12 Weeks), Coffee Agronomy (8 Weeks), Coffee Cupping & Technology (12 Weeks), Coffee Roasting (8 Weeks), Mixology (12 Weeks), and Certificate in AI in Coffee Industry (12 Weeks).",
     category: "courses",
     badge: "Short & Modular Courses"
   },
   {
     id: "faq-tvet-programmes",
     question: "Does VIBIT offer TVET programmes?",
-    answer: "Yes. VIBIT Agricultural Training College is a TVET-approved and CDACC-accredited vocational training institution. We offer TVET National Diploma (Level 6) and Certificate (Level 5) programs in Co-operative Management, Coffee Barista Skills (Level 3), and Professional Mixology & Beverage Technology.",
+    answer: "Yes. VIBIT Agricultural Training College is a TVET-approved and CDACC-accredited vocational training institution offering Level 3–6 programs in Food & Beverage Service/Management/Operations, General Agriculture, Agripreneurship, and Co-operative Management, alongside Coffee Barista Skills and Mixology.",
     category: "tvet",
     badge: "TVET / CDACC Accredited"
   },
   {
     id: "faq-entry-requirements",
     question: "What are the entry requirements for courses at VIBIT?",
-    answer: "Entry requirements depend on the program level: National Diplomas require a KCSE grade of C- (Minus) or a relevant Level 5 Certificate; Certificate programs require a KCSE grade of D (Plain) or D+; while Short Courses and Executive Masterclasses (e.g. Barista Skills, Coffee Roasting, Smart AgTech) have open entry with no minimum KCSE grade required—open to anyone passionate about coffee or agribusiness.",
+    answer: "Entry requirements depend on the program level: Level 6 National Diplomas require a KCSE grade of C- (Minus) or a relevant Level 5 Certificate; Level 5 Certificates require a KCSE grade of D (Plain) or D+; while Short Courses (e.g. Barista Skills, Coffee Roasting, Mixology) and Level 3 programs have open entry. Students also provide TVET CDACC exam booking fees, 1 ream printing papers, 1 ream foolscaps, 2 spring files, and course-specific uniforms or farm visits.",
     category: "admissions",
     badge: "Entry Requirements"
   },
   {
     id: "faq-fee-installments",
     question: "Can students pay tuition fees in installments?",
-    answer: "Yes. VIBIT offers student-friendly flexible payment plans. Long-term Diploma and Certificate programs allow tuition to be paid in semester-based installments (e.g. KSh 45,000 per semester), and short courses can be paid in structured partial installments prior to practical laboratory sessions.",
+    answer: "Yes. VIBIT offers flexible term and semester-based payment schedules (e.g. KSh 35,000 in Term/Semester 1, KSh 30,000 in Term/Semester 2, and KSh 25,000 in Term/Semester 3 for Level 5 and Level 6 tracks). Payments are made via M-Pesa Paybill 542542 (Account: 303406) or I&M Bank Sarit Centre Branch (Account: 00308561846250), VBT COFFEE AND SKILL HUB LIMITED.",
     category: "admissions",
     badge: "Fees & Payment Plans"
   },
