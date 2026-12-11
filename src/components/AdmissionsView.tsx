@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { ENROLLMENT_STEPS } from '../data';
 import { Course } from '../types';
+import { getCourseTotalFees, hasCourseFeeTotalMismatch } from '../utils/courseFees';
 
 // Import our real student and campus photos
 import studentsBuilding from '../assets/images/students_building_1783338059168.jpg';
@@ -273,7 +274,7 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
                     </div>
                     {selectedCalcCourse.fees.labFee > 0 && (
                       <div className="flex justify-between items-center text-[#2E221C]/80">
-                        <span>Materials Fees:</span>
+                        <span>Practical / Materials Fees:</span>
                         <span className="font-semibold">KSh {selectedCalcCourse.fees.labFee.toLocaleString()}</span>
                       </div>
                     )}
@@ -281,9 +282,14 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
                     <div className="flex justify-between items-center font-bold text-sm text-[#2E221C] border-t border-[#2E221C]/10 pt-3">
                       <span>Total Course Fees:</span>
                       <span className="font-serif text-[#C28A4E] text-lg font-extrabold">
-                        KSh {(selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee + selectedCalcCourse.fees.deposit).toLocaleString()}
+                        KSh {getCourseTotalFees(selectedCalcCourse.fees).toLocaleString()}
                       </span>
                     </div>
+                    {hasCourseFeeTotalMismatch(selectedCalcCourse.fees) && (
+                      <p className="text-[10px] text-[#8E7C74]">
+                        The published total is shown as stated in the fee schedule; its itemized amounts do not add up to this total.
+                      </p>
+                    )}
                   </div>
 
                   {/* Installment Schedule */}
@@ -293,13 +299,13 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
                       <div className="p-2 bg-white rounded-lg border border-[#2E221C]/5">
                         <span className="text-gray-500 block">Initial Deposit:</span>
                         <strong className="text-gray-900 font-bold">
-                          KSh {Math.round((selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee + selectedCalcCourse.fees.deposit) * 0.5).toLocaleString()}
+                          KSh {Math.round(getCourseTotalFees(selectedCalcCourse.fees) * 0.5).toLocaleString()}
                         </strong>
                       </div>
                       <div className="p-2 bg-white rounded-lg border border-[#2E221C]/5">
                         <span className="text-gray-500 block">2nd Installment:</span>
                         <strong className="text-gray-900 font-bold">
-                          KSh {Math.round((selectedCalcCourse.fees.tuition + selectedCalcCourse.fees.labFee + selectedCalcCourse.fees.deposit) * 0.5).toLocaleString()}
+                          KSh {Math.round(getCourseTotalFees(selectedCalcCourse.fees) * 0.5).toLocaleString()}
                         </strong>
                       </div>
                     </div>

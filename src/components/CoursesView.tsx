@@ -7,6 +7,7 @@ import {
   HelpCircle, Check, Compass, Eye, Heart, Printer, Utensils 
 } from 'lucide-react';
 import { Course } from '../types';
+import { getCourseTotalFees, hasCourseFeeTotalMismatch } from '../utils/courseFees';
 import Logo from './Logo';
 
 // Import our real student and campus photos
@@ -762,16 +763,21 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                                 </div>
                                 {course.fees.labFee > 0 && (
                                   <div className="flex justify-between items-center text-[#2E221C]/80 text-[11px]">
-                                    <span>Materials Fees:</span>
+                                    <span>Practical / Materials Fees:</span>
                                     <span className="font-semibold">KSh {course.fees.labFee.toLocaleString()}</span>
                                   </div>
                                 )}
                                 <div className="flex justify-between items-center font-bold text-[#2E221C] border-t border-[#2E221C]/10 pt-1.5 mt-1">
                                   <span>Total Program Fees:</span>
                                   <span className="font-serif font-extrabold text-[#C28A4E]">
-                                    KSh {(course.fees.tuition + course.fees.labFee + course.fees.deposit).toLocaleString()}
+                                    KSh {getCourseTotalFees(course.fees).toLocaleString()}
                                   </span>
                                 </div>
+                                {hasCourseFeeTotalMismatch(course.fees) && (
+                                  <p className="text-[10px] text-[#8E7C74]">
+                                    The published total is shown as stated in the fee schedule; its itemized amounts do not add up to this total.
+                                  </p>
+                                )}
                                 {course.schedule && (course.schedule.includes('term') || course.schedule.includes('Term') || course.schedule.includes('semester')) && (
                                   <div className="text-[10px] text-[#8E7C74] font-medium pt-1.5 border-t border-[#2E221C]/5">
                                     <span className="text-[#C28A4E] font-semibold">Installment Plan: </span>
@@ -1651,11 +1657,11 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
 
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between py-1.5 border-b border-[#2E221C]/5">
-                        <span className="text-gray-600">Standard Tuition (Per Academic Term)</span>
+                        <span className="text-gray-600">Tuition (Full Course)</span>
                         <span className="font-mono font-semibold text-[#2E221C]">KSh {printCourse.fees.tuition.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between py-1.5 border-b border-[#2E221C]/5">
-                        <span className="text-gray-600">Laboratory Materials & Brewing Consumables Fee</span>
+                        <span className="text-gray-600">Practical, Laboratory Materials & Consumables Fee</span>
                         <span className="font-mono font-semibold text-[#2E221C]">KSh {printCourse.fees.labFee.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between py-1.5 border-b border-[#2E221C]/5">
@@ -1665,11 +1671,16 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                       
                       {/* Total row */}
                       <div className="flex justify-between pt-3 text-sm font-extrabold border-t border-[#2E221C]/10">
-                        <span className="font-serif text-[#2E221C]">Estimated Total Academic Investment</span>
+                        <span className="font-serif text-[#2E221C]">Total Course Fees</span>
                         <span className="font-mono text-[#2E221C] text-base">
-                          KSh {(printCourse.fees.tuition + printCourse.fees.labFee + printCourse.fees.deposit).toLocaleString()}
+                          KSh {getCourseTotalFees(printCourse.fees).toLocaleString()}
                         </span>
                       </div>
+                      {hasCourseFeeTotalMismatch(printCourse.fees) && (
+                        <p className="text-[10px] text-gray-500">
+                          The published total is shown as stated in the fee schedule; its itemized amounts do not add up to this total.
+                        </p>
+                      )}
                     </div>
                   </div>
 

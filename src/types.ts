@@ -14,6 +14,7 @@ export interface Course {
     tuition: number;
     labFee: number;
     deposit: number;
+    total?: number;
   };
   schedule: string;
   // Enhanced SEO & Academic Authority Attributes

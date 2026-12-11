@@ -16,6 +16,39 @@ import { COURSES } from './data';
 import { Course } from './types';
 import { extractErrorMessage } from './utils/emailDelivery';
 
+const OFFICIAL_FEE_COURSE_IDS = new Set([
+  'barista-skills',
+  'coffee-agronomy',
+  'coffee-cupping-technology',
+  'coffee-roasting',
+  'ai-coffee-industry',
+  'agripreneurship',
+  'agripreneurship-level-3',
+  'agripreneurship-level-4',
+  'agripreneurship-level-5',
+  'agripreneurship-level-6',
+  'certificate-agripreneurship',
+  'diploma-agripreneurship',
+  'general-agriculture-level-5',
+  'general-agriculture-level-6',
+  'cooperative-management-diploma',
+  'cooperative-management-cert',
+  'food-beverage-production-level-5',
+  'food-beverage-management-level-6',
+  'mixology',
+  'food-beverage-management-level-2',
+  'food-beverage-management-level-4'
+]);
+
+const OFFICIAL_FEE_SCHEDULE_COURSE_IDS = new Set([
+  'agripreneurship-level-3',
+  'agripreneurship-level-4',
+  'general-agriculture-level-5',
+  'general-agriculture-level-6',
+  'food-beverage-production-level-5',
+  'food-beverage-management-level-6'
+]);
+
 interface ErrorBoundaryState {
   hasError: boolean;
   message: string;
@@ -170,7 +203,19 @@ export default function App() {
       try {
         const parsed: Course[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+          const currentOfficialCourses = new Map(COURSES.map((course) => [course.id, course]));
+          return parsed.map((course) => {
+            if (!OFFICIAL_FEE_COURSE_IDS.has(course.id)) return course;
+            const officialCourse = currentOfficialCourses.get(course.id);
+            if (!officialCourse) return course;
+            return {
+              ...course,
+              fees: officialCourse.fees,
+              ...(OFFICIAL_FEE_SCHEDULE_COURSE_IDS.has(course.id)
+                ? { schedule: officialCourse.schedule }
+                : {})
+            };
+          });
         }
       } catch (e) { console.error(e); }
     }

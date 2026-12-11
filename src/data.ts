@@ -80,7 +80,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September", "Monthly Modular"],
     practicalHoursRatio: "85% Hands-on Machine Labs • 15% Theory",
     seoTitle: "Coffee Barista Skills Course in Nairobi Kenya | Barista Training & Fees | VIBIT",
-    metaDescription: "Enroll in accredited Coffee Barista Skills training in Nairobi at VIBIT. Master espresso calibration, milk latte art, brewing & café operations. Duration 12 weeks, fees KSh 50,000.",
+    metaDescription: "Enroll in accredited Coffee Barista Skills training in Nairobi at VIBIT. Master espresso calibration, milk latte art, brewing & café operations. Duration 12 weeks, fees KSh 40,000.",
     primaryKeyword: "coffee barista skills Nairobi"
   },
   {
@@ -121,7 +121,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September", "Monthly Cohorts"],
     practicalHoursRatio: "80% Greenhouse & Field Trials • 20% Lecture",
     seoTitle: "Coffee Agronomy Course Kenya | Sustainable Farming | VIBIT",
-    metaDescription: "Study coffee agronomy, nursery management, soil nutrition, and climate-smart agronomy in Nairobi with VIBIT Agricultural Training College. Duration 8 weeks, fees KSh 80,000.",
+    metaDescription: "Study coffee agronomy, nursery management, soil nutrition, and climate-smart agronomy in Nairobi with VIBIT Agricultural Training College. Duration 8 weeks, fees KSh 60,000.",
     primaryKeyword: "coffee agronomy course Kenya"
   },
   {
@@ -305,8 +305,8 @@ export const COURSES: Course[] = [
     description: "Foundational practical training in agricultural enterprise, farm bookkeeping, marketing, and sustainable production.",
     syllabus: ["Agricultural enterprise foundations", "Farm bookkeeping", "Agricultural marketing", "Sustainable production"],
     image: courseAgripreneurship,
-    fees: { tuition: 25000, labFee: 5000, deposit: 5000 },
-    schedule: "Level 3",
+    fees: { tuition: 25000, labFee: 5000, deposit: 5000, total: 40000 },
+    schedule: "Level 3 total course fee: KSh 40,000",
     requirements: ["Open entry subject to admissions review"],
     careers: ["Farm assistant", "Agricultural enterprise starter", "Agricultural marketing assistant"],
     intakes: ["January", "May", "September"]
@@ -323,8 +323,8 @@ export const COURSES: Course[] = [
     description: "Intermediate agribusiness training covering farm enterprise planning, financial management, value chains, and market development.",
     syllabus: ["Farm enterprise planning", "Agribusiness financial management", "Value chains", "Market development"],
     image: courseAgripreneurship,
-    fees: { tuition: 65000, labFee: 5000, deposit: 5000 },
-    schedule: "Semester 1: KSh 45,000; Semester 2: KSh 30,000",
+    fees: { tuition: 65000, labFee: 5000, deposit: 5000, total: 80000 },
+    schedule: "Semester 1 total: KSh 40,000; Semester 2 total: KSh 40,000",
     requirements: ["Relevant Level 3 qualification or equivalent experience"],
     careers: ["Farm supervisor", "Agribusiness coordinator", "Agricultural sales and marketing officer"],
     intakes: ["January", "May", "September"]
@@ -463,9 +463,10 @@ export const COURSES: Course[] = [
     fees: {
       tuition: 90000,
       labFee: 5000,
-      deposit: 5000
+      deposit: 5000,
+      total: 110000
     },
-    schedule: "Full-Time (Mon - Fri) or Modular Block Release",
+    schedule: "Tuition by term: KSh 35,000; KSh 30,000; KSh 25,000. Total course fee: KSh 110,000",
     requirements: [
       "KCSE mean grade D (Plain) or equivalent qualification",
       "Or recognized TVET Level 4 Certificate in Agriculture",
@@ -506,9 +507,10 @@ export const COURSES: Course[] = [
     fees: {
       tuition: 180000,
       labFee: 5000,
-      deposit: 5000
+      deposit: 5000,
+      total: 215000
     },
-    schedule: "Full-Time or Executive Modular",
+    schedule: "Year 1 semester totals: KSh 45,000; KSh 35,000; KSh 30,000. Year 2 semester totals: KSh 40,000; KSh 35,000; KSh 30,000",
     requirements: [
       "KCSE mean grade C- (Minus) or equivalent",
       "Or Level 5 Certificate in General Agriculture / Related Field",
@@ -803,11 +805,11 @@ export const COURSES: Course[] = [
     ],
     image: imageFoodProductionKitchen,
     fees: {
-      tuition: 110000,
+      tuition: 90000,
       labFee: 0,
       deposit: 0
     },
-    schedule: "Full-Time (1 Year / 3 Terms) or Modular Block Release",
+    schedule: "1 Year (3 Terms): KSh 35,000; KSh 30,000; KSh 25,000",
     requirements: [
       "KCSE mean grade D+ (Plus) or C- (Minus) or equivalent",
       "Or TVET Level 4 Certificate in Food and Beverage / Hospitality",
@@ -823,7 +825,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "80% Commercial Kitchen Culinary Labs • 20% Theory & Costing",
     seoTitle: "Food and Beverage Production Level 5 Course Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Enroll in TVET CDACC Level 5 Certificate in Food and Beverage Production at VIBIT Nairobi. 1 year comprehensive commercial culinary and kitchen management. Fees KSh 110,000.",
+    metaDescription: "Enroll in TVET CDACC Level 5 Certificate in Food and Beverage Production at VIBIT Nairobi. 1 year comprehensive commercial culinary and kitchen management. Fees KSh 90,000.",
     primaryKeyword: "food and beverage production level 5"
   },
   {
@@ -846,11 +848,11 @@ export const COURSES: Course[] = [
     ],
     image: imageFoodManagementHotel,
     fees: {
-      tuition: 255000,
+      tuition: 180000,
       labFee: 0,
       deposit: 0
     },
-    schedule: "2 Years (6 Terms) • First Year: KSh 45,000 per term (3 terms = KSh 135,000) • Second Year: KSh 40,000 per term (3 terms = KSh 120,000)",
+    schedule: "2 Years (6 Terms): KSh 35,000; KSh 30,000; KSh 25,000 per year",
     requirements: [
       "KCSE mean grade C- (Minus) or equivalent",
       "Or Level 5 Certificate in Food and Beverage Management / Operations",
@@ -866,7 +868,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "65% Management Simulation & Practical Labs • 35% Strategic Leadership",
     seoTitle: "Food and Beverage Management Level 6 Diploma Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Enroll in the TVET CDACC Diploma in Food and Beverage Management Level 6 at VIBIT Nairobi. 2 years (Year 1: KSh 45k/term, Year 2: KSh 40k/term). Total KSh 255,000.",
+    metaDescription: "Enroll in the TVET CDACC Diploma in Food and Beverage Management Level 6 at VIBIT Nairobi. 2 years (each year: KSh 35,000, KSh 30,000, and KSh 25,000 per term). Total KSh 180,000.",
     primaryKeyword: "food and beverage management level 6"
   },
 
@@ -911,7 +913,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September", "Monthly Cohorts"],
     practicalHoursRatio: "85% Bar Practical Lab • 15% Flavor Science",
     seoTitle: "Mixology Course Nairobi Kenya | 12 Weeks Bar Training | VIBIT",
-    metaDescription: "Study professional mixology in Nairobi with VIBIT. 12-week comprehensive bar training, drink styling, and customer service. Fees KSh 60,000.",
+    metaDescription: "Study professional mixology in Nairobi with VIBIT. 12-week comprehensive bar training, drink styling, and customer service. Fees KSh 45,000.",
     primaryKeyword: "mixology course Nairobi 12 weeks"
   },
   {
@@ -954,7 +956,7 @@ export const COURSES: Course[] = [
     intakes: ["Monthly Intakes", "January", "May", "September"],
     practicalHoursRatio: "85% Restaurant Simulation Lab • 15% Service Theory",
     seoTitle: "Food and Beverage Management Level 2 Waiter Module 1 Nairobi | VIBIT",
-    metaDescription: "Train as a certified professional waiter in Nairobi with VIBIT. 3 months TVET CDACC Level 2 Waiter Module 1 course. Fees KSh 50,000.",
+    metaDescription: "Train as a certified professional waiter in Nairobi with VIBIT. 3 months TVET CDACC Level 2 Waiter Module 1 course. Fees KSh 35,000.",
     primaryKeyword: "food and beverage management level 2 waiter module 1"
   },
   {
@@ -997,7 +999,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "80% Advanced Service Lab & Banqueting • 20% Supervisory Theory",
     seoTitle: "Food and Beverage Management Level 4 Waiter Modules 1 & 2 Nairobi | VIBIT",
-    metaDescription: "Advance your hospitality career with TVET CDACC Level 4 Food and Beverage Management (Waiter Modules 1 & 2) at VIBIT Nairobi. 6 months, KSh 85,000.",
+    metaDescription: "Advance your hospitality career with TVET CDACC Level 4 Food and Beverage Management (Waiter Modules 1 & 2) at VIBIT Nairobi. 6 months, KSh 65,000.",
     primaryKeyword: "food and beverage management level 4 waiter module 1 and 2"
   }
 ];

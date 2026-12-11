@@ -6,6 +6,7 @@ import {
   Sparkles, Zap, ShieldCheck, HelpCircle, Mail 
 } from 'lucide-react';
 import { Course } from '../types';
+import { getCourseTotalFees } from '../utils/courseFees';
 import { downloadEnrollmentConfirmationForm } from '../utils/downloadForm';
 import {
   buildApplicationMailtoHref,
@@ -394,7 +395,7 @@ export default function ApplicationForm({
                   >
                     {courses.map(course => (
                       <option key={course.id} value={course.id}>
-                        {course.title} — ({course.duration}) — KSh {(course.fees.tuition + course.fees.labFee + course.fees.deposit).toLocaleString()}
+                        {course.title} — ({course.duration}) — KSh {getCourseTotalFees(course.fees).toLocaleString()}
                       </option>
                     ))}
                   </select>
@@ -406,7 +407,7 @@ export default function ApplicationForm({
                     <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-sm text-[#2E221C]">
                       <span>{currentCourse.title}</span>
                       <span className="text-[#C28A4E] font-black text-base">
-                        Tuition: KSh {(currentCourse.fees.tuition + currentCourse.fees.labFee + currentCourse.fees.deposit).toLocaleString()}
+                        Total fees: KSh {getCourseTotalFees(currentCourse.fees).toLocaleString()}
                       </span>
                     </div>
                     <p className="text-[11px] text-[#2E221C]/80 leading-relaxed">
@@ -710,7 +711,7 @@ export default function ApplicationForm({
                       >
                         {courses.map(course => (
                           <option key={course.id} value={course.id}>
-                            {course.title} ({course.duration}) — KSh {(course.fees.tuition + course.fees.labFee + course.fees.deposit).toLocaleString()}
+                            {course.title} ({course.duration}) — KSh {getCourseTotalFees(course.fees).toLocaleString()}
                           </option>
                         ))}
                       </select>

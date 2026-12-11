@@ -283,12 +283,12 @@ app.post(
       const uploadedFiles = Object.values(req.files || {}).flat();
       const documents = verifyUploadedFiles(uploadedFiles);
       const applyMode = req.body?.applyMode === 'full' ? 'full' : 'quick';
-      const savedApplication = createApplication(application, documents);
+      const savedApplication = await createApplication(application, documents);
       const emailDelivery = await sendApplicationEmailsViaGmail(
         { ...savedApplication, applyMode },
         documents,
       );
-      const savedWithEmailStatus = updateEmailStatuses(
+      const savedWithEmailStatus = await updateEmailStatuses(
         savedApplication.id,
         emailDelivery.admin,
         emailDelivery.student,
@@ -359,20 +359,26 @@ const saveEmailStatuses = (id, body, res) => {
   if (!allowedEmailStatuses.has(admin) || !allowedEmailStatuses.has(student) || typeof error !== 'string') {
     return res.status(400).json({ ok: false, error: 'Email delivery statuses are invalid.' });
   }
-  const application = updateEmailStatuses(id, admin, student, error.slice(0, 1000));
-  if (!application) return res.status(404).json({ ok: false, error: 'Application not found.' });
-  return res.json({ ok: true, application });
+  return updateEmailStatuses(id, admin, student, error.slice(0, 1000))
+    .then((application) => {
+      if (!application) return res.status(404).json({ ok: false, error: 'Application not found.' });
+      return res.json({ ok: true, application });
+    });
 };
 
-app.patch('/api/applications/:id/email-status', (req, res) => (
+const asyncRoute = (handler) => (req, res, next) => {
+  Promise.resolve(handler(req, res, next)).catch(next);
+};
+
+app.patch('/api/applications/:id/email-status', asyncRoute((req, res) => (
   saveEmailStatuses(req.params.id, req.body, res)
-));
+)));
 
-app.get('/api/admin/applications', requireAdmin, (_req, res) => {
-  res.json({ ok: true, applications: listApplications() });
-});
+app.get('/api/admin/applications', requireAdmin, asyncRoute(async (_req, res) => (
+  res.json({ ok: true, applications: await listApplications() })
+)));
 
-app.patch('/api/admin/applications/:id', requireAdmin, (req, res) => {
+app.patch('/api/admin/applications/:id', requireAdmin, asyncRoute(async (req, res) => {
   const { status, interviewDate, interviewTime } = req.body || {};
   if (!allowedStatuses.has(status)) {
     return res.status(400).json({ ok: false, error: 'Choose a valid application status.' });
@@ -380,43 +386,43 @@ app.patch('/api/admin/applications/:id', requireAdmin, (req, res) => {
   if (status === 'Interview Scheduled' && (!interviewDate || !interviewTime)) {
     return res.status(400).json({ ok: false, error: 'An interview date and time are required.' });
   }
-  const application = updateApplicationStatus(req.params.id, status, interviewDate, interviewTime);
+  const application = await updateApplicationStatus(req.params.id, status, interviewDate, interviewTime);
   if (!application) return res.status(404).json({ ok: false, error: 'Application not found.' });
   return res.json({ ok: true, application });
-});
+}));
 
-app.delete('/api/admin/applications/:id', requireAdmin, (req, res) => {
-  if (!deleteApplication(req.params.id)) {
+app.delete('/api/admin/applications/:id', requireAdmin, asyncRoute(async (req, res) => {
+  if (!await deleteApplication(req.params.id)) {
     return res.status(404).json({ ok: false, error: 'Application not found.' });
   }
   return res.json({ ok: true });
-});
+}));
 
-app.patch('/api/admin/applications/:id/email-status', requireAdmin, (req, res) => (
+app.patch('/api/admin/applications/:id/email-status', requireAdmin, asyncRoute((req, res) => (
   saveEmailStatuses(req.params.id, req.body, res)
-));
+)));
 
-app.post('/api/admin/applications/:id/resend-emails', requireAdmin, async (req, res) => {
-  const application = getApplication(req.params.id);
+app.post('/api/admin/applications/:id/resend-emails', requireAdmin, asyncRoute(async (req, res) => {
+  const application = await getApplication(req.params.id);
   if (!application) return res.status(404).json({ ok: false, error: 'Application not found.' });
-  const documents = getApplicationDocumentsWithContent(application.id);
+  const documents = await getApplicationDocumentsWithContent(application.id);
   const emailDelivery = await sendApplicationEmailsViaGmail(application, documents);
-  const updated = updateEmailStatuses(
+  const updated = await updateEmailStatuses(
     application.id,
     emailDelivery.admin,
     emailDelivery.student,
     (emailDelivery.error || '').slice(0, 1000),
   );
   return res.json({ ok: true, application: updated });
-});
+}));
 
-app.get('/api/admin/applications/:id/documents/:documentId', requireAdmin, (req, res) => {
-  const document = getApplicationDocument(req.params.id, req.params.documentId);
+app.get('/api/admin/applications/:id/documents/:documentId', requireAdmin, asyncRoute(async (req, res) => {
+  const document = await getApplicationDocument(req.params.id, req.params.documentId);
   if (!document) return res.status(404).json({ ok: false, error: 'Document not found.' });
   res.setHeader('Content-Type', document.mimeType);
   res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(document.fileName)}`);
   return res.send(document.content);
-});
+}));
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });

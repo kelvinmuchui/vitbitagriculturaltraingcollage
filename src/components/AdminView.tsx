@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Course } from '../types';
 import { buildApplicationMailtoHref, extractErrorMessage } from '../utils/emailDelivery';
+import { getCourseTotalFees } from '../utils/courseFees';
 
 interface Application {
   id: string;
@@ -186,26 +187,36 @@ export default function AdminView({ courses, onUpdateCourses, onResetCourses }: 
     if (authStatus !== 'authenticated') return;
 
     let active = true;
-    setIsLoadingApplications(true);
-    fetch('/api/admin/applications')
-      .then(async (response) => {
+    let loading = false;
+    let firstLoad = true;
+
+    const loadApplications = async () => {
+      if (!active || loading) return;
+      loading = true;
+      if (firstLoad) setIsLoadingApplications(true);
+      try {
+        const response = await fetch('/api/admin/applications');
         const result = await response.json().catch(() => null);
         if (!response.ok || !result?.ok) {
           if (response.status === 401) setAuthStatus('required');
           throw new Error(extractErrorMessage(result?.error ?? result, 'Could not load applications.'));
         }
+        if (!Array.isArray(result.applications)) {
+          throw new Error('The application service returned an invalid application list.');
+        }
         if (active) {
-          const submissionsByCourse = result.applications.reduce((counts: Record<string, number>, application: Application) => {
+          const fetchedApplications = result.applications as Application[];
+          const submissionsByCourse = fetchedApplications.reduce((counts: Record<string, number>, application: Application) => {
             counts[application.courseId] = (counts[application.courseId] || 0) + 1;
             return counts;
           }, {});
-          setApplications(result.applications);
+          setApplications(fetchedApplications);
           setApplicationsError('');
           setAnalytics((previous) => ({
             ...previous,
-            submissions: result.applications.length,
+            submissions: fetchedApplications.length,
             submissionsByCourse,
-            emailLog: result.applications.flatMap((application: Application) => [
+            emailLog: fetchedApplications.flatMap((application: Application) => [
               {
                 id: `${application.id}-school`,
                 to: SCHOOL_EMAIL,
@@ -225,16 +236,26 @@ export default function AdminView({ courses, onUpdateCourses, onResetCourses }: 
             ]),
           }));
         }
-      })
-      .catch((error) => {
+      } catch (error) {
         if (active) setApplicationsError(extractErrorMessage(error, 'Could not load applications.'));
-      })
-      .finally(() => {
+      } finally {
+        loading = false;
         if (active) setIsLoadingApplications(false);
-      });
+        firstLoad = false;
+      }
+    };
+
+    void loadApplications();
+    const refreshInterval = window.setInterval(() => void loadApplications(), 15000);
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === 'visible') void loadApplications();
+    };
+    document.addEventListener('visibilitychange', refreshWhenVisible);
 
     return () => {
       active = false;
+      window.clearInterval(refreshInterval);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
     };
   }, [authStatus]);
 
@@ -418,7 +439,8 @@ export default function AdminView({ courses, onUpdateCourses, onResetCourses }: 
             fees: {
               tuition: Number(courseFormData.fees?.tuition) !== undefined ? Number(courseFormData.fees?.tuition) : c.fees.tuition,
               labFee: Number(courseFormData.fees?.labFee) !== undefined ? Number(courseFormData.fees?.labFee) : c.fees.labFee,
-              deposit: Number(courseFormData.fees?.deposit) !== undefined ? Number(courseFormData.fees?.deposit) : c.fees.deposit
+              deposit: Number(courseFormData.fees?.deposit) !== undefined ? Number(courseFormData.fees?.deposit) : c.fees.deposit,
+              total: courseFormData.fees?.total
             },
             schedule: courseFormData.schedule || c.schedule
           };
@@ -1052,7 +1074,7 @@ export default function AdminView({ courses, onUpdateCourses, onResetCourses }: 
                       </div>
 
                       {/* Tuition Fees Panel */}
-                      <div className="sm:col-span-2 bg-[#FAF6F0]/60 border border-[#2E221C]/5 rounded-2xl p-4 grid grid-cols-3 gap-3.5">
+                      <div className="sm:col-span-2 bg-[#FAF6F0]/60 border border-[#2E221C]/5 rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                         <div className="space-y-1">
                           <label className="text-[9px] font-bold text-[#8E7C74] uppercase tracking-wider block">Tuition (KSh)</label>
                           <input
@@ -1060,7 +1082,7 @@ export default function AdminView({ courses, onUpdateCourses, onResetCourses }: 
                             value={courseFormData.fees?.tuition || 0}
                             onChange={(e) => setCourseFormData(prev => ({
                               ...prev,
-                              fees: { ...(prev.fees || { tuition: 0, labFee: 0, deposit: 0 }), tuition: Number(e.target.value) }
+                              fees: { ...(prev.fees || { tuition: 0, labFee: 0, deposit: 0 }), tuition: Number(e.target.value), total: undefined }
                             }))}
                             className="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-[#2E221C] font-extrabold focus:border-[#C28A4E]"
                           />
@@ -1072,7 +1094,7 @@ export default function AdminView({ courses, onUpdateCourses, onResetCourses }: 
                             value={courseFormData.fees?.labFee || 0}
                             onChange={(e) => setCourseFormData(prev => ({
                               ...prev,
-                              fees: { ...(prev.fees || { tuition: 0, labFee: 0, deposit: 0 }), labFee: Number(e.target.value) }
+                              fees: { ...(prev.fees || { tuition: 0, labFee: 0, deposit: 0 }), labFee: Number(e.target.value), total: undefined }
                             }))}
                             className="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-[#2E221C] font-extrabold focus:border-[#C28A4E]"
                           />
@@ -1084,7 +1106,22 @@ export default function AdminView({ courses, onUpdateCourses, onResetCourses }: 
                             value={courseFormData.fees?.deposit || 0}
                             onChange={(e) => setCourseFormData(prev => ({
                               ...prev,
-                              fees: { ...(prev.fees || { tuition: 0, labFee: 0, deposit: 0 }), deposit: Number(e.target.value) }
+                              fees: { ...(prev.fees || { tuition: 0, labFee: 0, deposit: 0 }), deposit: Number(e.target.value), total: undefined }
+                            }))}
+                            className="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-[#2E221C] font-extrabold focus:border-[#C28A4E]"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[9px] font-bold text-[#8E7C74] uppercase tracking-wider block">Official Total (KSh)</label>
+                          <input
+                            type="number"
+                            value={courseFormData.fees?.total ?? getCourseTotalFees(courseFormData.fees || { tuition: 0, labFee: 0, deposit: 0 })}
+                            onChange={(e) => setCourseFormData(prev => ({
+                              ...prev,
+                              fees: {
+                                ...(prev.fees || { tuition: 0, labFee: 0, deposit: 0 }),
+                                total: e.target.value === '' ? undefined : Number(e.target.value)
+                              }
                             }))}
                             className="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-[#2E221C] font-extrabold focus:border-[#C28A4E]"
                           />
