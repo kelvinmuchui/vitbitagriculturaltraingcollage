@@ -49,7 +49,7 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
     },
     {
       icon: Compass,
-      title: "Real Estate & Processing Mill Trips",
+      title: "Study Visits for Practical Learning",
       desc: "Regular field expeditions to Kiambu & Nyeri coffee farms, wet mills, dry milling plants, and the Nairobi Coffee Exchange live trading floor."
     },
     {

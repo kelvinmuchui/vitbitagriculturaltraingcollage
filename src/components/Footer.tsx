@@ -271,14 +271,14 @@ export default function Footer({ setView }: FooterProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
               <button
                 type="button"
-                id="footer-partner-cri"
+                id="footer-partner-crti"
                 onClick={() => handleLinkClick('about')}
                 className="flex items-center gap-3.5 text-left p-3.5 rounded-xl bg-[#FAF6F0]/[0.04] hover:bg-[#FAF6F0]/[0.08] border border-[#FAF6F0]/10 transition-colors cursor-pointer"
               >
                 <CoffeeResearchEmblem className="h-11 w-11" />
                 <div className="min-w-0">
                   <span className="block font-serif text-sm font-bold text-[#FAF6F0] truncate">
-                    Coffee Research Institute (CRI)
+                    Coffee Research Institute (CRTI)
                   </span>
                   <span className="block text-[11px] text-[#FAF6F0]/65 truncate">
                     Coffee Agronomy · Genetics &amp; Quality Research

@@ -7,7 +7,7 @@ import {
   HelpCircle, Check, Compass, Eye, Heart, Printer, Utensils 
 } from 'lucide-react';
 import { Course } from '../types';
-import { getCourseTotalFees, hasCourseFeeTotalMismatch } from '../utils/courseFees';
+import { getCourseFirstPeriodFee, getCourseTotalFees, hasCourseFeeTotalMismatch } from '../utils/courseFees';
 import Logo from './Logo';
 
 // Import our real student and campus photos
@@ -621,6 +621,7 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                     {filteredCourses.map((course, idx) => {
                       const isSelected = selectedCourseId === course.id;
                       const isSyllabusOpen = !!expandedSyllabus[course.id];
+                      const firstPeriodFee = getCourseFirstPeriodFee(course.schedule);
                       
                       return (
                         <motion.div
@@ -759,26 +760,10 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
 
                               {/* Official Fee Structure Breakdown */}
                               <div className="bg-[#FAF6F0] rounded-xl p-3 border border-[#2E221C]/10 space-y-1.5 text-xs">
-                                <div className="flex justify-between items-center text-[#2E221C]/80 text-[11px]">
-                                  <span>Tuition Fees:</span>
-                                  <span className="font-semibold">KSh {course.fees.tuition.toLocaleString()}</span>
-                                </div>
-                                {course.fees.deposit > 0 && (
-                                  <div className="flex justify-between items-center text-[#2E221C]/80 text-[11px]">
-                                    <span>Registration Fees:</span>
-                                    <span className="font-semibold">KSh {course.fees.deposit.toLocaleString()}</span>
-                                  </div>
-                                )}
-                                {course.fees.labFee > 0 && (
-                                  <div className="flex justify-between items-center text-[#2E221C]/80 text-[11px]">
-                                    <span>Practical / Materials Fees:</span>
-                                    <span className="font-semibold">KSh {course.fees.labFee.toLocaleString()}</span>
-                                  </div>
-                                )}
                                 <div className="flex justify-between items-center font-bold text-[#2E221C] border-t border-[#2E221C]/10 pt-1.5 mt-1">
-                                  <span>Total Program Fees:</span>
+                                  <span>{firstPeriodFee !== undefined ? 'Tuition Fees:' : 'Total Program Fees:'}</span>
                                   <span className="font-serif font-extrabold text-[#C28A4E]">
-                                    KSh {getCourseTotalFees(course.fees).toLocaleString()}
+                                    KSh {(firstPeriodFee ?? getCourseTotalFees(course.fees)).toLocaleString()}
                                   </span>
                                 </div>
                                 {hasCourseFeeTotalMismatch(course.fees) && (
@@ -788,7 +773,7 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                                 )}
                                 {course.schedule && /term|semester|total/i.test(course.schedule) && (
                                   <div className="text-[10px] text-[#8E7C74] font-medium pt-1.5 border-t border-[#2E221C]/5">
-                                    <span className="text-[#C28A4E] font-semibold">Fee &amp; Term Breakdown: </span>
+                                    <span className="text-[#C28A4E] font-semibold">Fee &amp; Semester Breakdown: </span>
                                     <span>{course.schedule}</span>
                                   </div>
                                 )}
@@ -1666,24 +1651,13 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="flex justify-between py-1.5 border-b border-[#2E221C]/5">
-                        <span className="text-gray-600">Tuition (Full Course)</span>
-                        <span className="font-mono font-semibold text-[#2E221C]">KSh {printCourse.fees.tuition.toLocaleString()}</span>
-                      </div>
-                      <div className="flex justify-between py-1.5 border-b border-[#2E221C]/5">
-                        <span className="text-gray-600">Practical, Laboratory Materials & Consumables Fee</span>
-                        <span className="font-mono font-semibold text-[#2E221C]">KSh {printCourse.fees.labFee.toLocaleString()}</span>
-                      </div>
-                      <div className="flex justify-between py-1.5 border-b border-[#2E221C]/5">
-                        <span className="text-gray-600">Registration Fee</span>
-                        <span className="font-mono font-semibold text-[#2E221C]">KSh {printCourse.fees.deposit.toLocaleString()}</span>
-                      </div>
-                      
-                      {/* Total row */}
+                      {/* Tuition fee row */}
                       <div className="flex justify-between pt-3 text-sm font-extrabold border-t border-[#2E221C]/10">
-                        <span className="font-serif text-[#2E221C]">Total Course Fees</span>
+                        <span className="font-serif text-[#2E221C]">
+                          Tuition Fees
+                        </span>
                         <span className="font-mono text-[#2E221C] text-base">
-                          KSh {getCourseTotalFees(printCourse.fees).toLocaleString()}
+                          KSh {(getCourseFirstPeriodFee(printCourse.schedule) ?? getCourseTotalFees(printCourse.fees)).toLocaleString()}
                         </span>
                       </div>
                       {hasCourseFeeTotalMismatch(printCourse.fees) && (

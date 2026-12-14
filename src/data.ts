@@ -251,7 +251,7 @@ export const COURSES: Course[] = [
     category: "certificate",
     department: "agriculture",
     subCategory: "General Agriculture",
-    duration: "1 Year (3 Terms)",
+    duration: "1 Year (3 Semesters)",
     level: "Level 5 Certificate (TVET CDACC)",
     certification: "TVET CDACC National Certificate in General Agriculture (Level 5)",
     description: "Hands-on competency-based training in crop husbandry, livestock management, soil fertility conservation, farm machinery operation, and farm budgeting.",
@@ -268,7 +268,7 @@ export const COURSES: Course[] = [
       labFee: 3000,
       deposit: 2000
     },
-    schedule: "Term 1: KSh 40,000 (Reg KSh 2,000 + Tuition KSh 35,000 + Practical KSh 3,000); Term 2: KSh 30,000; Term 3: KSh 25,000. Total Course Fee: KSh 95,000",
+    schedule: "Semester 1: KSh 40,000 (Reg KSh 2,000 + Tuition KSh 35,000 + Practical KSh 3,000); Semester 2: KSh 30,000; Semester 3: KSh 25,000. Total Course Fee: KSh 95,000",
     requirements: [
       "KCSE mean grade D (Plain) or equivalent qualification",
       "Or recognized TVET Level 4 Certificate in Agriculture",
@@ -284,7 +284,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "75% Practical Farm Fields • 25% Theory",
     seoTitle: "General Agriculture Certificate Level 5 Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Study General Agriculture Level 5 Certificate in Nairobi at VIBIT. 1 year (3 terms), total course fee KSh 95,000.",
+    metaDescription: "Study General Agriculture Level 5 Certificate in Nairobi at VIBIT. 1 year (3 semesters), total course fee KSh 95,000.",
     primaryKeyword: "general agriculture certificate Kenya level 5"
   },
   {
@@ -530,7 +530,7 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "1 Year (3 Terms): Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000. Total Course Fee: KSh 90,000",
+    schedule: "1 Year (3 Semesters): Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000. Total Course Fee: KSh 90,000",
     requirements: [
       "KCSE mean grade D+ (Plus) or C- (Minus) or equivalent",
       "Or TVET Level 4 Certificate in Food and Beverage / Hospitality",
@@ -546,7 +546,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "80% Commercial Kitchen Culinary Labs • 20% Theory & Costing",
     seoTitle: "Food and Beverage Management Level 5 Course Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Enroll in TVET CDACC Level 5 Food and Beverage Management at VIBIT Nairobi. 1 year (Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000). Total Course Fee KSh 90,000.",
+    metaDescription: "Enroll in TVET CDACC Level 5 Food and Beverage Management at VIBIT Nairobi. 1 year (Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000). Total Course Fee KSh 90,000.",
     primaryKeyword: "food and beverage management level 5"
   },
   {
@@ -573,7 +573,7 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "2 Years (6 Terms): Year 1 (Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000); Year 2 (Term 1: KSh 35,000; Term 2: KSh 30,000; Term 3: KSh 25,000). Total Course Fee: KSh 180,000",
+    schedule: "2 Years (6 Semesters): Year 1 (Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000); Year 2 (Semester 1: KSh 35,000; Semester 2: KSh 30,000; Semester 3: KSh 25,000). Total Course Fee: KSh 180,000",
     requirements: [
       "KCSE mean grade C- (Minus) or equivalent",
       "Or Level 5 Certificate in Food and Beverage Management / Operations",
@@ -589,7 +589,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "65% Management Simulation & Practical Labs • 35% Strategic Leadership",
     seoTitle: "Food and Beverage Operations Level 6 Diploma Kenya | TVET CDACC | VIBIT",
-    metaDescription: "Enroll in the TVET CDACC Diploma in Food and Beverage Operations Level 6 at VIBIT Nairobi. 2 years (each year: Term 1 KSh 35,000, Term 2 KSh 30,000, Term 3 KSh 25,000). Total KSh 180,000.",
+    metaDescription: "Enroll in the TVET CDACC Diploma in Food and Beverage Operations Level 6 at VIBIT Nairobi. 2 years (each year: Semester 1 KSh 35,000, Semester 2 KSh 30,000, Semester 3 KSh 25,000). Total KSh 180,000.",
     primaryKeyword: "food and beverage operations level 6"
   },
 
@@ -661,7 +661,7 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "Full-Time Intensive (3 Months / 1 Term) or Modular Shift Release",
+    schedule: "Full-Time Intensive (3 Months / 1 Semester) or Modular Shift Release",
     requirements: [
       "KCSE Certificate or open entry for passionate hospitality starters",
       "Good interpersonal communication skills and enthusiasm for customer service",
@@ -704,7 +704,7 @@ export const COURSES: Course[] = [
       labFee: 0,
       deposit: 0
     },
-    schedule: "6 Months (2 Terms): Term 1: KSh 35,000; Term 2: KSh 30,000. Total Course Fee: KSh 65,000",
+    schedule: "6 Months (2 Semesters): Semester 1: KSh 35,000; Semester 2: KSh 30,000. Total Course Fee: KSh 65,000",
     requirements: [
       "KCSE mean grade D (Plain) or equivalent",
       "Or Level 3 Certificate in Food & Beverage Service / Prior Waiter experience",
@@ -720,7 +720,7 @@ export const COURSES: Course[] = [
     intakes: ["January", "May", "September"],
     practicalHoursRatio: "80% Advanced Service Lab & Banqueting • 20% Supervisory Theory",
     seoTitle: "Food and Beverage Service (Waiter) Level 4 Nairobi | VIBIT",
-    metaDescription: "Advance your hospitality career with TVET CDACC Food and Beverage Service (Waiter) Level 4 at VIBIT Nairobi. 6 months (Term 1: KSh 35,000; Term 2: KSh 30,000). Total KSh 65,000.",
+    metaDescription: "Advance your hospitality career with TVET CDACC Food and Beverage Service (Waiter) Level 4 at VIBIT Nairobi. 6 months (Semester 1: KSh 35,000; Semester 2: KSh 30,000). Total KSh 65,000.",
     primaryKeyword: "food and beverage service waiter level 4"
   }
 ];
@@ -894,7 +894,7 @@ export const OFFICIAL_FAQS: FAQItem[] = [
   {
     id: "faq-fee-installments",
     question: "Can students pay tuition fees in installments?",
-    answer: "Yes. VIBIT offers flexible term and semester-based payment schedules (e.g. KSh 35,000 in Term/Semester 1, KSh 30,000 in Term/Semester 2, and KSh 25,000 in Term/Semester 3 for Level 5 and Level 6 tracks). Payments are made via M-Pesa Paybill 542542 (Account: 303406) or I&M Bank Sarit Centre Branch (Account: 00308561846250), VBT COFFEE AND SKILL HUB LIMITED.",
+    answer: "Yes. VIBIT offers flexible semester-based payment schedules (e.g. KSh 35,000 in Semester 1, KSh 30,000 in Semester 2, and KSh 25,000 in Semester 3 for Level 5 and Level 6 tracks). Payments are made via M-Pesa Paybill 542542 (Account: 303406) or I&M Bank Sarit Centre Branch (Account: 00308561846250), VBT COFFEE AND SKILL HUB LIMITED.",
     category: "admissions",
     badge: "Fees & Payment Plans"
   },

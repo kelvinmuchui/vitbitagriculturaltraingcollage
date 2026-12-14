@@ -75,7 +75,7 @@ const PARTNERS: PartnerCardData[] = [
   {
     id: 'coffee-research-institute',
     index: '01',
-    name: 'Coffee Research Institute (CRI)',
+    name: 'Coffee Research Institute (CRTI)',
     shortRole: 'Applied Coffee Agronomy, Varietal Science & Quality Calibration',
     meta: 'Research & Technical Collaboration · Kenya Coffee Value Chain',
     summary:

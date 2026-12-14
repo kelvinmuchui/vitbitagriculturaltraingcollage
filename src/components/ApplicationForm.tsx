@@ -6,7 +6,7 @@ import {
   Sparkles, Zap, ShieldCheck, HelpCircle, Mail 
 } from 'lucide-react';
 import { Course } from '../types';
-import { getCourseTotalFees } from '../utils/courseFees';
+import { getCourseFirstPeriodFee, getCourseTotalFees } from '../utils/courseFees';
 import { downloadEnrollmentConfirmationForm } from '../utils/downloadForm';
 import {
   buildApplicationMailtoHref,
@@ -249,6 +249,9 @@ export default function ApplicationForm({
   };
 
   const currentCourse = courses.find(c => c.id === formData.courseId) || courses[0];
+  const currentCourseFirstPeriodFee = currentCourse ? getCourseFirstPeriodFee(currentCourse.schedule) : undefined;
+  const currentCourseApplicationFee = currentCourseFirstPeriodFee
+    ?? (currentCourse ? getCourseTotalFees(currentCourse.fees) : undefined);
 
   return (
     <div className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-10 shadow-xl min-h-[550px] flex flex-col justify-center overflow-hidden">
@@ -393,11 +396,16 @@ export default function ApplicationForm({
                     className="w-full bg-gray-50 border-2 border-gray-200 focus:border-emerald-600 focus:bg-white rounded-xl px-4 py-3.5 text-sm sm:text-base text-gray-900 transition-all font-bold cursor-pointer"
                     required
                   >
-                    {courses.map(course => (
-                      <option key={course.id} value={course.id}>
-                        {course.title} — ({course.duration}) — KSh {getCourseTotalFees(course.fees).toLocaleString()}
-                      </option>
-                    ))}
+                    {courses.map(course => {
+                      const firstPeriodFee = getCourseFirstPeriodFee(course.schedule);
+                      const applicationFee = firstPeriodFee ?? getCourseTotalFees(course.fees);
+                      const feeLabel = firstPeriodFee === undefined ? 'Program fee' : 'Semester 1';
+                      return (
+                        <option key={course.id} value={course.id}>
+                          {course.title} — ({course.duration}) — {feeLabel}: KSh {applicationFee.toLocaleString()}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
 
@@ -407,7 +415,7 @@ export default function ApplicationForm({
                     <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-sm text-[#2E221C]">
                       <span>{currentCourse.title}</span>
                       <span className="text-[#C28A4E] font-black text-base">
-                        Total fees: KSh {getCourseTotalFees(currentCourse.fees).toLocaleString()}
+                        {currentCourseFirstPeriodFee === undefined ? 'Program fee' : 'First Semester Fee'}: KSh {currentCourseApplicationFee?.toLocaleString()}
                       </span>
                     </div>
                     <p className="text-[11px] text-[#2E221C]/80 leading-relaxed">
@@ -709,11 +717,16 @@ export default function ApplicationForm({
                         className="w-full bg-gray-50 border border-gray-200 focus:border-gray-900 focus:bg-white rounded-xl px-4 py-3 text-sm text-gray-900 transition-all shadow-xs font-semibold cursor-pointer"
                         required
                       >
-                        {courses.map(course => (
-                          <option key={course.id} value={course.id}>
-                            {course.title} ({course.duration}) — KSh {getCourseTotalFees(course.fees).toLocaleString()}
-                          </option>
-                        ))}
+                        {courses.map(course => {
+                          const firstPeriodFee = getCourseFirstPeriodFee(course.schedule);
+                          const applicationFee = firstPeriodFee ?? getCourseTotalFees(course.fees);
+                          const feeLabel = firstPeriodFee === undefined ? 'Program fee' : 'Semester 1';
+                          return (
+                            <option key={course.id} value={course.id}>
+                              {course.title} ({course.duration}) — {feeLabel}: KSh {applicationFee.toLocaleString()}
+                            </option>
+                          );
+                        })}
                       </select>
                     </div>
 

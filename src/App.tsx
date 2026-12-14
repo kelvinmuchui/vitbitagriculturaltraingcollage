@@ -48,7 +48,8 @@ const OFFICIAL_FEE_SCHEDULE_COURSE_IDS = new Set([
   'cooperative-management-diploma',
   'food-beverage-production-level-5',
   'food-beverage-management-level-6',
-  'food-beverage-management-level-4'
+  'food-beverage-management-level-4',
+  'food-beverage-management-level-2'
 ]);
 
 const OFFICIAL_IMAGE_COURSE_IDS = new Set([
@@ -60,8 +61,12 @@ const OFFICIAL_IMAGE_COURSE_IDS = new Set([
   'food-beverage-management-level-4'
 ]);
 
+const OFFICIAL_DURATION_LABEL_COURSE_IDS = new Set([
+  'general-agriculture-level-5'
+]);
+
 const COURSE_CATALOG_REFRESH_KEY = 'vibit_course_catalog_refresh';
-const COURSE_CATALOG_REFRESH_VERSION = 'official-pdf-courses-v2';
+const COURSE_CATALOG_REFRESH_VERSION = 'official-pdf-courses-v3';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -234,6 +239,9 @@ export default function App() {
             ...(OFFICIAL_FEE_COURSE_IDS.has(course.id) ? { fees: officialCourse.fees } : {}),
             ...(OFFICIAL_FEE_SCHEDULE_COURSE_IDS.has(course.id)
               ? { schedule: officialCourse.schedule }
+              : {}),
+            ...(OFFICIAL_DURATION_LABEL_COURSE_IDS.has(course.id)
+              ? { duration: officialCourse.duration }
               : {}),
             ...(OFFICIAL_IMAGE_COURSE_IDS.has(course.id) ? { image: officialCourse.image } : {})
           };
