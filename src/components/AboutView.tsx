@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CheckCircle2, Award, Star, Compass, MapPin, Eye, Play, ArrowRight, ShieldCheck, Heart, Sprout, TrendingUp, Flame } from 'lucide-react';
+import { CheckCircle2, Award, MapPin, ArrowRight, ShieldCheck, Heart, Sprout, TrendingUp, Flame, ExternalLink, Building2, BookOpen } from 'lucide-react';
 import { FACILITIES } from '../data';
+import { INSTITUTION_INFO } from '../catalogData';
 
 // Import our real student and campus photos
 import aboutHeroBanner from '../assets/images/about_hero_banner_1784976365779.jpg';
 import coffeeCherriesDrying from '../assets/images/coffee_cherries_drying_1783338132429.jpg';
 import FAQSection from './FAQSection';
 import PartnershipsSection from './PartnershipsSection';
+import Breadcrumbs from './Breadcrumbs';
 
 interface AboutViewProps {
   setView: (view: string) => void;
@@ -21,17 +23,17 @@ export default function AboutView({ setView }: AboutViewProps) {
   const standards = [
     {
       title: "SCA Standards Aligned",
-      description: "Our roasting and sensory modules follow rigorous Specialty Coffee Association protocols, certifying that your training is globally recognized.",
+      description: "Our roasting and sensory modules follow Specialty Coffee Association protocols, preparing trainees for commercial sensory evaluation and quality grading workflows.",
       icon: Award
     },
     {
-      title: "Government TVET Accredited",
-      description: "Approved by the Technical and Vocational Education and Training Authority, ensuring compliance with strict educational standards.",
+      title: "Registered with TVETA Kenya",
+      description: `VIBIT Agricultural Training College is registered with the Technical and Vocational Education and Training Authority (Reg: ${INSTITUTION_INFO.tvetaRegistrationNumber}) for TVET competency-based training.`,
       icon: ShieldCheck
     },
     {
-      title: "Sustainable Agriculture Network",
-      description: "Our horticultural curriculum is modeled around fairtrade, regenerative, shade-grown, and water-conservative farm methodologies.",
+      title: "Sustainable Agriculture Practice",
+      description: "Our agricultural and coffee agronomy curriculum emphasizes soil health, water conservation, integrated pest management, and climate-smart farming methodologies.",
       icon: Heart
     }
   ];
@@ -40,8 +42,9 @@ export default function AboutView({ setView }: AboutViewProps) {
     <div className="space-y-24 pb-20" id="about-view">
       
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#2E221C] via-[#3A2C24] to-[#2E221C] text-white py-16 sm:py-24 border-b border-[#C28A4E]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#2E221C] via-[#3A2C24] to-[#2E221C] text-white py-14 sm:py-22 border-b border-[#C28A4E]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+          <Breadcrumbs items={[{ label: 'About VIBIT' }]} onNavigate={setView} variant="dark" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Text Left */}
@@ -51,49 +54,57 @@ export default function AboutView({ setView }: AboutViewProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#C28A4E]/20 text-[#C28A4E] border border-[#C28A4E]/30 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-[#C28A4E]/20 text-[#C28A4E] border border-[#C28A4E]/30 text-xs font-bold uppercase tracking-wider">
                 <Award className="h-4 w-4 text-[#C28A4E]" />
-                <span>About VIBIT Agricultural Training College</span>
+                <span>About VIBIT · TVETA Reg: {INSTITUTION_INFO.tvetaRegistrationNumber}</span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FAF6F0] leading-tight">
-                Shaping the Next Generation of Specialty Coffee & Agribusiness Leaders
+                Shaping the Next Generation of Specialty Coffee &amp; Agribusiness Leaders
               </h1>
 
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
-                Located at Leomar Court in Westlands, Nairobi, VIBIT Agricultural Training College bridges the critical gap between agricultural science and commercial specialty coffee markets through 85%+ hands-on practical lab mastery and TVET-accredited curriculum.
+                Located at Leomar Court, 45 Westlands Road in Nairobi, VIBIT Agricultural Training College (operated under {INSTITUTION_INFO.legalName}) bridges agricultural production, value-addition processing, hospitality service, and specialty coffee markets through practical, competency-based training.
               </p>
 
-              {/* Quick Key Metrics */}
+              {/* Quick Key Facts */}
               <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
                 <div>
-                  <div className="font-serif text-2xl sm:text-3xl font-extrabold text-[#C28A4E]">2,500+</div>
-                  <div className="text-[11px] text-gray-400 uppercase tracking-wider mt-0.5">Alumni Trained</div>
+                  <div className="font-serif text-2xl sm:text-3xl font-extrabold text-[#C28A4E]">18</div>
+                  <div className="text-[11px] text-gray-300 uppercase tracking-wider mt-0.5">Active Programmes</div>
                 </div>
                 <div>
-                  <div className="font-serif text-2xl sm:text-3xl font-extrabold text-[#C28A4E]">85%+</div>
-                  <div className="text-[11px] text-gray-400 uppercase tracking-wider mt-0.5">Practical Hours</div>
+                  <div className="font-serif text-2xl sm:text-3xl font-extrabold text-[#C28A4E]">4 Labs</div>
+                  <div className="text-[11px] text-gray-300 uppercase tracking-wider mt-0.5">Practical Facilities</div>
                 </div>
                 <div>
                   <div className="font-serif text-2xl sm:text-3xl font-extrabold text-[#C28A4E]">TVET</div>
-                  <div className="text-[11px] text-gray-400 uppercase tracking-wider mt-0.5">Accredited</div>
+                  <div className="text-[11px] text-gray-300 uppercase tracking-wider mt-0.5">Registered College</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-4 pt-2">
-                <button
-                  onClick={() => setView('courses')}
+                <a
+                  href="/courses"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setView('courses');
+                  }}
                   className="bg-[#C28A4E] hover:bg-[#A9743B] text-white px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer flex items-center space-x-2"
                 >
                   <span>Explore Academic Programs</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => setView('coffee-school-nairobi')}
+                </a>
+                <a
+                  href="/coffee-school-nairobi"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setView('coffee-school-nairobi');
+                  }}
                   className="bg-white/10 hover:bg-white/20 text-[#FAF6F0] px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border border-white/15 cursor-pointer"
                 >
                   <span>Coffee School Nairobi</span>
-                </button>
+                </a>
               </div>
             </motion.div>
 
@@ -140,19 +151,24 @@ export default function AboutView({ setView }: AboutViewProps) {
             transition={{ duration: 0.7 }}
           >
             <div className="text-xs font-extrabold uppercase tracking-widest text-[#C28A4E]">
-              Our Mandate
+              Institutional Background, Vision &amp; Mission
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-[#2E221C]">
               Empowering Communities Through Practical Agribusiness Mastery
             </h2>
             <div className="w-12 h-1 bg-[#C28A4E] rounded"></div>
-            <p className="text-sm text-[#2E221C]/80 leading-relaxed">
-              We envision an agricultural economy where growers don't just sell low-margin green commodities, but actively capture premium downstream specialty values by mastering commercial processing, sensory evaluation, precise roasting, and strategic brand management.
-            </p>
-            <div className="bg-[#2E221C]/5 p-6 rounded-2xl border-l-4 border-[#C28A4E] space-y-2">
-              <div className="font-serif text-base font-bold text-[#2E221C]">The "Seed-to-Cup" Philosophy</div>
-              <p className="text-xs text-[#2E221C]/70 leading-relaxed">
-                By integrating rigorous horticultural agronomy with barista hospitality standards under a single cooperative campus, our graduates acquire the rare multi-disciplinary competence needed to build lucrative brands.
+            <div className="space-y-4 text-sm text-[#2E221C]/80 leading-relaxed">
+              <p>
+                <strong>Our Vision:</strong> An agricultural and hospitality economy in Kenya and East Africa where producers and youth capture full value across crop production, quality control, roasting, brewing, cooperative finance, and enterprise export.
+              </p>
+              <p>
+                <strong>Our Mission:</strong> To deliver competency-based vocational education across agriculture, agribusiness, specialty coffee technology, and hospitality service—integrating commercial laboratory practice with applied cooperative and community linkages.
+              </p>
+            </div>
+            <div className="bg-[#2E221C]/5 p-6 rounded-2xl border border-[#C28A4E]/30 space-y-2">
+              <div className="font-serif text-base font-bold text-[#2E221C]">The &ldquo;Seed-to-Cup&rdquo; Philosophy</div>
+              <p className="text-xs text-[#2E221C]/75 leading-relaxed">
+                By integrating horticultural agronomy, cooperative accounting, roasting, cupping, and barista hospitality standards under one college in Westlands, students acquire practical skills spanning production, processing, and hospitality delivery.
               </p>
             </div>
           </motion.div>
@@ -261,6 +277,8 @@ export default function AboutView({ setView }: AboutViewProps) {
                   <img 
                     src={activeFacility.image} 
                     alt={activeFacility.title} 
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
@@ -331,6 +349,8 @@ export default function AboutView({ setView }: AboutViewProps) {
               <img 
                 src={coffeeCherriesDrying}
                 alt="Students sorting coffee beans outdoors"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -339,8 +359,8 @@ export default function AboutView({ setView }: AboutViewProps) {
               className="absolute -top-4 -right-4 bg-emerald-800 text-white p-4 rounded-xl shadow-lg flex items-center space-x-3.5 max-w-[250px]"
               whileHover={{ scale: 1.05 }}
             >
-              <span className="font-bold text-3xl">100%</span>
-              <span className="text-[10px] leading-tight uppercase font-semibold text-emerald-100">Regenerative Shade Grown Practices</span>
+              <span className="font-bold text-lg">Seed-to-Cup</span>
+              <span className="text-[10px] leading-tight uppercase font-semibold text-emerald-100">Regenerative Farm Practices</span>
             </motion.div>
           </motion.div>
 
@@ -354,18 +374,18 @@ export default function AboutView({ setView }: AboutViewProps) {
           >
             <div className="text-xs font-extrabold uppercase tracking-widest text-[#C28A4E]">Regenerative Innovation</div>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-[#2E221C] leading-tight">
-              Pioneering Sustainable Cooperative Frameworks
+              Cooperative &amp; Field Value-Chain Training
             </h2>
             <div className="w-12 h-1 bg-[#C28A4E] rounded"></div>
             <p className="text-sm text-[#2E221C]/80 leading-relaxed">
-              We collaborate active research with 14 local coffee grower cooperatives. By examining leaf health inside our Agri-Tech Commons, testing organic composting variables, and installing parabolic solar drier beds, our student-professor teams continuously share zero-waste farming systems with smallholders.
+              Our field training connects Westlands laboratory instruction with Kenyan coffee estates, wet mills, dry mills, and cooperative societies. Students practice organic composting, parabolic solar drying protocols, and cooperative record governance alongside field excursions.
             </p>
             <ul className="space-y-3">
               {[
-                "Soil health diagnostics with organic micro-element replacements",
-                "Water-saving eco-pulping stations that reuse 90% of processing run-off",
-                "Establishing direct cooperative auctions bypassing multi-tier brokerages",
-                "Promoting heirloom botanical conservation resilient to mountain heat waves"
+                "Soil fertility diagnostics and organic micro-element management",
+                "Water-saving eco-pulping and parchment drying bed quality monitoring",
+                "Cooperative Direct Settlement System (DSS) and auction traceability awareness",
+                "Cultivar genetics study across SL28, SL34, Ruiru 11, and Batian"
               ].map((item, idx) => (
                 <li key={idx} className="flex items-start space-x-3 text-xs text-[#2E221C]/80">
                   <CheckCircle2 className="h-4.5 w-4.5 text-[#C28A4E] shrink-0 mt-0.5" />
@@ -375,6 +395,146 @@ export default function AboutView({ setView }: AboutViewProps) {
             </ul>
           </motion.div>
 
+        </div>
+      </section>
+
+      {/* 4.2 VERIFIED TVETA REGISTRATION, QUALIFICATION TIERS & GOVERNANCE */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12" id="tveta-verification">
+        <div className="bg-white border border-[#2E221C]/12 rounded-3xl p-6 sm:p-10 shadow-xs space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#2E221C]/10 pb-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="text-xs font-extrabold uppercase tracking-widest text-[#C28A4E]">
+                Regulatory Record &amp; Academic Classification
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2E221C]">
+                Verified TVETA Registration &amp; Programme Distinction
+              </h2>
+              <p className="text-sm text-[#2E221C]/75 leading-relaxed">
+                For complete transparency to prospective learners, sponsors, and employers, VIBIT distinguishes nationally examined TVET CDACC qualifications from institutional professional short courses.
+              </p>
+            </div>
+            <div className="bg-[#FAF6F0] border border-[#2E221C]/15 rounded-2xl p-5 space-y-2 shrink-0">
+              <div className="text-[11px] uppercase tracking-wider font-bold text-[#8E7C74]">
+                Official TVETA Registration Number
+              </div>
+              <div className="font-mono text-base font-bold text-[#2E221C]">
+                {INSTITUTION_INFO.tvetaRegistrationNumber}
+              </div>
+              <div className="text-xs text-[#2E221C]/70">
+                Legal Entity: {INSTITUTION_INFO.legalName}
+              </div>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a
+                  href={INSTITUTION_INFO.tvetaPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#C28A4E] hover:underline"
+                >
+                  <span>TVETA Kenya Official Portal</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={INSTITUTION_INFO.tvetaMisPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#2E221C] hover:underline"
+                >
+                  <span>TVETA MIS Registry</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-[#FAF6F0] border border-[#2E221C]/10 rounded-2xl p-6 space-y-3">
+              <div className="flex items-center gap-2 font-serif text-lg font-bold text-[#2E221C]">
+                <ShieldCheck className="h-5 w-5 text-[#C28A4E] shrink-0" />
+                <span>TVETA / CDACC Qualifications (Levels 3–6)</span>
+              </div>
+              <p className="text-xs text-[#2E221C]/75 leading-relaxed">
+                Structured around Kenya&rsquo;s Competency-Based Education and Training (CBET) curriculum with formal KCSE entry grades and TVET CDACC national examination booking for examinable levels:
+              </p>
+              <ul className="space-y-1.5 text-xs text-[#2E221C]/85">
+                <li>• General Agriculture (Level 5 Certificate &amp; Level 6 Diploma)</li>
+                <li>• Agripreneurship (Levels 3, 4, 5 &amp; 6)</li>
+                <li>• Co-operative Management (Level 5 Certificate &amp; Level 6 Diploma)</li>
+                <li>• Food &amp; Beverage Management (Level 5) &amp; Operations (Level 6)</li>
+                <li>• Food &amp; Beverage Service Waiter (Levels 3 &amp; 4)</li>
+                <li>• TVET Approved Level 3 Tracks: Barista Skills, Coffee Agronomy, Cupping &amp; Technology, Mixology</li>
+              </ul>
+            </div>
+
+            <div className="bg-[#FAF6F0] border border-[#2E221C]/10 rounded-2xl p-6 space-y-3">
+              <div className="flex items-center gap-2 font-serif text-lg font-bold text-[#2E221C]">
+                <BookOpen className="h-5 w-5 text-[#C28A4E] shrink-0" />
+                <span>Institutional &amp; Professional Short Courses</span>
+              </div>
+              <p className="text-xs text-[#2E221C]/75 leading-relaxed">
+                Focused vocational and industry-aligned skill programmes awarded directly by VIBIT Agricultural Training College for coffee roastery operators, entrepreneurs, and working professionals:
+              </p>
+              <ul className="space-y-1.5 text-xs text-[#2E221C]/85">
+                <li>• Coffee Roasting (8 Weeks — Drum Thermodynamics &amp; Cropster/Artisan Profiling)</li>
+                <li>• Certificate in AI in Coffee Industry (12 Weeks — Optical Sorting, IoT Telemetry &amp; Analytics)</li>
+              </ul>
+              <div className="pt-2">
+                <a
+                  href="/tvet-courses-nairobi"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setView('tvet-courses-nairobi');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C28A4E] hover:underline"
+                >
+                  <span>Compare All TVET &amp; Short Course Tracks</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Academic Leadership & 4 Departments */}
+        <div className="space-y-6">
+          <div className="space-y-2 max-w-3xl">
+            <div className="text-xs font-extrabold uppercase tracking-widest text-[#C28A4E]">
+              Institutional Governance &amp; Academic Departments
+            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2E221C]">
+              Leadership Offices &amp; Four Academic Departments
+            </h2>
+            <p className="text-sm text-[#2E221C]/75">
+              Academic instruction at VIBIT is coordinated through the Principal &amp; Registrar&rsquo;s Office, the TVET CDACC Examination Office, and four specialized department leads.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {INSTITUTION_INFO.departments.map((dept) => (
+              <a
+                key={dept.id}
+                href={dept.route}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setView(dept.route.replace(/^\/+/, ''));
+                }}
+                className="bg-white border border-[#2E221C]/12 hover:border-[#C28A4E] rounded-2xl p-6 flex flex-col justify-between gap-4 transition-colors group"
+              >
+                <div className="space-y-2">
+                  <Building2 className="h-5 w-5 text-[#C28A4E]" />
+                  <h3 className="font-serif text-base font-bold text-[#2E221C] group-hover:text-[#C28A4E] transition-colors">
+                    {dept.name}
+                  </h3>
+                  <p className="text-xs text-[#2E221C]/75 leading-relaxed">
+                    {dept.focus}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C28A4E]">
+                  <span>View Department Programmes</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 

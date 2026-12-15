@@ -10,6 +10,7 @@ import { getCourseTotalFees, hasCourseFeeTotalMismatch } from '../utils/courseFe
 // Import our real student and campus photos
 import studentsBuilding from '../assets/images/students_building_1783338059168.jpg';
 import ApplicationForm from './ApplicationForm';
+import Breadcrumbs from './Breadcrumbs';
 
 interface AdmissionsViewProps {
   setView: (view: string) => void;
@@ -24,14 +25,60 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
   const selectedCalcCourse = courses.find(c => c.id === calcCourseId) || courses[0];
 
   return (
-    <div className="space-y-20 pt-8 pb-20" id="admissions-view">
+    <div className="space-y-16 pt-8 pb-20" id="admissions-view">
       
+      {/* BREADCRUMBS & ADMISSIONS PAGE H1 */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <Breadcrumbs items={[{ label: 'Admissions' }]} onNavigate={setView} />
+        <div className="space-y-2 max-w-3xl">
+          <h1 className="font-serif text-3xl sm:text-4xl font-extrabold text-[#2E221C] leading-tight">
+            Admissions at VIBIT Agricultural Training College
+          </h1>
+          <p className="text-xs sm:text-sm text-[#2E221C]/75 leading-relaxed">
+            Enroll at our Westlands, Nairobi campus (TVETA Reg: TVATA/PRIVATE/TVC/0158/2026) for January, May, September, or monthly coffee and hospitality cohorts. Explore{' '}
+            <a
+              href="/courses"
+              onClick={(e) => {
+                e.preventDefault();
+                setView('courses');
+              }}
+              className="text-[#C28A4E] font-bold hover:underline"
+            >
+              all 18 courses
+            </a>
+            ,{' '}
+            <a
+              href="/tvet-courses-nairobi"
+              onClick={(e) => {
+                e.preventDefault();
+                setView('tvet-courses-nairobi');
+              }}
+              className="text-[#C28A4E] font-bold hover:underline"
+            >
+              TVET CDACC entry requirements
+            </a>
+            , or verify our registration on the{' '}
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                setView('about');
+              }}
+              className="text-[#C28A4E] font-bold hover:underline"
+            >
+              About VIBIT
+            </a>{' '}
+            page.
+          </p>
+        </div>
+      </section>
+
       {/* 1. ULTRA-SIMPLE APPLICATION HELP BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-r from-amber-50 via-emerald-50 to-amber-50 border-2 border-emerald-500/30 rounded-3xl p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center lg:text-left">
-              <div className="inline-flex items-center space-x-2 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
+              <div className="inline-flex items-center space-x-2 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-xs">
                 <Sparkles className="h-3.5 w-3.5 text-white" />
                 <span>Easiest Way to Apply</span>
               </div>
@@ -164,8 +211,10 @@ export default function AdmissionsView({ setView, selectedCourseId, setSelectedC
               <div className="h-40 bg-gray-200">
                 <img 
                   src={studentsBuilding} 
-                  alt="VIBIT College Campus"
+                  alt="Students outside VIBIT Agricultural Training College Westlands Nairobi campus"
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
               </div>

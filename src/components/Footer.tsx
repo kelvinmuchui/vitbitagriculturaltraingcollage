@@ -99,13 +99,20 @@ export default function Footer({ setView }: FooterProps) {
             </a>
             
             <p className="text-sm text-[#FAF6F0]/70 leading-relaxed">
-              VIBIT is a premier TVET-accredited institution bridging the gap between specialty coffee craft and commercial agricultural management. From Seed to Cup, we nurture future industry leaders.
+              VIBIT Agricultural Training College is a TVETA-registered vocational college (Reg: TVATA/PRIVATE/TVC/0158/2026) bridging specialty coffee craft, hospitality, and commercial agricultural management in Westlands, Nairobi.
             </p>
 
-            <div className="flex items-center space-x-3 text-xs bg-[#2E221C]/50 p-3.5 rounded-xl border border-[#C28A4E]/20">
+            <a
+              href="/about"
+              onClick={(event) => {
+                event.preventDefault();
+                handleLinkClick('about');
+              }}
+              className="flex items-center space-x-3 text-xs bg-[#2E221C]/50 hover:bg-[#2E221C]/75 p-3.5 rounded-xl border border-[#C28A4E]/20 transition-colors"
+            >
               <Award className="h-5 w-5 text-[#C28A4E] shrink-0" />
-              <span className="text-[#FAF6F0]/80">Approved TVET Institution & SCA Network Partner</span>
-            </div>
+              <span className="text-[#FAF6F0]/80">TVETA Reg: TVATA/PRIVATE/TVC/0158/2026</span>
+            </a>
           </div>
 
           {/* Col 2: Navigation Links */}
@@ -117,8 +124,8 @@ export default function Footer({ setView }: FooterProps) {
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'about', label: 'About VIBIT' },
-                { id: 'coffee-school-nairobi', label: '☕ Coffee School in Nairobi' },
-                { id: 'courses', label: 'All Courses & Tracks' },
+                { id: 'coffee-school-nairobi', label: 'Coffee School in Nairobi' },
+                { id: 'courses', label: 'All 18 Courses & Tracks' },
                 { id: 'admissions', label: 'Admissions & Intake' },
                 { id: 'student-life', label: 'Student Life & Campus' },
                 { id: 'resources', label: 'News & Agricultural Blog' },
@@ -149,14 +156,14 @@ export default function Footer({ setView }: FooterProps) {
             <ul className="space-y-4">
               <li className="flex items-start space-x-3 text-sm text-[#FAF6F0]/70">
                 <MapPin className="h-5 w-5 text-[#C28A4E] shrink-0 mt-0.5" />
-                <span>Leomar Court, 45 Westlands Road, Nairobi, Kenya</span>
+                <span>Leomar Court, 45 Westlands Road, Westlands, Nairobi, Kenya</span>
               </li>
               <li className="flex items-center space-x-3 text-sm text-[#FAF6F0]/70">
                 <Phone className="h-5 w-5 text-[#C28A4E] shrink-0" />
                 <div className="flex flex-wrap items-center gap-x-1.5">
-                  <a href="tel:0708137992" className="hover:text-[#C28A4E] transition-colors">0708 137992</a>
+                  <a href="tel:+254708137992" className="hover:text-[#C28A4E] transition-colors">0708 137992</a>
                   <span>/</span>
-                  <a href="tel:0759065090" className="hover:text-[#C28A4E] transition-colors">0759 065 090</a>
+                  <a href="tel:+254759065090" className="hover:text-[#C28A4E] transition-colors">0759 065 090</a>
                 </div>
               </li>
               <li className="flex items-center space-x-3 text-sm text-[#FAF6F0]/70">
@@ -172,7 +179,7 @@ export default function Footer({ setView }: FooterProps) {
               </li>
               <li className="flex items-center space-x-3 text-sm text-[#FAF6F0]/70">
                 <Mail className="h-5 w-5 text-[#C28A4E] shrink-0" />
-                <a href="mailto:vbitschoolofcoffeeagribusiness@gmail.com" className="hover:text-[#C28A4E] transition-colors">vbitschoolofcoffeeagribusiness@gmail.com</a>
+                <a href="mailto:vbitschoolofcoffeeagribusiness@gmail.com" className="hover:text-[#C28A4E] transition-colors break-all">vbitschoolofcoffeeagribusiness@gmail.com</a>
               </li>
               <li className="pt-2 flex flex-wrap items-center gap-2 text-xs">
                 <a 
@@ -215,7 +222,7 @@ export default function Footer({ setView }: FooterProps) {
               Industry Newsletter
             </h4>
             <p className="text-sm text-[#FAF6F0]/70 mb-4">
-              Get bi-weekly research digests, coffee market price trends, and upcoming masterclass slots.
+              Get institutional intake notices, coffee training updates, and agribusiness articles.
             </p>
             
             <form onSubmit={handleSubscribe} className="space-y-2">
@@ -223,6 +230,7 @@ export default function Footer({ setView }: FooterProps) {
                 <input
                   type="email"
                   id="newsletter-email"
+                  aria-label="Email address for newsletter"
                   placeholder="Enter email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -232,6 +240,7 @@ export default function Footer({ setView }: FooterProps) {
                 <button
                   type="submit"
                   id="newsletter-submit"
+                  aria-label="Subscribe to newsletter"
                   disabled={isSubscribing}
                   className="absolute right-2 top-2 bg-[#C28A4E] hover:bg-[#A4713C] text-white p-1.5 rounded-lg transition-all cursor-pointer disabled:opacity-50"
                 >
@@ -253,6 +262,37 @@ export default function Footer({ setView }: FooterProps) {
 
         </div>
 
+        {/* Dedicated Training Pathways Directory */}
+        <div className="my-8 py-6 px-6 bg-[#FAF6F0]/[0.03] rounded-2xl border border-[#FAF6F0]/10 space-y-4">
+          <h4 className="font-serif text-sm font-bold text-[#C28A4E] uppercase tracking-wider">
+            Specialized Training Pathways
+          </h4>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            {[
+              { id: 'barista-training-nairobi', label: 'Barista Training in Nairobi' },
+              { id: 'coffee-technology-courses-kenya', label: 'Coffee Technology Courses Kenya' },
+              { id: 'coffee-roasting-and-cupping', label: 'Coffee Roasting & Cupping' },
+              { id: 'coffee-school-nairobi', label: 'Coffee School in Nairobi' },
+              { id: 'agricultural-courses-kenya', label: 'Agricultural Courses in Kenya' },
+              { id: 'agribusiness-training', label: 'Agribusiness Training' },
+              { id: 'hospitality-courses-nairobi', label: 'Hospitality Courses Nairobi' },
+              { id: 'tvet-courses-nairobi', label: 'TVET Courses in Nairobi' },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`/${item.id}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleLinkClick(item.id);
+                }}
+                className="text-[#FAF6F0]/75 hover:text-[#C28A4E] transition-colors font-medium py-1"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
         {/* Strategic Partners Bar */}
         <div
           id="footer-partners"
@@ -269,10 +309,13 @@ export default function Footer({ setView }: FooterProps) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
-              <button
-                type="button"
+              <a
+                href="/about#strategic-partnerships"
                 id="footer-partner-crti"
-                onClick={() => handleLinkClick('about')}
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleLinkClick('about');
+                }}
                 className="flex items-center gap-3.5 text-left p-3.5 rounded-xl bg-[#FAF6F0]/[0.04] hover:bg-[#FAF6F0]/[0.08] border border-[#FAF6F0]/10 transition-colors cursor-pointer"
               >
                 <CoffeeResearchEmblem className="h-11 w-11" />
@@ -284,12 +327,15 @@ export default function Footer({ setView }: FooterProps) {
                     Coffee Agronomy · Genetics &amp; Quality Research
                   </span>
                 </div>
-              </button>
+              </a>
 
-              <button
-                type="button"
+              <a
+                href="/about#strategic-partnerships"
                 id="footer-partner-world-vision"
-                onClick={() => handleLinkClick('about')}
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleLinkClick('about');
+                }}
                 className="flex items-center gap-3.5 text-left p-3.5 rounded-xl bg-[#FAF6F0]/[0.04] hover:bg-[#FAF6F0]/[0.08] border border-[#FAF6F0]/10 transition-colors cursor-pointer"
               >
                 <WorldVisionEmblem className="h-11 w-11" />
@@ -301,37 +347,68 @@ export default function Footer({ setView }: FooterProps) {
                     Youth Empowerment · Climate-Smart Livelihoods
                   </span>
                 </div>
-              </button>
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Local SEO Keyword Hub for Search Engines */}
+        {/* Institutional Campus & Local Context */}
         <div className="my-8 py-4 px-6 bg-white/5 rounded-2xl border border-white/10 text-center space-y-2">
           <p className="text-xs font-bold text-[#C28A4E] uppercase tracking-wider">
-            #1 Rated Accredited Coffee School in Nairobi, Kenya
+            TVET-Registered Coffee &amp; Agricultural Training College in Westlands, Nairobi
           </p>
           <p className="text-xs text-[#FAF6F0]/70 leading-relaxed max-w-5xl mx-auto">
-            VIBIT Agricultural Training College is the leading TVET-registered{' '}
-            <button 
-              onClick={() => handleLinkClick('coffee-school-nairobi')}
+            VIBIT Agricultural Training College operates at Leomar Court, 45 Westlands Road, Nairobi (P.O. Box 14700-00800 Nairobi), offering hands-on{' '}
+            <a
+              href="/coffee-school-nairobi"
+              onClick={(event) => {
+                event.preventDefault();
+                handleLinkClick('coffee-school-nairobi');
+              }}
               className="text-[#C28A4E] underline font-bold hover:text-[#e0a86d] cursor-pointer"
             >
-              coffee school in Nairobi
-            </button>
-            . Located at Leomar Court, Westlands Road No. 45, Nairobi, we offer hands-on <strong>barista training in Nairobi</strong>, professional coffee cupping & Q-grading certification, commercial coffee roasting, and agribusiness diploma courses across Kenya and East Africa.
+              coffee school programmes in Nairobi
+            </a>
+            , practical <strong>barista training</strong>, coffee cupping &amp; technology, commercial roasting, TVET CDACC general agriculture, agribusiness, and hospitality courses.
           </p>
         </div>
 
         {/* Bottom Section - Copyright */}
         <div className="pt-8 border-t border-[#FAF6F0]/10 text-center md:flex md:justify-between md:items-center">
           <p className="text-xs text-[#FAF6F0]/50">
-            &copy; {new Date().getFullYear()} VIBIT Agricultural Training College. All Rights Reserved. TVET Board Reg No: TVATA/PRIVATE/TVC/0158/2026
+            &copy; {new Date().getFullYear()} VIBIT Agricultural Training College. All Rights Reserved. TVETA Reg No: TVATA/PRIVATE/TVC/0158/2026
           </p>
           <div className="mt-4 md:mt-0 flex justify-center space-x-6 text-xs text-[#FAF6F0]/50">
-            <a href="#" className="hover:text-[#C28A4E] transition-colors">Academic Catalog</a>
-            <a href="#" className="hover:text-[#C28A4E] transition-colors">Student Handbook</a>
-            <a href="#" className="hover:text-[#C28A4E] transition-colors">Privacy Policy</a>
+            <a
+              href="/courses"
+              onClick={(event) => {
+                event.preventDefault();
+                handleLinkClick('courses');
+              }}
+              className="hover:text-[#C28A4E] transition-colors"
+            >
+              Academic Catalog
+            </a>
+            <a
+              href="/student-life"
+              onClick={(event) => {
+                event.preventDefault();
+                handleLinkClick('student-life');
+              }}
+              className="hover:text-[#C28A4E] transition-colors"
+            >
+              Student Life Guide
+            </a>
+            <a
+              href="/admissions"
+              onClick={(event) => {
+                event.preventDefault();
+                handleLinkClick('admissions');
+              }}
+              className="hover:text-[#C28A4E] transition-colors"
+            >
+              Admissions Policy
+            </a>
           </div>
         </div>
 

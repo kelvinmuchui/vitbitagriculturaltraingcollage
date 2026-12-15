@@ -22,6 +22,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import PhotoGallery from './PhotoGallery';
+import Breadcrumbs from './Breadcrumbs';
 
 // Campus & Student Life Images
 import homeHeroCampus from '../assets/images/home_hero_campus_1784976413691.jpg';
@@ -44,23 +45,23 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
   const lifeHighlights = [
     {
       icon: Coffee,
-      title: "100% Practical Lab Immersion",
-      desc: "Zero abstract whiteboard lecturing. From Day 1, students calibrate multi-boiler espresso machines, log roast curves on Cropster, and perform SCA sensory grading."
+      title: "Practical Lab Immersion",
+      desc: "Train directly inside working Westlands facilities—calibrating espresso machines, logging drum roast curves, and running SCA cupping evaluations."
     },
     {
       icon: Compass,
       title: "Study Visits for Practical Learning",
-      desc: "Regular field expeditions to Kiambu & Nyeri coffee farms, wet mills, dry milling plants, and the Nairobi Coffee Exchange live trading floor."
+      desc: "Structured field expeditions to central highlands coffee farms, wet mills, dry milling plants, and the Nairobi Coffee Exchange trading floor."
     },
     {
       icon: Flame,
-      title: "Latte Art & Barista Throwdowns",
-      desc: "Monthly internal latte art showdowns, sensory triangulation speed-tests, and coaching for national and regional barista championships."
+      title: "Barista & Sensory Practice",
+      desc: "Latte art skill drills, sensory triangulation sessions, and simulated rush-hour service prepare trainees for commercial café and hotel standards."
     },
     {
       icon: Briefcase,
-      title: "94% Graduate Career Placement",
-      desc: "Direct employer recruitment days connecting graduates with 5-star hotels, specialty roasteries in the Gulf & Europe, and agricultural cooperatives."
+      title: "Attachment & Career Readiness",
+      desc: "3-month industrial attachment pathways and career preparation connecting graduates with hotels, specialty cafés, roasteries, and agricultural cooperatives."
     }
   ];
 
@@ -116,8 +117,9 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
     <div className="space-y-20 pb-24" id="student-life-view">
       
       {/* 1. HERO BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#FAF6F0]/30 to-[#FAF6F0]/70 py-16 sm:py-24 border-b border-[#2E221C]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#FAF6F0]/30 to-[#FAF6F0]/70 py-12 sm:py-20 border-b border-[#2E221C]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+          <Breadcrumbs items={[{ label: 'Student Life' }]} onNavigate={setView} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <motion.div 
@@ -126,34 +128,42 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <div className="inline-flex items-center space-x-2 bg-white border border-[#C28A4E]/30 px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#C28A4E] shadow-xs">
+              <div className="inline-flex items-center space-x-2 bg-white border border-[#C28A4E]/30 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C28A4E] shadow-xs">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Life at VIBIT Agricultural Training College</span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-[#2E221C] tracking-tight leading-[1.15]">
-                A Vibrant Community of <span className="italic text-[#C28A4E]">Agri-Innovators</span> & Coffee Artisans
+                A Vibrant Community of <span className="italic text-[#C28A4E]">Agri-Innovators</span> &amp; Coffee Artisans
               </h1>
 
               <p className="text-base sm:text-lg text-[#2E221C]/80 leading-relaxed font-sans max-w-2xl">
-                Located in the energetic heart of Westlands, Nairobi, VIBIT offers more than vocational certification. Experience world-class laboratory practice, industry mentorship, estate expeditions, and a tight-knit campus culture designed for global career readiness.
+                Located in Westlands, Nairobi, VIBIT offers practical laboratory instruction, industry mentorship, estate field expeditions, and student accommodation guidance designed for hospitality and agricultural career readiness.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2">
-                <button
-                  onClick={() => setView('admissions')}
+                <a
+                  href="/admissions"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setView('admissions');
+                  }}
                   className="bg-[#2E221C] hover:bg-[#1A1411] text-white px-7 py-3.5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center space-x-2 cursor-pointer hover:shadow-lg active:scale-95"
                 >
                   <span>Apply for Next Intake</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => setView('contact')}
+                </a>
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setView('contact');
+                  }}
                   className="bg-white hover:bg-[#FAF6F0] text-[#2E221C] border border-[#2E221C]/20 px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all flex items-center space-x-2 cursor-pointer"
                 >
                   <MapPin className="h-4 w-4 text-[#C28A4E]" />
                   <span>Book a Campus Visit</span>
-                </button>
+                </a>
               </div>
 
               <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#2E221C]/10 text-xs">
@@ -162,8 +172,8 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
                   <div className="text-[#8E7C74]">Central Nairobi Campus</div>
                 </div>
                 <div>
-                  <div className="font-serif font-bold text-lg text-[#2E221C]">94%</div>
-                  <div className="text-[#8E7C74]">Graduate Employment</div>
+                  <div className="font-serif font-bold text-lg text-[#2E221C]">TVETA Reg.</div>
+                  <div className="text-[#8E7C74]">0158/2026</div>
                 </div>
                 <div>
                   <div className="font-serif font-bold text-lg text-[#2E221C]">4 Labs</div>
@@ -302,16 +312,16 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl overflow-hidden aspect-square shadow-sm">
-                  <img src={facilityEspressoLab} alt="Espresso Lab" className="w-full h-full object-cover" />
+                  <img src={facilityEspressoLab} alt="Commercial Espresso Bar Lab at VIBIT Nairobi" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
                 <div className="rounded-2xl overflow-hidden aspect-square shadow-sm">
-                  <img src={facilityRoasteryQc} alt="Roastery QC" className="w-full h-full object-cover" />
+                  <img src={facilityRoasteryQc} alt="Commercial Coffee Roastery and QC Lab at VIBIT" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
                 <div className="rounded-2xl overflow-hidden aspect-square shadow-sm">
-                  <img src={facilityCoffeeNursery} alt="Coffee Nursery" className="w-full h-full object-cover" />
+                  <img src={facilityCoffeeNursery} alt="VIBIT Coffee Agronomy Nursery Commons" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
                 <div className="rounded-2xl overflow-hidden aspect-square shadow-sm">
-                  <img src={studentsAccreditation} alt="Students in Lab" className="w-full h-full object-cover" />
+                  <img src={studentsAccreditation} alt="VIBIT Agricultural Training College Students in Lab" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
               </div>
             </motion.div>
@@ -428,7 +438,7 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
             </motion.div>
           )}
 
-          {/* TAB 5: CAREERS & ALUMNI */}
+          {/* TAB 5: CAREERS & PATHWAYS */}
           {activeTab === 'careers' && (
             <motion.div 
               className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
@@ -436,36 +446,35 @@ export default function StudentLifeView({ setView }: StudentLifeViewProps) {
               animate={{ opacity: 1, y: 0 }}
             >
               <div className="space-y-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C28A4E]">Lifelong Network</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C28A4E]">Career Preparation</span>
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2E221C]">
-                  Over 2,500 Alumni Leading the Global Coffee & Agri Sector
+                  Preparing Graduates for Coffee, Hospitality &amp; Agribusiness Careers
                 </h3>
                 <p className="text-xs sm:text-sm text-[#2E221C]/80 leading-relaxed">
-                  Our alumni work across 18 countries, including top specialty coffee roasters in Dubai, Doha, London, Melbourne, and Nairobi, as well as cooperative managers overseeing thousands of hectares of sustainable farms.
+                  Our practical labs, 3-month industrial attachment tracks, and competency-based curriculum equip students for work across specialty cafés, hotels, roasteries, dry mills, and agricultural cooperatives in Kenya and internationally.
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="bg-white p-3.5 rounded-xl border border-[#2E221C]/10 text-xs">
-                    <strong className="text-[#2E221C] block text-sm font-serif">Hospitality Chains</strong>
-                    <span className="text-[#8E7C74] text-[11px]">Kempinski, Serena, Radisson Blu, Artcaffe & Java House</span>
+                    <strong className="text-[#2E221C] block text-sm font-serif">Hospitality Sectors</strong>
+                    <span className="text-[#8E7C74] text-[11px]">Hotels, Specialty Cafés, Resorts &amp; Catering</span>
                   </div>
                   <div className="bg-white p-3.5 rounded-xl border border-[#2E221C]/10 text-xs">
-                    <strong className="text-[#2E221C] block text-sm font-serif">Export & Trade</strong>
-                    <span className="text-[#8E7C74] text-[11px]">Dormans, Taylor Winch, Ibero & Sasini Coffee</span>
+                    <strong className="text-[#2E221C] block text-sm font-serif">Agribusiness &amp; Trade</strong>
+                    <span className="text-[#8E7C74] text-[11px]">Cooperatives, Dry Mills, Nurseries &amp; Farms</span>
                   </div>
                 </div>
               </div>
               <div className="bg-white p-6 rounded-3xl border border-[#2E221C]/10 space-y-4 shadow-sm">
                 <div className="flex items-center space-x-3">
-                  <img src={testimonialSamuel} alt="Samuel Mwangi" className="h-12 w-12 rounded-full object-cover border-2 border-[#C28A4E]" />
+                  <img src={testimonialSamuel} alt="Samuel Mwangi graduate testimonial" loading="lazy" decoding="async" className="h-12 w-12 rounded-full object-cover border-2 border-[#C28A4E]" />
                   <div>
                     <h4 className="font-serif font-bold text-sm text-[#2E221C]">Samuel Mwangi</h4>
-                    <p className="text-[10px] text-[#8E7C74]">Head Barista & Roaster, Zenith Roasters</p>
+                    <p className="text-[10px] text-[#8E7C74]">Graduate Perspective · Coffee Roasting &amp; Barista Track</p>
                   </div>
                 </div>
                 <p className="text-xs text-[#2E221C]/85 italic leading-relaxed">
-                  "VIBIT gave me direct access to commercial drum roasters and sensory grading calibration. I received two job offers before my final week of training was even completed."
+                  &ldquo;Training on commercial drum roasters and practicing sensory evaluation daily in Westlands gave me the practical confidence required to run real production batches.&rdquo;
                 </p>
-                <div className="text-[11px] font-bold text-[#C28A4E]">Class of 2022 Alumni</div>
               </div>
             </motion.div>
           )}

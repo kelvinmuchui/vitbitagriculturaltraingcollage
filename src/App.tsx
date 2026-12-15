@@ -11,8 +11,11 @@ import ContactView from './components/ContactView';
 import ResourcesView from './components/ResourcesView';
 import AdminView from './components/AdminView';
 import CoffeeSchoolNairobiView from './components/CoffeeSchoolNairobiView';
+import GeoLandingView from './components/GeoLandingView';
 import SEOHead from './components/SEOHead';
 import { COURSES } from './data';
+import { GEO_LANDING_KEYS } from './seoPages';
+import { AGRICULTURAL_RESOURCES } from './resourcesData';
 import { Course } from './types';
 import { extractErrorMessage } from './utils/emailDelivery';
 
@@ -34,7 +37,7 @@ const OFFICIAL_FEE_COURSE_IDS = new Set([
   'food-beverage-management-level-6',
   'mixology',
   'food-beverage-management-level-2',
-  'food-beverage-management-level-4'
+  'food-beverage-management-level-4',
 ]);
 
 const OFFICIAL_FEE_SCHEDULE_COURSE_IDS = new Set([
@@ -49,7 +52,7 @@ const OFFICIAL_FEE_SCHEDULE_COURSE_IDS = new Set([
   'food-beverage-production-level-5',
   'food-beverage-management-level-6',
   'food-beverage-management-level-4',
-  'food-beverage-management-level-2'
+  'food-beverage-management-level-2',
 ]);
 
 const OFFICIAL_IMAGE_COURSE_IDS = new Set([
@@ -58,15 +61,34 @@ const OFFICIAL_IMAGE_COURSE_IDS = new Set([
   'agripreneurship-level-5',
   'agripreneurship-level-6',
   'food-beverage-management-level-2',
-  'food-beverage-management-level-4'
+  'food-beverage-management-level-4',
 ]);
 
 const OFFICIAL_DURATION_LABEL_COURSE_IDS = new Set([
-  'general-agriculture-level-5'
+  'general-agriculture-level-5',
+  'agripreneurship-level-3',
 ]);
 
 const COURSE_CATALOG_REFRESH_KEY = 'vibit_course_catalog_refresh';
-const COURSE_CATALOG_REFRESH_VERSION = 'official-pdf-courses-v3';
+const COURSE_CATALOG_REFRESH_VERSION = 'official-pdf-courses-v4';
+
+const VALID_STANDARD_VIEWS = [
+  'home',
+  'about',
+  'courses',
+  'admissions',
+  'student-life',
+  'resources',
+  'contact',
+  'coffee-school-nairobi',
+  'admin',
+  ...Array.from(GEO_LANDING_KEYS),
+];
+
+interface ParsedLocation {
+  view: string;
+  resourceSlug: string | null;
+}
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -110,104 +132,109 @@ class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, Er
   }
 }
 
-function parseViewFromLocation(): string {
+function normalizeRouteToken(rawInput: string): ParsedLocation {
+  const clean = rawInput.toLowerCase().trim().replace(/\/+$/, '').replace(/^\/+/, '');
+  if (!clean || clean === 'index.html' || clean === 'home') {
+    return { view: 'home', resourceSlug: null };
+  }
+
+  if (clean.startsWith('resources/')) {
+    const slug = clean.slice('resources/'.length);
+    const exists = AGRICULTURAL_RESOURCES.some((item) => item.slug === slug);
+    return { view: 'resources', resourceSlug: exists ? slug : null };
+  }
+
+  if (
+    clean === 'coffee-school-nairobi' ||
+    clean === 'coffee-school' ||
+    clean === 'coffee_school_nairobi' ||
+    clean === 'coffee-school-in-nairobi'
+  ) {
+    return { view: 'coffee-school-nairobi', resourceSlug: null };
+  }
+
+  if (clean === 'admin') return { view: 'admin', resourceSlug: null };
+  if (clean === 'news-blog' || clean === 'news' || clean === 'blog' || clean === 'resources') {
+    return { view: 'resources', resourceSlug: null };
+  }
+  if (clean === 'courses') return { view: 'courses', resourceSlug: null };
+  if (clean === 'about' || clean === 'about-us') return { view: 'about', resourceSlug: null };
+  if (clean === 'admissions' || clean === 'admission' || clean === 'apply') {
+    return { view: 'admissions', resourceSlug: null };
+  }
+  if (clean === 'student-life' || clean === 'studentlife') {
+    return { view: 'student-life', resourceSlug: null };
+  }
+  if (clean === 'contact' || clean === 'contact-us') {
+    return { view: 'contact', resourceSlug: null };
+  }
+
+  const matchedView = VALID_STANDARD_VIEWS.find(
+    (v) => clean === v || clean === `${v}.html`
+  );
+  return { view: matchedView || 'home', resourceSlug: null };
+}
+
+function parseLocationFromBrowser(): ParsedLocation {
   try {
     const pathname = window.location.pathname.toLowerCase().trim();
     const hash = window.location.hash.toLowerCase().trim().replace(/^#\/?/, '');
     const search = new URLSearchParams(window.location.search);
-    const viewParam = (search.get('view') || search.get('page') || search.get('p') || '').toLowerCase().trim();
+    const viewParam = (search.get('view') || search.get('page') || search.get('p') || '').trim();
 
     if (viewParam) {
-      if (viewParam === 'coffee-school-nairobi' || viewParam === 'coffee-school' || viewParam === 'coffee_school_nairobi' || viewParam === 'coffee-school-in-nairobi') {
-        return 'coffee-school-nairobi';
-      }
-      if (viewParam === 'news-blog' || viewParam === 'news' || viewParam === 'blog') return 'resources';
-      const valid = ['home', 'about', 'courses', 'admissions', 'student-life', 'resources', 'contact', 'coffee-school-nairobi', 'admin'];
-      if (valid.includes(viewParam)) return viewParam;
+      return normalizeRouteToken(viewParam);
     }
 
     if (hash) {
-      if (hash === 'coffee-school-nairobi' || hash === 'coffee-school' || hash === 'coffee_school_nairobi' || hash === 'coffee-school-in-nairobi') {
-        return 'coffee-school-nairobi';
-      }
-      if (hash === 'admin' || hash === '/admin') return 'admin';
-      if (hash === 'news-blog' || hash === 'news' || hash === 'blog') return 'resources';
-      const valid = ['home', 'about', 'courses', 'admissions', 'student-life', 'resources', 'contact', 'coffee-school-nairobi', 'admin'];
-      if (valid.includes(hash)) return hash;
+      return normalizeRouteToken(hash);
     }
 
-    // Clean pathname
-    const cleanPath = pathname.replace(/\/+$/, '').replace(/^\/+/, '');
-
-    if (!cleanPath || cleanPath === '' || cleanPath === 'index.html') {
-      return 'home';
-    }
-
-    if (
-      cleanPath === 'coffee-school-nairobi' ||
-      cleanPath === 'coffee-school' ||
-      cleanPath === 'coffee_school_nairobi' ||
-      cleanPath === 'coffee-school-in-nairobi' ||
-      cleanPath.startsWith('coffee-school')
-    ) {
-      return 'coffee-school-nairobi';
-    }
-
-    if (cleanPath === 'admin') return 'admin';
-    if (cleanPath === 'news-blog' || cleanPath === 'news' || cleanPath === 'blog') return 'resources';
-    if (cleanPath === 'courses' || cleanPath.startsWith('courses')) return 'courses';
-    if (cleanPath === 'about' || cleanPath === 'about-us') return 'about';
-    if (cleanPath === 'admissions' || cleanPath === 'admission' || cleanPath === 'apply') return 'admissions';
-    if (cleanPath === 'student-life' || cleanPath === 'studentlife') return 'student-life';
-    if (cleanPath === 'resources') return 'resources';
-    if (cleanPath === 'contact' || cleanPath === 'contact-us') return 'contact';
-
-    const validViews = ['home', 'about', 'courses', 'admissions', 'student-life', 'resources', 'contact', 'coffee-school-nairobi', 'admin'];
-    const match = validViews.find(v => cleanPath === v || cleanPath === `${v}.html`);
-    return match || 'home';
+    return normalizeRouteToken(pathname);
   } catch (e) {
     console.error('Error parsing route:', e);
-    return 'home';
+    return { view: 'home', resourceSlug: null };
   }
 }
 
 export default function App() {
-  const [currentView, setRawView] = useState<string>(() => parseViewFromLocation());
+  const [locationState, setLocationState] = useState<ParsedLocation>(() => parseLocationFromBrowser());
+  const currentView = locationState.view;
+  const resourceSlug = locationState.resourceSlug;
 
-  const setView = (view: string) => {
-    let normalized = view;
-    if (view === 'news-blog' || view === 'blog' || view === 'news') {
-      normalized = 'resources';
-    } else if (
-      view === 'coffee-school' || 
-      view === 'coffee_school_nairobi' || 
-      view === 'coffee-school-in-nairobi'
-    ) {
-      normalized = 'coffee-school-nairobi';
-    }
-    
-    setRawView(normalized);
+  const setView = (target: string) => {
+    const parsed = normalizeRouteToken(target);
+    setLocationState(parsed);
 
-    // Safely update browser address bar
     try {
-      const targetPath = normalized === 'home' ? '/' : `/${normalized}`;
+      const targetPath =
+        parsed.view === 'home'
+          ? '/'
+          : parsed.view === 'resources' && parsed.resourceSlug
+          ? `/resources/${parsed.resourceSlug}`
+          : `/${parsed.view}`;
+
       if (window.location.pathname !== targetPath) {
-        window.history.pushState({ view: normalized }, '', targetPath);
+        window.history.pushState(parsed, '', targetPath);
       }
-    } catch (e) {
-      // In restricted iframe environments, sync hash
+    } catch {
       try {
-        window.location.hash = normalized === 'home' ? '' : normalized;
-      } catch (_) {}
+        window.location.hash =
+          parsed.view === 'home'
+            ? ''
+            : parsed.resourceSlug
+            ? `resources/${parsed.resourceSlug}`
+            : parsed.view;
+      } catch {
+        // Ignore restricted iframe history updates
+      }
     }
   };
 
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
 
-  // Stateful, persistent courses catalog loaded from LocalStorage
   const STORAGE_KEY = 'vibit_courses_v8';
   const [courses, setCourses] = useState<Course[]>(() => {
-    // Clear out any older stale schema versions
     try {
       localStorage.removeItem('vibit_courses');
       localStorage.removeItem('vibit_courses_v2');
@@ -216,14 +243,18 @@ export default function App() {
       localStorage.removeItem('vibit_courses_v5');
       localStorage.removeItem('vibit_courses_v6');
       localStorage.removeItem('vibit_courses_v7');
-    } catch (_) {}
+    } catch {
+      // Ignore storage errors
+    }
 
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       let parsed: Course[] | undefined;
       try {
         parsed = JSON.parse(saved);
-      } catch (e) { console.error(e); }
+      } catch (e) {
+        console.error(e);
+      }
 
       if (Array.isArray(parsed) && parsed.length > 0) {
         if (localStorage.getItem(COURSE_CATALOG_REFRESH_KEY) === COURSE_CATALOG_REFRESH_VERSION) {
@@ -236,6 +267,7 @@ export default function App() {
           if (!officialCourse) return course;
           return {
             ...course,
+            tvetClassification: officialCourse.tvetClassification,
             ...(OFFICIAL_FEE_COURSE_IDS.has(course.id) ? { fees: officialCourse.fees } : {}),
             ...(OFFICIAL_FEE_SCHEDULE_COURSE_IDS.has(course.id)
               ? { schedule: officialCourse.schedule }
@@ -243,7 +275,7 @@ export default function App() {
             ...(OFFICIAL_DURATION_LABEL_COURSE_IDS.has(course.id)
               ? { duration: officialCourse.duration }
               : {}),
-            ...(OFFICIAL_IMAGE_COURSE_IDS.has(course.id) ? { image: officialCourse.image } : {})
+            ...(OFFICIAL_IMAGE_COURSE_IDS.has(course.id) ? { image: officialCourse.image } : {}),
           };
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(refreshedCourses));
@@ -261,23 +293,19 @@ export default function App() {
   };
 
   const handleResetCourses = () => {
-    if (confirm("Reset program catalog back to government TVET default standards?")) {
+    if (confirm('Reset program catalog back to government TVET default standards?')) {
       setCourses(COURSES);
       localStorage.removeItem(STORAGE_KEY);
     }
   };
 
-  // Synchronize view state with browser address bar path / hash changes (e.g. Back/Forward)
   useEffect(() => {
     const handleLocationChange = () => {
-      const parsed = parseViewFromLocation();
-      setRawView(parsed);
+      setLocationState(parseLocationFromBrowser());
     };
 
     window.addEventListener('popstate', handleLocationChange);
     window.addEventListener('hashchange', handleLocationChange);
-
-    // Initial check
     handleLocationChange();
 
     return () => {
@@ -286,46 +314,58 @@ export default function App() {
     };
   }, []);
 
-  // Smooth scroll to top and record analytics telemetry when changing screens
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // Performance Log Record
     const saved = localStorage.getItem('vibit_analytics');
     let analyticsData = {
       pageViews: {} as Record<string, number>,
       courseClicks: {} as Record<string, number>,
-      submissions: 3, // Default seed count
+      submissions: 3,
       submissionsByCourse: {} as Record<string, number>,
       timeline: [] as { date: string; views: number; submissions: number }[],
-      emailLog: [] as any[]
+      emailLog: [] as unknown[],
     };
     if (saved) {
-      try { analyticsData = JSON.parse(saved); } catch (e) { console.error(e); }
+      try {
+        analyticsData = JSON.parse(saved);
+      } catch (e) {
+        console.error(e);
+      }
     }
-    
-    analyticsData.pageViews = analyticsData.pageViews || {};
-    analyticsData.pageViews[currentView] = (analyticsData.pageViews[currentView] || 0) + 1;
 
-    // Timeline page views counter
+    const viewKey = resourceSlug ? `resources/${resourceSlug}` : currentView;
+    analyticsData.pageViews = analyticsData.pageViews || {};
+    analyticsData.pageViews[viewKey] = (analyticsData.pageViews[viewKey] || 0) + 1;
+
     const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     analyticsData.timeline = analyticsData.timeline || [];
-    let todayEntry = analyticsData.timeline.find((t: any) => t.date === today);
+    let todayEntry = analyticsData.timeline.find((t) => t.date === today);
     if (!todayEntry) {
       todayEntry = { date: today, views: 0, submissions: 0 };
       analyticsData.timeline.push(todayEntry);
     }
     todayEntry.views += 1;
 
-    // limit timeline to last 14 entries
     if (analyticsData.timeline.length > 14) {
       analyticsData.timeline = analyticsData.timeline.slice(-14);
     }
 
     localStorage.setItem('vibit_analytics', JSON.stringify(analyticsData));
-  }, [currentView]);
+  }, [currentView, resourceSlug]);
 
   const renderActiveView = () => {
+    if (GEO_LANDING_KEYS.has(currentView)) {
+      return (
+        <GeoLandingView
+          pageId={currentView}
+          setView={setView}
+          setSelectedCourseId={setSelectedCourseId}
+          courses={courses}
+        />
+      );
+    }
+
     switch (currentView) {
       case 'home':
         return <HomeView setView={setView} setSelectedCourseId={setSelectedCourseId} />;
@@ -333,19 +373,19 @@ export default function App() {
         return <AboutView setView={setView} />;
       case 'courses':
         return (
-          <CoursesView 
-            setView={setView} 
-            selectedCourseId={selectedCourseId} 
-            setSelectedCourseId={setSelectedCourseId} 
+          <CoursesView
+            setView={setView}
+            selectedCourseId={selectedCourseId}
+            setSelectedCourseId={setSelectedCourseId}
             courses={courses}
           />
         );
       case 'admissions':
         return (
-          <AdmissionsView 
-            setView={setView} 
-            selectedCourseId={selectedCourseId} 
-            setSelectedCourseId={setSelectedCourseId} 
+          <AdmissionsView
+            setView={setView}
+            selectedCourseId={selectedCourseId}
+            setSelectedCourseId={setSelectedCourseId}
             courses={courses}
           />
         );
@@ -354,27 +394,28 @@ export default function App() {
       case 'resources':
       case 'news-blog':
         return (
-          <ResourcesView 
-            setView={setView} 
-            setSelectedCourseId={setSelectedCourseId} 
+          <ResourcesView
+            setView={setView}
+            setSelectedCourseId={setSelectedCourseId}
+            activeSlug={resourceSlug}
           />
         );
       case 'contact':
         return <ContactView setView={setView} />;
       case 'coffee-school-nairobi':
         return (
-          <CoffeeSchoolNairobiView 
-            setView={setView} 
-            setSelectedCourseId={setSelectedCourseId} 
+          <CoffeeSchoolNairobiView
+            setView={setView}
+            setSelectedCourseId={setSelectedCourseId}
             courses={courses}
           />
         );
       case 'admin':
         return (
-          <AdminView 
-            courses={courses} 
-            onUpdateCourses={handleUpdateCourses} 
-            onResetCourses={handleResetCourses} 
+          <AdminView
+            courses={courses}
+            onUpdateCourses={handleUpdateCourses}
+            onResetCourses={handleResetCourses}
           />
         );
       default:
@@ -385,15 +426,13 @@ export default function App() {
   return (
     <AppErrorBoundary>
       <div className="flex flex-col min-h-screen bg-[#FAF6F0]" id="app-root-container">
-        <SEOHead currentView={currentView} />
-        {/* Interactive Navigation */}
+        <SEOHead currentView={currentView} resourceSlug={resourceSlug} />
         <Navbar currentView={currentView} setView={setView} />
-        
-        {/* Main Viewport */}
+
         <main className="flex-grow overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentView}
+              key={resourceSlug ? `resources-${resourceSlug}` : currentView}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
@@ -404,7 +443,6 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        {/* Footer */}
         <Footer setView={setView} />
       </div>
     </AppErrorBoundary>

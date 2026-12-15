@@ -199,6 +199,8 @@ export default function PartnershipsSection({ setView, variant = 'home' }: Partn
                       <img
                         src={partner.image}
                         alt={partner.imageAlt}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() => setFailedImages((prev) => ({ ...prev, [partner.id]: true }))}
                         className="w-full h-full object-cover"

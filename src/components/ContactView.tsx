@@ -30,6 +30,7 @@ const TikTokIcon = ({ className = "h-5 w-5" }: { className?: string }) => (
 // Import our real student and campus photos
 import contactCampusImage from '../assets/images/contact_campus_image_1784976397743.jpg';
 import FAQSection from './FAQSection';
+import Breadcrumbs from './Breadcrumbs';
 import { buildContactMailtoHref, extractErrorMessage } from '../utils/emailDelivery';
 
 interface ContactViewProps {
@@ -148,7 +149,8 @@ export default function ContactView({ setView }: ContactViewProps) {
       
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#2E221C] via-[#3A2C24] to-[#2E221C] text-white py-14 sm:py-20 border-b border-[#C28A4E]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+          <Breadcrumbs items={[{ label: 'Contact' }]} onNavigate={setView} variant="dark" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <motion.div 
@@ -199,8 +201,10 @@ export default function ContactView({ setView }: ContactViewProps) {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 aspect-[4/3] group">
                 <img 
                   src={contactCampusImage} 
-                  alt="VIBIT Agricultural Training College Westlands Office" 
+                  alt="VIBIT Agricultural Training College Westlands Office at Leomar Court, 45 Westlands Road" 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  fetchPriority="high"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E221C]/80 via-transparent to-transparent"></div>
@@ -391,7 +395,7 @@ export default function ContactView({ setView }: ContactViewProps) {
 
             {/* Accreditations badge */}
             <div className="bg-[#2E221C]/5 p-5 rounded-2xl border-l-4 border-[#C28A4E] text-xs text-[#2E221C]/80 leading-relaxed">
-              <strong>Approved TVET Institution:</strong> Licensed by the Ministry of Education, State Department for Vocational and Technical Training. Registration Number: TVATA/PRIVATE/TVC/0158/2026.
+              <strong>TVETA Registered Institution:</strong> VIBIT Agricultural Training College (VBT Coffee and Skill Hub Limited) is registered with TVETA Kenya under Registration Number <strong>TVATA/PRIVATE/TVC/0158/2026</strong>.
             </div>
           </motion.div>
 

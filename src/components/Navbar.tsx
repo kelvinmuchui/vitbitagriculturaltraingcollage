@@ -41,21 +41,21 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
   const courseDepartments = [
     {
       id: "coffee-school-nairobi",
-      title: "☕ Coffee School in Nairobi",
+      title: "Coffee School in Nairobi",
       icon: Sparkles,
-      badge: "Flagship Academy",
+      badge: "Coffee Academy",
       desc: "Specialty Coffee Technology, Roasting, Cupping, Barista Science & Agribusiness",
       color: "text-[#C28A4E]",
       directLink: "coffee-school-nairobi"
     },
     {
       id: "coffee-courses",
-      title: "Coffee Courses Catalog",
+      title: "Barista Training in Nairobi",
       icon: Coffee,
-      badge: "5 Specialized Tracks",
-      desc: "Coffee Barista Skills, Agronomy, Cupping & Technology, Roasting & AI in Coffee Industry",
+      badge: "12 Weeks",
+      desc: "Coffee Barista Skills, Roasting, Coffee Cupping & Technology, Agronomy & AI in Coffee",
       color: "text-[#C28A4E]",
-      directLink: "courses"
+      directLink: "barista-training-nairobi"
     },
     {
       id: "agri-courses",
@@ -64,25 +64,25 @@ export default function Navbar({ currentView, setView }: NavbarProps) {
       badge: "Levels 3–6",
       desc: "General Agriculture (Levels 5 & 6) and Agripreneurship (Levels 3, 4, 5 & 6)",
       color: "text-emerald-600",
-      directLink: "courses"
+      directLink: "agricultural-courses-kenya"
     },
     {
       id: "hospitality-courses",
       title: "Hospitality & Beverage Arts",
       icon: Utensils,
-      badge: "Levels 3 & 4",
-      desc: "Mixology & Food and Beverage Service (Waiter) Level 3 & Level 4",
+      badge: "Levels 3–6",
+      desc: "Mixology & Food and Beverage Service (Waiter) Levels 3 & 4",
       color: "text-rose-600",
-      directLink: "courses"
+      directLink: "hospitality-courses-nairobi"
     },
     {
       id: "tvet-programmes",
       title: "TVET Programmes",
       icon: Award,
-      badge: "CDACC Level 5 & 6",
+      badge: "CDACC Levels 5 & 6",
       desc: "Food & Beverage Management (Level 5), F&B Operations (Level 6) & Co-operative Management",
       color: "text-amber-700",
-      directLink: "courses"
+      directLink: "tvet-courses-nairobi"
     }
   ];
 

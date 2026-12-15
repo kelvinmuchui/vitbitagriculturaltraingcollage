@@ -4,6 +4,10 @@ export function getCourseTotalFees(fees: Course['fees']): number {
   return fees.total ?? fees.tuition + fees.labFee + fees.deposit;
 }
 
+export function formatCourseTotalFee(fees: Course['fees']): string {
+  return `KSh ${getCourseTotalFees(fees).toLocaleString('en-KE')}`;
+}
+
 export function getCourseFirstPeriodFee(schedule: Course['schedule']): number | undefined {
   const firstPeriod = /(?:term|semester|sem)\s*1\s*:\s*(?:ksh\s*)?([\d,]+)/i.exec(schedule);
   const hasSecondPeriod = /(?:term|semester|sem)\s*2\s*:/i.test(schedule);

@@ -24,10 +24,10 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   const stats = [
-    { value: '15+', label: 'Expert Instructors', desc: 'SCA Certified Practitioners' },
-    { value: '2.5k+', label: 'Graduated Alumni', desc: 'Worldwide Coffee Leaders' },
-    { value: '4', label: 'Advanced Labs', desc: 'State-of-the-art sensory/roast gears' },
-    { value: '100%', label: 'Hands-on Practice', desc: 'No abstract theory' },
+    { value: '18', label: 'Accredited & Practical Tracks', desc: 'Across 4 Academic Departments' },
+    { value: '4', label: 'Specialized Labs', desc: 'Espresso, Roastery, Sensory & Agronomy' },
+    { value: 'TVETA', label: 'Registered Institution', desc: 'Reg: TVATA/PRIVATE/TVC/0158/2026' },
+    { value: '3 Intakes', label: 'January, May & September', desc: 'Plus Monthly Modular Cohorts' },
   ];
 
   const leadingPrograms = [
@@ -163,9 +163,9 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
                 <div className="space-y-1">
                   <span className="font-extrabold text-gray-900 text-sm flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 bg-amber-500 rounded-full" />
-                    TVET Board
+                    TVET Registered
                   </span>
-                  <span className="text-[9px] text-[#8E7C74] font-bold uppercase tracking-widest block leading-none">Approved Certs</span>
+                  <span className="text-[9px] text-[#8E7C74] font-bold uppercase tracking-widest block leading-none">CDACC Tracks</span>
                 </div>
                 <div className="space-y-1">
                   <span className="font-extrabold text-gray-900 text-sm flex items-center gap-1.5">
@@ -177,9 +177,9 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
                 <div className="space-y-1">
                   <span className="font-extrabold text-gray-900 text-sm flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 bg-emerald-500 rounded-full" />
-                    92% Hired
+                    Practical Labs
                   </span>
-                  <span className="text-[9px] text-[#8E7C74] font-bold uppercase tracking-widest block leading-none">Direct Work</span>
+                  <span className="text-[9px] text-[#8E7C74] font-bold uppercase tracking-widest block leading-none">Westlands Campus</span>
                 </div>
               </div>
             </motion.div>
@@ -274,7 +274,9 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
             <div className="relative bg-white rounded-2xl overflow-hidden shadow-xl border border-[#2E221C]/10 aspect-4/3">
               <img 
                 src={homeAgronomyPreview}
-                alt="Accredited Practical Training at VIBIT"
+                alt="Practical Agricultural Training at VIBIT Nairobi"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -328,20 +330,22 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
             >
               <div className="p-8 flex flex-col justify-between md:w-1/2">
                 <div className="space-y-4">
-                  <span className="inline-flex items-center px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">
-                    <Award className="h-3 w-3 mr-1" /> TVET Approved
+                  <span className="inline-flex items-center px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold">
+                    <Award className="h-3 w-3 mr-1" /> TVET Registered
                   </span>
-                  <h3 className="font-serif text-xl font-bold text-[#2E221C]">TVET Board Approved Certification</h3>
+                  <h3 className="font-serif text-xl font-bold text-[#2E221C]">TVET Registered &amp; CDACC Pathways</h3>
                   <p className="text-xs text-[#2E221C]/70 leading-relaxed">
-                    All long-term diplomas and certificate programs are fully approved by the Technical and Vocational Education and Training (TVET) Authority, offering a valid academic foundation recognized across Africa.
+                    Our formal Certificates and National Diplomas follow Kenya&rsquo;s TVET CDACC occupational standards under Registration Number TVATA/PRIVATE/TVC/0158/2026.
                   </p>
                 </div>
-                <div className="text-xs text-[#8E7C74] font-medium">Valid Government Accreditation</div>
+                <div className="text-xs text-[#8E7C74] font-medium">TVATA/PRIVATE/TVC/0158/2026</div>
               </div>
               <div className="md:w-1/2 h-full overflow-hidden">
                 <img 
                   src={studentsAccreditation}
-                  alt="Gold Seal TVET Certificate and Accreditation Banner"
+                  alt="TVET Registered Training at VIBIT Agricultural Training College"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
@@ -359,22 +363,24 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
             >
               <div className="space-y-4">
                 <div className="flex justify-between items-start">
-                  <span className="inline-flex items-center px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">
-                    <Compass className="h-3 w-3 mr-1" /> Global Reach
+                  <span className="inline-flex items-center px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold">
+                    <Compass className="h-3 w-3 mr-1" /> Industry Linkages
                   </span>
                   <img 
                     src={latteArtCup} 
-                    alt="Industry grade latte art"
+                    alt="Specialty latte art crafted at VIBIT"
+                    loading="lazy"
+                    decoding="async"
                     className="h-14 w-14 rounded-full object-cover border-2 border-[#C28A4E]"
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-[#2E221C]">Direct Cooperative Connections</h3>
+                <h3 className="font-serif text-xl font-bold text-[#2E221C]">Direct Cooperative &amp; Field Linkages</h3>
                 <p className="text-xs text-[#2E221C]/70 leading-relaxed">
-                  We maintain partnerships with local farming cooperatives, green buyers, and international roasters. Our career office coordinates annual internships, giving students a direct avenue to work immediately after coursework completes.
+                  Students participate in field excursions to coffee farms, dry mills, and cooperative societies, reinforced by practical 3-month industrial attachments on applicable programmes.
                 </p>
               </div>
-              <div className="text-xs text-[#8E7C74] font-medium">92% Immediate Employment Rate</div>
+              <div className="text-xs text-[#8E7C74] font-medium">3-Month Industrial Attachment Support</div>
             </motion.div>
 
             {/* Box 3 - Barista Arts */}
@@ -387,19 +393,21 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
               whileHover={{ y: -6, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
             >
               <div className="space-y-4">
-                <span className="inline-flex items-center px-3 py-1 bg-[#FAF6F0]/10 text-[#C28A4E] text-xs font-bold rounded-full">
-                  <Flame className="h-3 w-3 mr-1" /> Barista Masters
+                <span className="inline-flex items-center px-3 py-1 bg-[#FAF6F0]/10 text-[#C28A4E] text-xs font-bold">
+                  <Flame className="h-3 w-3 mr-1" /> Barista Training Lab
                 </span>
-                <h3 className="font-serif text-xl font-bold text-white">World-Class Barista Arts</h3>
+                <h3 className="font-serif text-xl font-bold text-white">Commercial Espresso &amp; Barista Arts</h3>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Train on professional-grade multi-boiler espresso systems, utilizing precision digital gravimetric grinders to achieve micro-foam perfection. Discover milk chemistry, high-volume ergonomics, and latte art styling.
+                  Train on multi-boiler commercial espresso systems and precision grinders in Westlands. Master dose/yield ratios, micro-foam texturing, manual pour-overs, and free-pour latte art.
                 </p>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[#C28A4E] font-medium">La Marzocco Partnership</span>
+                <span className="text-xs text-[#C28A4E] font-medium">Commercial La Marzocco Lab</span>
                 <img 
                   src={latteArtCup} 
-                  alt="Barista art"
+                  alt="Barista latte art cup"
+                  loading="lazy"
+                  decoding="async"
                   className="h-12 w-12 rounded-xl object-cover hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
@@ -418,7 +426,9 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
               <div className="md:w-1/2 h-full overflow-hidden">
                 <img 
                   src={sortingBeans}
-                  alt="Students sorting beans at campus nursery"
+                  alt="Students sorting coffee beans at campus"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
@@ -509,6 +519,52 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
             </motion.div>
           ))}
         </div>
+
+        {/* Dedicated Training Pathways Hub (Direct Internal Links) */}
+        <div className="bg-white border border-[#2E221C]/10 rounded-2xl p-6 sm:p-8 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#2E221C]/10 pb-4">
+            <h3 className="font-serif text-xl font-bold text-[#2E221C]">
+              Explore Training Pathways in Nairobi &amp; Kenya
+            </h3>
+            <a
+              href="/admissions"
+              onClick={(e) => {
+                e.preventDefault();
+                setView('admissions');
+              }}
+              className="text-xs font-bold text-[#C28A4E] hover:underline whitespace-nowrap"
+            >
+              Apply for Next Intake &rarr;
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { path: '/coffee-school-nairobi', title: 'Coffee School in Nairobi', desc: 'Seed-to-cup specialty coffee academy' },
+              { path: '/barista-training-nairobi', title: 'Barista Training in Nairobi', desc: '12-week espresso & latte art course' },
+              { path: '/coffee-technology-courses-kenya', title: 'Coffee Technology Courses', desc: 'Green grading, moisture & smart tech' },
+              { path: '/coffee-roasting-and-cupping', title: 'Coffee Roasting & Cupping', desc: 'Drum roasting & SCA cupping lab' },
+              { path: '/agricultural-courses-kenya', title: 'Agricultural Courses in Kenya', desc: 'TVET General Agriculture Levels 5–6' },
+              { path: '/agribusiness-training', title: 'Agribusiness Training', desc: 'Agripreneurship & Co-operative Diplomas' },
+              { path: '/hospitality-courses-nairobi', title: 'Hospitality Courses Nairobi', desc: 'Food & Beverage & Mixology tracks' },
+              { path: '/tvet-courses-nairobi', title: 'TVET Courses in Nairobi', desc: 'CDACC Levels 4–6 vocational diplomas' },
+            ].map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setView(item.path.slice(1));
+                }}
+                className="p-4 rounded-xl bg-[#FAF6F0]/70 hover:bg-[#FAF6F0] border border-[#2E221C]/10 hover:border-[#C28A4E] transition-colors space-y-1 group"
+              >
+                <div className="font-serif text-sm font-bold text-[#2E221C] group-hover:text-[#C28A4E] transition-colors">
+                  {item.title}
+                </div>
+                <div className="text-xs text-[#2E221C]/70">{item.desc}</div>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* INTERACTIVE COFFEE LABS WORKSPACE */}
@@ -561,6 +617,8 @@ export default function HomeView({ setView, setSelectedCourseId }: HomeViewProps
                     <img 
                       src={TESTIMONIALS[activeTestimonial].image} 
                       alt={TESTIMONIALS[activeTestimonial].name} 
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />

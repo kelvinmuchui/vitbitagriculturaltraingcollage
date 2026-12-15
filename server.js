@@ -2,6 +2,7 @@ import 'dotenv/config';
 import crypto from 'node:crypto';
 import express from 'express';
 import multer from 'multer';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -49,7 +50,15 @@ app.use((req, res, next) => {
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Cache-Control', 'no-store');
+  if (req.path.startsWith('/api/')) {
+    res.setHeader('Cache-Control', 'no-store');
+  } else if (req.path.startsWith('/assets/')) {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } else if (req.path === '/robots.txt' || req.path === '/sitemap.xml') {
+    res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
+  } else {
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+  }
   next();
 });
 
@@ -429,15 +438,59 @@ app.get('/api/health', (_req, res) => {
 });
 
 const distDirectory = path.join(__dirname, 'dist');
-app.use(express.static(distDirectory));
+const legacyRedirects = new Map([
+  ['/coffee-school', '/coffee-school-nairobi'],
+  ['/apply', '/admissions'],
+  ['/about-us', '/about'],
+  ['/news-blog', '/resources'],
+  ['/contact-us', '/contact'],
+]);
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (req.path.startsWith('/api/')) return next();
+
+  const normalized = req.path.length > 1 && req.path.endsWith('/')
+    ? req.path.replace(/\/+$/, '')
+    : req.path;
+
+  const targetRedirect = legacyRedirects.get(normalized.toLowerCase());
+  const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+
+  if (targetRedirect) {
+    return res.redirect(301, `${targetRedirect}${query}`);
+  }
+
+  if (normalized !== req.path) {
+    return res.redirect(301, `${normalized}${query}`);
+  }
+
+  return next();
+});
+
+app.use(express.static(distDirectory, { extensions: ['html'], redirect: false }));
+
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ ok: false, error: 'Not found' });
   }
-  return res.sendFile(path.join(distDirectory, 'index.html'), (err) => {
+
+  const relativePath = req.path.replace(/^\/+/, '');
+  if (relativePath && !relativePath.includes('..')) {
+    const candidateIndex = path.resolve(distDirectory, relativePath, 'index.html');
+    if (
+      candidateIndex.startsWith(distDirectory + path.sep) &&
+      fs.existsSync(candidateIndex)
+    ) {
+      return res.sendFile(candidateIndex);
+    }
+  }
+
+  const notFoundFile = path.join(distDirectory, '404.html');
+  return res.status(404).sendFile(notFoundFile, (err) => {
     if (err) {
       if (err.code === 'ENOENT') {
-        res.status(503).send('Application build not found. Run npm run build before starting the server.');
+        res.status(404).send('Page not found.');
         return;
       }
       next(err);

@@ -111,6 +111,8 @@ export default function HeroParallaxImage({ imageSrc }: HeroParallaxImageProps) 
           <motion.img 
             src={imageSrc} 
             alt="VIBIT Agricultural Training College students and coffee school campus in Westlands, Nairobi" 
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover select-none"
             referrerPolicy="no-referrer"
             style={{
@@ -167,9 +169,9 @@ export default function HeroParallaxImage({ imageSrc }: HeroParallaxImageProps) 
             <Award className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-[9px] text-[#C28A4E] font-extrabold uppercase tracking-widest font-mono leading-none">Government approved</div>
-            <div className="font-sans font-extrabold text-xs text-gray-900 mt-0.5">TVET Accreditation</div>
-            <div className="text-[8px] text-gray-400 font-medium font-mono mt-0.5">Official Certification</div>
+            <div className="text-[9px] text-[#C28A4E] font-extrabold uppercase tracking-widest font-mono leading-none">TVETA Registered</div>
+            <div className="font-sans font-extrabold text-xs text-gray-900 mt-0.5">TVET &amp; CDACC Tracks</div>
+            <div className="text-[8px] text-gray-500 font-medium font-mono mt-0.5">TVATA/PRIVATE/TVC/0158/2026</div>
           </div>
         </motion.div>
 
@@ -211,8 +213,8 @@ export default function HeroParallaxImage({ imageSrc }: HeroParallaxImageProps) 
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div>
-            <div className="font-sans font-extrabold text-xs text-gray-900 leading-none">92% Hired</div>
-            <div className="text-[8px] text-gray-400 font-bold font-mono mt-1 uppercase tracking-wider">Direct Placement</div>
+            <div className="font-sans font-extrabold text-xs text-gray-900 leading-none">4 Labs</div>
+            <div className="text-[8px] text-gray-500 font-bold font-mono mt-1 uppercase tracking-wider">Westlands Campus</div>
           </div>
         </motion.div>
 

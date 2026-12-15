@@ -36,6 +36,7 @@ import {
 import { COURSES } from '../data';
 import { getCourseTotalFees } from '../utils/courseFees';
 import FAQSection from './FAQSection';
+import Breadcrumbs from './Breadcrumbs';
 
 // Image assets
 import facilityEspressoLab from '../assets/images/facility_espresso_lab_1784976539403.jpg';
@@ -207,23 +208,24 @@ export default function CoffeeSchoolNairobiView({
         {/* Subtle Background Pattern */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C28A4E_1px,transparent_1px)] [background-size:16px_16px]" />
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+          <Breadcrumbs items={[{ label: 'Coffee School in Nairobi' }]} onNavigate={setView} variant="dark" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C28A4E]/30 text-xs font-extrabold uppercase tracking-wider text-[#C28A4E]">
+              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-md bg-white/10 border border-[#C28A4E]/30 text-xs font-extrabold uppercase tracking-wider text-[#C28A4E]">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Premier Coffee School in Nairobi, Kenya</span>
+                <span>Specialty Coffee School in Westlands, Nairobi</span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
-                Accredited Specialty <span className="text-[#C28A4E]">Coffee School in Nairobi</span>
+                Specialty <span className="text-[#C28A4E]">Coffee School in Nairobi</span>
               </h1>
 
               <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
-                Master the entire coffee value chain from farm to cup. VIBIT Agricultural Training College in Westlands, Nairobi provides hands-on practical training in <strong>Coffee Technology</strong>, <strong>Coffee Roasting</strong>, <strong>Sensory Cupping</strong>, <strong>Professional Barista Skills</strong>, and <strong>Coffee Agribusiness</strong>.
+                Study the full coffee value chain from farm to cup. VIBIT Agricultural Training College in Westlands, Nairobi provides practical hands-on training in <strong>Coffee Technology</strong>, <strong>Coffee Roasting</strong>, <strong>Sensory Cupping</strong>, <strong>Professional Barista Skills</strong>, and <strong>Coffee Agribusiness</strong>.
               </p>
 
               {/* Key Credentials Pills */}
@@ -231,31 +233,33 @@ export default function CoffeeSchoolNairobiView({
                 <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center space-x-2.5">
                   <Award className="h-5 w-5 text-[#C28A4E] shrink-0" />
                   <div className="text-left">
-                    <p className="text-[11px] font-bold text-white leading-none">TVET Approved</p>
-                    <p className="text-[10px] text-white/60">CDACC Accredited</p>
+                    <p className="text-[11px] font-bold text-white leading-none">TVETA Registered</p>
+                    <p className="text-[10px] text-white/60">TVATA/PRIVATE/TVC/0158/2026</p>
                   </div>
                 </div>
                 <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center space-x-2.5">
                   <MapPin className="h-5 w-5 text-[#C28A4E] shrink-0" />
                   <div className="text-left">
                     <p className="text-[11px] font-bold text-white leading-none">Westlands Campus</p>
-                    <p className="text-[10px] text-white/60">Leomar Court, Nairobi</p>
+                    <p className="text-[10px] text-white/60">Leomar Court, 45 Westlands Rd</p>
                   </div>
                 </div>
                 <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center space-x-2.5 col-span-2 sm:col-span-1">
                   <Beaker className="h-5 w-5 text-[#C28A4E] shrink-0" />
                   <div className="text-left">
-                    <p className="text-[11px] font-bold text-white leading-none">85%+ Hands-On</p>
-                    <p className="text-[10px] text-white/60">Commercial Labs</p>
+                    <p className="text-[11px] font-bold text-white leading-none">Practical Labs</p>
+                    <p className="text-[10px] text-white/60">Espresso, Cupping &amp; Roasting</p>
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-4">
-                <button
+                <a
+                  href="/admissions"
                   id="hero-apply-btn"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.preventDefault();
                     setView('admissions');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
@@ -263,7 +267,7 @@ export default function CoffeeSchoolNairobiView({
                 >
                   <span>Apply for Next Coffee Intake</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </a>
 
                 <a
                   href="https://wa.me/254708137992?text=Hello%20VIBIT%20Coffee%20School,%20I%20am%20interested%20in%20coffee%20courses%20in%20Nairobi."
@@ -285,6 +289,8 @@ export default function CoffeeSchoolNairobiView({
                   src={facilityEspressoLab} 
                   alt="Specialty Coffee Barista Lab at VIBIT Coffee School in Westlands, Nairobi" 
                   className="w-full h-80 sm:h-96 object-cover"
+                  fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#110E0C] via-transparent to-transparent" />
                 
@@ -294,12 +300,12 @@ export default function CoffeeSchoolNairobiView({
                       <Building className="h-3.5 w-3.5" />
                       <span>Westlands Commercial Labs</span>
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold whitespace-nowrap shrink-0">
                       Open for Admissions
                     </span>
                   </div>
                   <p className="text-xs text-white/80">
-                    Training on commercial La Marzocco espresso machines, Mahlkönig grinders, and Probat drum roasters.
+                    Practical training on espresso machines, precision grinders, cupping benches, and sample/drum roasters.
                   </p>
                 </div>
               </div>
@@ -320,35 +326,35 @@ export default function CoffeeSchoolNairobiView({
             </div>
 
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2E221C] tracking-tight">
-              Why VIBIT is Kenya's Leading Specialty Coffee Training College
+              Practical Specialty Coffee Training in Westlands, Nairobi
             </h2>
 
             <p className="text-sm text-[#8E7C74] leading-relaxed">
-              Kenya produces some of the most sought-after specialty coffees in the world, renowned for complex berry acidity and floral sweetness. However, capturing value requires deep technical mastery across agronomy, wet milling, defect grading, roasting thermodynamics, and barista craft.
+              Kenya produces some of the most sought-after specialty coffees in the world, known for bright acidity and complex floral notes. Capturing value across that chain requires practical technical skill in agronomy, wet milling, defect grading, roasting thermodynamics, and barista execution.
             </p>
 
             <p className="text-sm text-[#8E7C74] leading-relaxed">
-              At VIBIT Coffee School in Westlands, Nairobi, we bridge the divide between rural coffee production and urban specialty cafes. Our curriculum is 100% aligned with TVET-CDACC competency-based standards and international Specialty Coffee Association (SCA) protocols, ensuring graduates excel in local luxury hotels, specialty roasteries, and global export commodity houses.
+              At VIBIT Coffee School in Westlands, Nairobi, we bridge rural coffee production and urban specialty hospitality through structured laboratory instruction aligned with Kenyan occupational standards and international sensory cupping protocols.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="bg-white border border-[#2E221C]/10 rounded-2xl p-4 space-y-1.5 shadow-xs">
                 <div className="flex items-center space-x-2 text-[#C28A4E]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span className="font-serif font-bold text-xs text-[#2E221C]">100% Practical Training</span>
+                  <span className="font-serif font-bold text-xs text-[#2E221C]">Dedicated Lab Station Time</span>
                 </div>
                 <p className="text-[11px] text-[#8E7C74]">
-                  Every student gets dedicated daily station time on commercial espresso machines and roasters.
+                  Trainees practice directly on commercial espresso bars, precision grinders, cupping tables, and roasting bays.
                 </p>
               </div>
 
               <div className="bg-white border border-[#2E221C]/10 rounded-2xl p-4 space-y-1.5 shadow-xs">
                 <div className="flex items-center space-x-2 text-[#C28A4E]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span className="font-serif font-bold text-xs text-[#2E221C]">Direct Job Pipelines</span>
+                  <span className="font-serif font-bold text-xs text-[#2E221C]">Attachment &amp; Field Visits</span>
                 </div>
                 <p className="text-[11px] text-[#8E7C74]">
-                  Internship placements with leading roasteries, luxury hotels, SACCOs, and cafes in Nairobi & Middle East.
+                  Practical farm tours, wet and dry mill study excursions, and supervised industry attachment opportunities.
                 </p>
               </div>
 
@@ -358,7 +364,7 @@ export default function CoffeeSchoolNairobiView({
                   <span className="font-serif font-bold text-xs text-[#2E221C]">Flexible Timetables</span>
                 </div>
                 <p className="text-[11px] text-[#8E7C74]">
-                  Full-time weekday cohorts, evening classes for working professionals, and intensive Saturday workshops.
+                  Full-time weekday cohorts, evening sessions for working professionals, and weekend workshops.
                 </p>
               </div>
 
@@ -368,8 +374,36 @@ export default function CoffeeSchoolNairobiView({
                   <span className="font-serif font-bold text-xs text-[#2E221C]">Central Westlands Location</span>
                 </div>
                 <p className="text-[11px] text-[#8E7C74]">
-                  Located at Leomar Court, 45 Westlands Road with seamless public transport access and secure parking.
+                  Located at Leomar Court, 45 Westlands Road with public transport access via Waiyaki Way and Chiromo Road.
                 </p>
+              </div>
+            </div>
+
+            {/* Dedicated Subpage Pathways */}
+            <div className="bg-white border border-[#C28A4E]/25 rounded-2xl p-4 space-y-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E7C74]">
+                Dedicated Coffee Curriculum Pages
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs">
+                {[
+                  { view: 'barista-training-nairobi', label: 'Barista Training in Nairobi' },
+                  { view: 'coffee-technology-courses-kenya', label: 'Coffee Technology Courses Kenya' },
+                  { view: 'coffee-roasting-and-cupping', label: 'Coffee Roasting & Cupping' },
+                ].map((link) => (
+                  <a
+                    key={link.view}
+                    href={`/${link.view}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setView(link.view);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#C28A4E]/15 text-[#2E221C] font-bold border border-[#2E221C]/10 transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowRight className="h-3 w-3 text-[#C28A4E]" />
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -382,6 +416,8 @@ export default function CoffeeSchoolNairobiView({
                   src={cuppingLabSetup} 
                   alt="Sensory Cupping Lab in Westlands Nairobi" 
                   className="w-full h-48 sm:h-56 object-cover hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="p-3 bg-white text-center">
                   <p className="text-xs font-bold text-[#2E221C]">Sensory Cupping Lab</p>
@@ -394,9 +430,11 @@ export default function CoffeeSchoolNairobiView({
                   src={coffeeRoastingMachine} 
                   alt="Commercial Coffee Roasting at VIBIT Nairobi" 
                   className="w-full h-48 sm:h-56 object-cover hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="p-3 bg-white text-center">
-                  <p className="text-xs font-bold text-[#2E221C]">Probat Drum Roasting</p>
+                  <p className="text-xs font-bold text-[#2E221C]">Commercial Drum Roasting</p>
                   <p className="text-[10px] text-[#8E7C74]">Thermodynamic Profiling</p>
                 </div>
               </div>
@@ -407,14 +445,16 @@ export default function CoffeeSchoolNairobiView({
                 src={galleryLatteArt} 
                 alt="Latte Art & Barista Training at VIBIT Coffee School" 
                 className="w-full h-44 object-cover hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+                decoding="async"
               />
               <div className="p-3 bg-white flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-[#2E221C]">Barista & Latte Art Academy</p>
-                  <p className="text-[10px] text-[#8E7C74]">Espresso Dialing & Free-Pour Pattern Mastery</p>
+                  <p className="text-xs font-bold text-[#2E221C]">Barista &amp; Latte Art Academy</p>
+                  <p className="text-[10px] text-[#8E7C74]">Espresso Dialing &amp; Free-Pour Pattern Mastery</p>
                 </div>
                 <span className="text-[10px] font-bold px-2 py-1 bg-[#C28A4E]/10 text-[#C28A4E] rounded-md">
-                  Level 3 TVET
+                  Level 3 Certificate
                 </span>
               </div>
             </div>
@@ -483,6 +523,8 @@ export default function CoffeeSchoolNairobiView({
                         src={pillar.image} 
                         alt={pillar.title} 
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <div className="absolute top-3 left-3 bg-[#2E221C]/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg border border-white/20">
                         {pillar.badge}
@@ -840,7 +882,7 @@ export default function CoffeeSchoolNairobiView({
               Ready to Launch Your Career in the Global Specialty Coffee Industry?
             </h2>
             <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-              Join Kenya’s premier coffee school in Westlands, Nairobi. Limited spots per practical cohort to guarantee dedicated commercial station time for every student.
+              Join VIBIT Coffee School at Leomar Court, 45 Westlands Road in Nairobi for structured hands-on laboratory training across barista craft, roasting, and coffee technology.
             </p>
           </div>
 

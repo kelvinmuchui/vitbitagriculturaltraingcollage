@@ -9,6 +9,7 @@ import {
 import { Course } from '../types';
 import { getCourseFirstPeriodFee, getCourseTotalFees, hasCourseFeeTotalMismatch } from '../utils/courseFees';
 import Logo from './Logo';
+import Breadcrumbs from './Breadcrumbs';
 
 // Import our real student and campus photos
 import coursesHeroBanner from '../assets/images/courses_hero_banner_1784976350863.jpg';
@@ -297,7 +298,8 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
       
       {/* 1. HERO HEADER */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#2E221C] via-[#3A2C24] to-[#2E221C] text-white py-14 sm:py-20 border-b border-[#C28A4E]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+          <Breadcrumbs items={[{ label: 'Courses' }]} onNavigate={setView} variant="dark" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <motion.div 
@@ -306,27 +308,27 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#C28A4E]/20 text-[#C28A4E] border border-[#C28A4E]/30 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-md bg-[#C28A4E]/20 text-[#C28A4E] border border-[#C28A4E]/30 text-xs font-bold uppercase tracking-wider">
                 <BookOpen className="h-4 w-4 text-[#C28A4E]" />
-                <span>Academic Catalog & Professional Certifications</span>
+                <span>Academic Catalog & TVET Qualifications</span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FAF6F0] leading-tight">
-                Accredited Coffee, Agriculture & TVET Diploma Courses
+                TVET-Registered Coffee, Agriculture &amp; Hospitality Courses
               </h1>
 
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
-                Explore our full syllabus across Specialty Coffee Technology, Commercial Roasting, Barista Science, Horticulture, Agripreneurship, and CDACC TVET programs. 85%+ practical laboratory instruction at our Westlands campus.
+                Explore all 18 programmes across Coffee Technology, Commercial Roasting, Barista Skills, General Agriculture, Agripreneurship, Co-operative Management, and Hospitality at our Westlands, Nairobi campus.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <span className="px-3 py-1 rounded-lg bg-white/10 text-xs text-white/90 border border-white/15 flex items-center space-x-1.5">
                   <Check className="h-3.5 w-3.5 text-[#C28A4E]" />
-                  <span>TVET CDACC Certified</span>
+                  <span>TVETA Reg: TVATA/PRIVATE/TVC/0158/2026</span>
                 </span>
                 <span className="px-3 py-1 rounded-lg bg-white/10 text-xs text-white/90 border border-white/15 flex items-center space-x-1.5">
                   <Check className="h-3.5 w-3.5 text-[#C28A4E]" />
-                  <span>SCA Protocol Aligned</span>
+                  <span>TVET CDACC &amp; Professional Tracks</span>
                 </span>
                 <span className="px-3 py-1 rounded-lg bg-white/10 text-xs text-white/90 border border-white/15 flex items-center space-x-1.5">
                   <Check className="h-3.5 w-3.5 text-[#C28A4E]" />
@@ -344,13 +346,15 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 aspect-[4/3]">
                 <img 
                   src={coursesHeroBanner} 
-                  alt="VIBIT Academic Practical Course Laboratory" 
+                  alt="Practical training laboratory at VIBIT Agricultural Training College Nairobi" 
                   className="w-full h-full object-cover"
+                  fetchPriority="high"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E221C]/90 via-transparent to-transparent"></div>
                 <div className="absolute bottom-3 left-3 right-3 text-center bg-[#2E221C]/80 backdrop-blur-sm py-2 px-3 rounded-xl border border-white/10">
-                  <span className="text-[11px] text-gray-300 font-medium">{courses.length} Accredited Industry Tracks</span>
+                  <span className="text-[11px] text-gray-300 font-medium">{courses.length} Programmes Across 4 Departments</span>
                 </div>
               </div>
             </motion.div>
@@ -436,22 +440,24 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                     </div>
                     <div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#C28A4E] text-white">
-                          Flagship Academy
+                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm bg-[#C28A4E] text-white whitespace-nowrap shrink-0">
+                          Coffee Academy
                         </span>
                         <span className="text-xs text-white/70">Westlands Campus, Nairobi</span>
                       </div>
-                      <h3 className="font-serif font-bold text-sm sm:text-base text-white mt-0.5">
-                        Looking for the Accredited Coffee School in Nairobi?
-                      </h3>
+                      <h2 className="font-serif font-bold text-sm sm:text-base text-white mt-0.5">
+                        Looking for our Coffee School in Nairobi?
+                      </h2>
                       <p className="text-xs text-white/80 line-clamp-1">
-                        Explore our hands-on Barista, Roasting, Cupping & Coffee Technology Academy curriculum.
+                        Explore our hands-on Barista, Roasting, Cupping &amp; Coffee Technology training curriculum.
                       </p>
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => {
+                  <a
+                    href="/coffee-school-nairobi"
+                    onClick={(e) => {
+                      e.preventDefault();
                       setView('coffee-school-nairobi');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
@@ -459,7 +465,36 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                   >
                     <span>View Coffee School Nairobi</span>
                     <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  </a>
+                </div>
+
+                {/* Crawlable Pathway Guides Strip */}
+                <div className="bg-white border border-[#2E221C]/10 rounded-2xl px-4 py-3 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-bold text-[#8E7C74] uppercase tracking-wider text-[10px] mr-1">
+                    Programme Guides:
+                  </span>
+                  {[
+                    { view: 'barista-training-nairobi', label: 'Barista Training Nairobi' },
+                    { view: 'coffee-technology-courses-kenya', label: 'Coffee Technology Kenya' },
+                    { view: 'coffee-roasting-and-cupping', label: 'Roasting & Cupping' },
+                    { view: 'agricultural-courses-kenya', label: 'Agricultural Courses Kenya' },
+                    { view: 'agribusiness-training', label: 'Agribusiness Training' },
+                    { view: 'hospitality-courses-nairobi', label: 'Hospitality Courses Nairobi' },
+                    { view: 'tvet-courses-nairobi', label: 'TVET Courses Nairobi' },
+                  ].map((link) => (
+                    <a
+                      key={link.view}
+                      href={`/${link.view}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setView(link.view);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-[#FAF6F0] hover:bg-[#C28A4E]/15 text-[#2E221C] font-semibold border border-[#2E221C]/10 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
                 </div>
 
                 {/* 1. Main Department Switcher */}
@@ -649,16 +684,18 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                           <div className="relative h-48 overflow-hidden bg-gray-100 shrink-0">
                             <img
                               src={course.image}
-                              alt={course.title}
+                              alt={`${course.title} practical training at VIBIT Agricultural Training College Nairobi`}
                               className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                              loading="lazy"
+                              decoding="async"
                               referrerPolicy="no-referrer"
                             />
                             <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 max-w-[85%]">
-                              <span className={`text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-0.5 rounded-full border shadow-sm ${getCategoryBadgeColor(course.category)}`}>
+                              <span className={`text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-0.5 rounded-md border shadow-sm whitespace-nowrap shrink-0 ${getCategoryBadgeColor(course.category)}`}>
                                 {course.category}
                               </span>
                               {course.subCategory && (
-                                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#2E221C]/85 text-white backdrop-blur-xs shadow-xs">
+                                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#2E221C]/85 text-white backdrop-blur-xs shadow-xs">
                                   {course.subCategory}
                                 </span>
                               )}
@@ -687,10 +724,19 @@ export default function CoursesView({ setView, selectedCourseId, setSelectedCour
                                 {course.description}
                               </p>
 
-                              {/* Certification badge */}
-                              <div className="bg-[#FAF6F0] p-3 rounded-xl border border-[#C28A4E]/15 flex items-start space-x-2 text-[11px] text-[#2E221C]/80">
-                                <Award className="h-4 w-4 text-[#C28A4E] shrink-0 mt-0.5" />
-                                <span><strong>Credential:</strong> {course.certification}</span>
+                              {/* Certification & Classification badge */}
+                              <div className="bg-[#FAF6F0] p-3 rounded-xl border border-[#C28A4E]/15 space-y-1 text-[11px] text-[#2E221C]/80">
+                                <div className="flex items-start space-x-2">
+                                  <Award className="h-4 w-4 text-[#C28A4E] shrink-0 mt-0.5" />
+                                  <span><strong>Credential:</strong> {course.certification}</span>
+                                </div>
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-[#8E7C74] pl-6">
+                                  {course.tvetClassification === 'tvet-cdacc'
+                                    ? 'Classification: TVET CDACC Listed Qualification'
+                                    : course.tvetClassification === 'tvet-approved'
+                                      ? 'Classification: TVET-Approved Institutional Track'
+                                      : 'Classification: Institutional Professional Short Course'}
+                                </div>
                               </div>
 
                               {/* Entry Requirements & Intakes */}

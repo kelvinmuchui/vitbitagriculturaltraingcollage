@@ -41,8 +41,8 @@ export default function FAQSection({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     'faq-location': true,
-    'faq-coffee-training': true,
-    'faq-coffee-tech': true
+    'faq-what-courses': true,
+    'faq-barista-training': true,
   });
 
   const categories = [
@@ -87,9 +87,9 @@ export default function FAQSection({
         
         {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#2E221C]/5 border border-[#2E221C]/10 text-xs font-extrabold uppercase tracking-wider text-[#C28A4E]">
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-[#2E221C]/5 border border-[#2E221C]/10 text-xs font-extrabold uppercase tracking-wider text-[#C28A4E]">
             <Sparkles className="h-3.5 w-3.5 text-[#C28A4E]" />
-            <span>Google Business Profile & Institution Q&A</span>
+            <span>Official Institutional Q&amp;A</span>
           </div>
           
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2E221C] tracking-tight">
@@ -108,6 +108,7 @@ export default function FAQSection({
               <input
                 type="text"
                 id="faq-search-input"
+                aria-label="Search institutional questions"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search questions (e.g. coffee technology, TVET, location, fees)..."
@@ -116,6 +117,7 @@ export default function FAQSection({
               <Search className="h-4 w-4 text-[#8E7C74] absolute left-3.5 top-3" />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
                   className="absolute right-3 top-2.5 text-xs text-[#8E7C74] hover:text-[#2E221C]"
                 >
@@ -126,6 +128,7 @@ export default function FAQSection({
 
             <div className="flex items-center space-x-2 w-full sm:w-auto justify-end text-xs font-semibold text-[#8E7C74]">
               <button
+                type="button"
                 onClick={expandAll}
                 className="px-3 py-1.5 rounded-lg hover:bg-[#FAF6F0] hover:text-[#2E221C] transition-colors cursor-pointer"
               >
@@ -133,6 +136,7 @@ export default function FAQSection({
               </button>
               <span>•</span>
               <button
+                type="button"
                 onClick={collapseAll}
                 className="px-3 py-1.5 rounded-lg hover:bg-[#FAF6F0] hover:text-[#2E221C] transition-colors cursor-pointer"
               >
@@ -141,7 +145,7 @@ export default function FAQSection({
             </div>
           </div>
 
-          {/* Category Pills */}
+          {/* Category Filters */}
           {showCategoryFilter && (
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#2E221C]/5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#8E7C74] mr-1">Filter Topic:</span>
@@ -150,6 +154,7 @@ export default function FAQSection({
                 const isSelected = activeCategory === cat.id;
                 return (
                   <button
+                    type="button"
                     key={cat.id}
                     id={`faq-tab-${cat.id}`}
                     onClick={() => setActiveCategory(cat.id)}
@@ -161,7 +166,7 @@ export default function FAQSection({
                   >
                     <Icon className={`h-3.5 w-3.5 ${isSelected ? 'text-[#C28A4E]' : 'text-[#8E7C74]'}`} />
                     <span>{cat.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                    <span className={`text-[10px] px-1.5 py-0.2 ${
                       isSelected ? 'bg-white/20 text-white' : 'bg-[#2E221C]/5 text-[#8E7C74]'
                     }`}>
                       {cat.count}
@@ -183,10 +188,11 @@ export default function FAQSection({
                 Try searching for keywords like "barista", "roasting", "diploma", "Westlands", or "requirements".
               </p>
               <button
+                type="button"
                 onClick={() => { setSearchQuery(''); setActiveCategory('all'); }}
                 className="mt-2 text-xs font-bold text-[#C28A4E] hover:underline"
               >
-                Reset Search & Filters
+                Reset Search &amp; Filters
               </button>
             </div>
           ) : (
@@ -200,18 +206,19 @@ export default function FAQSection({
                 >
                   {/* Question Header */}
                   <button
+                    type="button"
                     onClick={() => toggleFaq(faq.id)}
                     className="w-full px-6 py-5 text-left flex items-start justify-between gap-4 cursor-pointer focus:outline-none"
                     aria-expanded={isOpen}
                   >
                     <div className="space-y-1.5 pr-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#FAF6F0] text-[#C28A4E] border border-[#C28A4E]/20">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-[#FAF6F0] text-[#C28A4E] border border-[#C28A4E]/20">
                           {faq.badge || 'Official Q&A'}
                         </span>
                         <span className="text-[10px] text-[#8E7C74] flex items-center space-x-1">
                           <CheckCircle2 className="h-3 w-3 text-emerald-600 inline" />
-                          <span>Verified by VIBIT Registrar</span>
+                          <span>Verified Institutional Record</span>
                         </span>
                       </div>
                       <h3 className="font-serif font-bold text-base sm:text-lg text-[#2E221C] leading-snug">
@@ -237,7 +244,7 @@ export default function FAQSection({
                       >
                         <div className="px-6 pb-6 pt-1 text-sm text-[#2E221C]/90 leading-relaxed border-t border-[#2E221C]/5 space-y-4">
                           <div className="flex items-start space-x-3 pt-2">
-                            <div className="w-1.5 h-full min-h-[36px] bg-[#C28A4E] rounded-full shrink-0 mt-0.5" />
+                            <div className="w-1.5 h-full min-h-[36px] bg-[#C28A4E] shrink-0 mt-0.5" />
                             <p className="text-xs sm:text-sm text-[#2E221C]/85 leading-relaxed">
                               {faq.answer}
                             </p>
@@ -247,9 +254,9 @@ export default function FAQSection({
                           <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
                             {faq.id === 'faq-location' && (
                               <a
-                                href="https://maps.google.com/?q=Leomar+Court+45+Westlands+Road+Nairobi"
+                                href="https://maps.google.com/?q=Leomar+Court,+45+Westlands+Road,+Nairobi,+Kenya"
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-center space-x-1.5 text-[#C28A4E] font-bold hover:underline"
                               >
                                 <MapPin className="h-3.5 w-3.5" />
@@ -258,38 +265,28 @@ export default function FAQSection({
                               </a>
                             )}
 
-                            {(faq.id === 'faq-coffee-training' || faq.id === 'faq-coffee-tech' || faq.id === 'faq-agri-courses' || faq.id === 'faq-short-courses' || faq.id === 'faq-tvet-programmes') && setView && (
-                              <button
-                                onClick={() => {
-                                  setView('courses');
-                                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                                }}
-                                className="inline-flex items-center space-x-1.5 text-[#C28A4E] font-bold hover:underline cursor-pointer"
-                              >
-                                <Coffee className="h-3.5 w-3.5" />
-                                <span>Explore Related Courses & Syllabus</span>
-                                <ArrowRight className="h-3 w-3" />
-                              </button>
-                            )}
-
-                            {(faq.id === 'faq-how-to-apply' || faq.id === 'faq-entry-requirements' || faq.id === 'faq-fee-installments') && setView && (
-                              <button
-                                onClick={() => {
-                                  setView('admissions');
-                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                            {faq.relatedRoute && (
+                              <a
+                                href={faq.relatedRoute}
+                                onClick={(event) => {
+                                  if (setView) {
+                                    event.preventDefault();
+                                    setView(faq.relatedRoute!.replace(/^\/+/, ''));
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                  }
                                 }}
                                 className="inline-flex items-center space-x-1.5 text-[#C28A4E] font-bold hover:underline cursor-pointer"
                               >
                                 <GraduationCap className="h-3.5 w-3.5" />
-                                <span>Go to Admissions & Fee Portal</span>
+                                <span>{faq.relatedRouteLabel || 'View Related Page'}</span>
                                 <ArrowRight className="h-3 w-3" />
-                              </button>
+                              </a>
                             )}
 
                             <a
                               href="https://wa.me/254708137992?text=Hello%20VIBIT%20Admissions,%20I%20have%20a%20question%20regarding%20courses"
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                               className="inline-flex items-center space-x-1.5 text-[#8E7C74] hover:text-[#2E221C] font-semibold ml-auto"
                             >
                               <PhoneCall className="h-3 w-3 text-emerald-600" />

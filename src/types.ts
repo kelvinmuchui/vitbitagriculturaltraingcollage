@@ -7,6 +7,7 @@ export interface Course {
   duration: string;
   level: string;
   certification: string;
+  tvetClassification?: 'tvet-cdacc' | 'tvet-approved' | 'institutional-professional';
   description: string;
   syllabus: string[];
   image: string;
@@ -60,4 +61,6 @@ export interface FAQItem {
   answer: string;
   category?: 'general' | 'location' | 'courses' | 'admissions' | 'tvet';
   badge?: string;
+  relatedRoute?: string;
+  relatedRouteLabel?: string;
 }
