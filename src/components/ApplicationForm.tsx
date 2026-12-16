@@ -125,11 +125,22 @@ export default function ApplicationForm({
         headers: { Accept: 'application/json' },
         body: requestBody,
       });
-      const result = await response.json().catch(() => null);
+      const rawText = await response.text();
+      let result: any = null;
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          result = null;
+        }
+      }
       if (!response.ok || !result?.ok || !result.application) {
+        const plainTextFallback = rawText && !rawText.trim().startsWith('<')
+          ? rawText.trim().split('\n')[0].slice(0, 180)
+          : '';
         const apiError = extractErrorMessage(
           result?.error ?? result,
-          `Application service returned HTTP ${response.status}.`,
+          plainTextFallback || `Application service returned HTTP ${response.status}.`,
         );
         throw new Error(apiError);
       }

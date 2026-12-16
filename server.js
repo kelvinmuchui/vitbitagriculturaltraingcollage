@@ -11,6 +11,7 @@ import {
   getApplication,
   getApplicationDocument,
   getApplicationDocumentsWithContent,
+  getStorageInfo,
   listApplications,
   updateApplicationStatus,
   updateEmailStatuses,
@@ -292,17 +293,64 @@ app.post(
       const uploadedFiles = Object.values(req.files || {}).flat();
       const documents = verifyUploadedFiles(uploadedFiles);
       const applyMode = req.body?.applyMode === 'full' ? 'full' : 'quick';
-      const savedApplication = await createApplication(application, documents);
+
+      let dbPersisted = true;
+      let dbErrorMessage = '';
+      let savedApplication;
+
+      try {
+        savedApplication = await createApplication(application, documents);
+      } catch (dbError) {
+        dbPersisted = false;
+        dbErrorMessage = dbError instanceof Error ? dbError.message : 'Database storage failed.';
+        console.error('Database persistence failed during application submit, continuing with email delivery:', dbError);
+        savedApplication = {
+          id: crypto.randomUUID(),
+          generatedCode: `VIBIT-${new Date().getFullYear()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
+          ...application,
+          status: 'Pending',
+          timestamp: new Date().toISOString(),
+          filesCount: documents.length,
+          adminEmailStatus: 'not_configured',
+          studentEmailStatus: 'not_configured',
+          emailError: '',
+        };
+      }
+
       const emailDelivery = await sendApplicationEmailsViaGmail(
         { ...savedApplication, applyMode },
         documents,
       );
-      const savedWithEmailStatus = await updateEmailStatuses(
-        savedApplication.id,
-        emailDelivery.admin,
-        emailDelivery.student,
-        (emailDelivery.error || '').slice(0, 1000),
-      );
+
+      let savedWithEmailStatus = {
+        ...savedApplication,
+        adminEmailStatus: emailDelivery.admin,
+        studentEmailStatus: emailDelivery.student,
+        emailError: emailDelivery.error || '',
+      };
+
+      if (dbPersisted) {
+        try {
+          const updated = await updateEmailStatuses(
+            savedApplication.id,
+            emailDelivery.admin,
+            emailDelivery.student,
+            (emailDelivery.error || '').slice(0, 1000),
+          );
+          if (updated) {
+            savedWithEmailStatus = updated;
+          }
+        } catch (updateError) {
+          console.error('Could not update email delivery status in database:', updateError);
+        }
+      }
+
+      if (!dbPersisted && emailDelivery.admin !== 'sent' && emailDelivery.student !== 'sent') {
+        return res.status(500).json({
+          ok: false,
+          error: emailDelivery.error || dbErrorMessage || 'The application could not be saved or emailed. Please try again or contact admissions.',
+        });
+      }
 
       return res.status(201).json({
         ok: true,
@@ -434,7 +482,11 @@ app.get('/api/admin/applications/:id/documents/:documentId', requireAdmin, async
 }));
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  res.json({
+    ok: true,
+    storage: getStorageInfo().mode,
+    emailConfigured: getGmailConfig().isConfigured,
+  });
 });
 
 const distDirectory = path.join(__dirname, 'dist');

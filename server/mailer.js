@@ -21,6 +21,9 @@ const createTransporter = (user, pass) => nodemailer.createTransport({
     user,
     pass,
   },
+  connectionTimeout: 8000,
+  greetingTimeout: 8000,
+  socketTimeout: 10000,
 });
 
 const escapeHtml = (value) => String(value ?? '')
@@ -195,40 +198,40 @@ export const sendApplicationEmailsViaGmail = async (application, documents = [])
   let studentStatus = 'failed';
   const errors = [];
 
-  try {
-    await transporter.sendMail({
-      from: `"VIBIT Admissions Portal" <${config.user}>`,
-      to: config.recipient,
-      replyTo: applicantEmail || config.user,
-      subject: `[VIBIT ADMISSION] ${modeLabel}: ${application.fullName} - ${application.courseName} (${application.generatedCode})`,
-      text: adminText,
-      html: adminHtml,
-      attachments,
-    });
+  const sendAdminPromise = transporter.sendMail({
+    from: `"VIBIT Admissions Portal" <${config.user}>`,
+    to: config.recipient,
+    replyTo: applicantEmail || config.user,
+    subject: `[VIBIT ADMISSION] ${modeLabel}: ${application.fullName} - ${application.courseName} (${application.generatedCode})`,
+    text: adminText,
+    html: adminHtml,
+    attachments,
+  }).then(() => {
     adminStatus = 'sent';
-  } catch (error) {
+  }).catch((error) => {
     console.error('Nodemailer school notification failed:', error);
     errors.push(error instanceof Error ? error.message : 'Failed to send school notification email.');
-  }
+  });
 
-  if (!applicantEmail) {
-    errors.push('Applicant email address is missing.');
-  } else {
-    try {
-      await transporter.sendMail({
+  const sendStudentPromise = !applicantEmail
+    ? Promise.resolve().then(() => {
+        errors.push('Applicant email address is missing.');
+      })
+    : transporter.sendMail({
         from: `"VIBIT Agricultural Training College" <${config.user}>`,
         to: applicantEmail,
         replyTo: config.recipient,
         subject: `VIBIT Admission Confirmation — ${application.generatedCode}`,
         text: studentText,
         html: studentHtml,
+      }).then(() => {
+        studentStatus = 'sent';
+      }).catch((error) => {
+        console.error('Nodemailer applicant confirmation failed:', error);
+        errors.push(error instanceof Error ? error.message : 'Failed to send applicant confirmation email.');
       });
-      studentStatus = 'sent';
-    } catch (error) {
-      console.error('Nodemailer applicant confirmation failed:', error);
-      errors.push(error instanceof Error ? error.message : 'Failed to send applicant confirmation email.');
-    }
-  }
+
+  await Promise.all([sendAdminPromise, sendStudentPromise]);
 
   return {
     admin: adminStatus,
@@ -317,37 +320,37 @@ export const sendContactInquiryViaGmail = async ({ name, email, subject, message
   let senderStatus = 'failed';
   const errors = [];
 
-  try {
-    await transporter.sendMail({
-      from: `"VIBIT Website Contact" <${config.user}>`,
-      to: config.recipient,
-      replyTo: senderEmail,
-      subject: `[VIBIT INQUIRY] ${subject} from ${name}`,
-      text,
-      html,
-    });
+  const sendAdminPromise = transporter.sendMail({
+    from: `"VIBIT Website Contact" <${config.user}>`,
+    to: config.recipient,
+    replyTo: senderEmail,
+    subject: `[VIBIT INQUIRY] ${subject} from ${name}`,
+    text,
+    html,
+  }).then(() => {
     adminStatus = 'sent';
-  } catch (error) {
+  }).catch((error) => {
     console.error('Nodemailer contact inquiry failed:', error);
     errors.push(error instanceof Error ? error.message : 'Failed to deliver inquiry email.');
-  }
+  });
 
-  if (senderEmail) {
-    try {
-      await transporter.sendMail({
+  const sendSenderPromise = !senderEmail
+    ? Promise.resolve()
+    : transporter.sendMail({
         from: `"VIBIT Agricultural Training College" <${config.user}>`,
         to: senderEmail,
         replyTo: config.recipient,
         subject: `VIBIT Inquiry Confirmation — ${subject}`,
         text: confirmationText,
         html: confirmationHtml,
+      }).then(() => {
+        senderStatus = 'sent';
+      }).catch((error) => {
+        console.error('Nodemailer contact confirmation failed:', error);
+        errors.push(error instanceof Error ? error.message : 'Failed to send inquiry confirmation email.');
       });
-      senderStatus = 'sent';
-    } catch (error) {
-      console.error('Nodemailer contact confirmation failed:', error);
-      errors.push(error instanceof Error ? error.message : 'Failed to send inquiry confirmation email.');
-    }
-  }
+
+  await Promise.all([sendAdminPromise, sendSenderPromise]);
 
   return {
     status: adminStatus,
